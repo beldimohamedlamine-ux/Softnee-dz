@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Softneer — Ingénierie Logicielle, Systèmes ERP &amp; Plateformes Web B2B</title>
+  <meta name="description" content="Softneer conçoit des applications web métier sur mesure, des systèmes ERP/SIRH conformes aux exigences réglementaires (HRM+, Nexére) et des plateformes corporate B2B haute performance.">
+  <link rel="icon" type="image/png" href="./public/assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles/tokens.css">
+  <link rel="stylesheet" href="./src/styles/base.css">
+  <link rel="stylesheet" href="./src/styles/layout.css">
+  <link rel="stylesheet" href="./src/styles/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="Softneer — Accueil">
+        <img
+          src="./public/assets/brand/logo-mark.png"
+          alt="Emblème réseau Softneer"
+          class="brand-mark"
+          width="34"
+          height="34"
+        >
+        <span class="brand-wordmark-wrap">
+          <img
+            src="./public/assets/brand/logo-wordmark-dark.png"
+            alt="Softneer"
+            class="brand-wordmark"
+            width="112"
+            height="15"
+          >
+          <span class="brand-sub">Software &amp; Network Solutions</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <a href="#expertise">Expertise</a>
+        <a href="#produits">Produits</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#methodologie">Méthodologie</a>
+        <a href="#qualification">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#produits" class="btn btn-secondary btn-sm">Démo HRM+</a>
+        <a href="#qualification" class="btn btn-primary btn-sm">Démarrer un projet</a>
+      </div>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Ouvrir le menu de navigation"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-drawer-links" aria-label="Navigation mobile">
+        <a href="#expertise">Expertise</a>
+        <a href="#produits">Produits (HRM+ &amp; Nexére)</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#methodologie">Méthodologie</a>
+        <a href="#qualification">Contact &amp; Qualification</a>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <a href="#produits" class="btn btn-secondary">Voir la démo HRM+</a>
+        <a href="#qualification" class="btn btn-primary">Démarrer un projet</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="top" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Ingénierie Logicielle · ERP &amp; Plateformes B2B</span>
+          <h1 class="hero-title">Applications web métier, systèmes ERP sur mesure et plateformes corporate à haute exigence.</h1>
+          <p class="hero-lead">
+            Softneer conçoit et déploie des architectures logicielles fiables pour les entreprises industrielles, cabinets d’audit et PME : SIRH conforme à la réglementation algérienne, ERP modulaire multi-départements, simulateurs techniques et sites B2B orientés conversion.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#qualification" class="btn btn-primary">
+              Qualifier mon projet
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#realisations" class="btn btn-secondary">Explorer nos réalisations (5)</a>
+          </div>
+
+          <dl class="hero-specs">
+            <div class="hero-spec-item">
+              <dt class="hero-spec-label">Pôle Logiciel Interne</dt>
+              <dd class="hero-spec-value">HRM+ (Production) &amp; Nexére (R&amp;D)</dd>
+            </div>
+            <div class="hero-spec-item">
+              <dt class="hero-spec-label">Réalisations Clients</dt>
+              <dd class="hero-spec-value">PMQ Services · CAB.EX · AHF Consulting</dd>
+            </div>
+            <div class="hero-spec-item">
+              <dt class="hero-spec-label">Conformité &amp; Preuve</dt>
+              <dd class="hero-spec-value">Loi 90-11, CNAS G29, SHA-256, ISO</dd>
+            </div>
+            <div class="hero-spec-item">
+              <dt class="hero-spec-label">Interlocuteur Direct</dt>
+              <dd class="hero-spec-value">BELDI Mohamed Lamine · Architecte</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-media">
+          <div class="app-frame">
+            <div class="app-frame-bar">
+              <span class="frame-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="frame-address">hrm-plus.softneer.dz — Séquence UI en production (1080p)</span>
+              <span class="status-badge status-badge--production">Live UI</span>
+            </div>
+            <div class="frame-viewport">
+              <video
+                id="hero-demo-video"
+                src="./public/assets/videos/hrm-ui-loop.mp4"
+                poster="./public/assets/images/optimized/hrm-poster-workflow.webp"
+                width="1920"
+                height="1080"
+                preload="metadata"
+                muted
+                loop
+                playsinline
+                autoplay
+                aria-label="Aperçu vidéo de l’application HRM+ : validation N+1/RH et certification SHA-256 du registre légal Article 156"
+              ></video>
+            </div>
+            <div class="video-toolbar">
+              <div class="video-toolbar-group">
+                <button type="button" class="ctrl-btn" id="hero-play-toggle" aria-pressed="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="6" y="4" width="4" height="16"></rect>
+                    <rect x="14" y="4" width="4" height="16"></rect>
+                  </svg>
+                  <span id="hero-play-label">Pause</span>
+                </button>
+                <span class="mono-tag">Validation N+1 · Art. 156 SHA-256 · CNAS</span>
+              </div>
+              <button type="button" class="ctrl-btn" id="hero-full-modal-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Présentation complète (0:21 · Audio)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof Strip -->
+    <section class="proof-strip" aria-label="Repères techniques">
+      <div class="container">
+        <div class="proof-grid">
+          <div class="proof-cell">
+            <span class="proof-index">01 / SYSTÈMES</span>
+            <strong class="proof-title">5 Plateformes Documentées</strong>
+            <span class="proof-sub">2 suites logicielles internes et 3 portails clients déployés.</span>
+          </div>
+          <div class="proof-cell">
+            <span class="proof-index">02 / CONFORMITÉ</span>
+            <strong class="proof-title">Loi 90-11, CNAS &amp; Normes ISO</strong>
+            <span class="proof-sub">Registres Art. 154/156, FD X 15-140, ANPP et référentiels QHSE.</span>
+          </div>
+          <div class="proof-cell">
+            <span class="proof-index">03 / TRAÇABILITÉ</span>
+            <strong class="proof-title">Biométrie &amp; Preuve SHA-256</strong>
+            <span class="proof-sub">Horodatage UTC, QR Code d’audit et intégration terminaux terrain.</span>
+          </div>
+          <div class="proof-cell">
+            <span class="proof-index">04 / ARCHITECTURE</span>
+            <strong class="proof-title">Interfaces FR / EN / AR</strong>
+            <span class="proof-sub">Conception multilingue, simulateurs interactifs et performance SEO.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Pôles d'Expertise & Solutions -->
+    <section id="expertise" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Pôles d’Expertise &amp; Solutions</span>
+          <h2 class="section-title">Quatre domaines d’ingénierie structurés autour des flux métiers réels.</h2>
+          <p class="section-desc">
+            Chaque solution est conçue à partir de vos contraintes opérationnelles, réglementaires et matérielles, sans empilement de couches inutiles.
+          </p>
+        </div>
+
+        <div class="expertise-matrix">
+          <!-- Pole 01 -->
+          <article class="expertise-cell reveal">
+            <div>
+              <div class="expertise-head">
+                <span class="expertise-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                    <line x1="8" y1="20" x2="16" y2="20"></line>
+                    <line x1="12" y1="18" x2="12" y2="20"></line>
+                  </svg>
+                </span>
+                <span class="expertise-index">01 / WEB APPS</span>
+              </div>
+              <h3 class="expertise-title">Applications Web &amp; Plateformes Métier</h3>
+              <p class="expertise-desc">
+                Conception d’applications full-stack robustes pour piloter vos opérations quotidiennes, workflows hiérarchiques et portails clients sécurisés.
+              </p>
+              <ul class="deliverables-list">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Tableaux de bord analytiques temps réel &amp; suivi multi-départements
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Circuits de validation multi-niveaux (N+1, Direction, RH) et gestion des rôles (RBAC)
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Portails collaborateurs, journaux d’audit et simulateurs techniques intégrés
+                </li>
+              </ul>
+            </div>
+            <div>
+              <div class="tag-row">
+                <span class="tech-tag">Full-Stack</span>
+                <span class="tech-tag">Dashboards</span>
+                <span class="tech-tag">RBAC</span>
+                <span class="tech-tag">Portails B2B</span>
+              </div>
+              <button type="button" class="inline-action-link" data-select-solution="webapp" style="background:none;border:0;padding:0;margin-top:12px;">
+                Qualifier une application métier
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Pole 02 -->
+          <article class="expertise-cell reveal">
+            <div>
+              <div class="expertise-head">
+                <span class="expertise-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                    <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+                  </svg>
+                </span>
+                <span class="expertise-index">02 / ERP &amp; SIRH</span>
+              </div>
+              <h3 class="expertise-title">Systèmes ERP &amp; Gestion Intégrée</h3>
+              <p class="expertise-desc">
+                Progiciels de gestion intégrés adaptés aux réalités industrielles et réglementaires : de la paie et du pointage biométrique aux stocks et à la GMAO.
+              </p>
+              <ul class="deliverables-list">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  SIRH complet : pointage biométrique, paie automatisée, prêts et déclarations CNAS G29 / 301 bis
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Gestion des stocks, seuils d’alerte, achats/ventes en DZD et facturation structurée
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Modules Qualité (taux de défauts, audits) et Maintenance industrielle (GMAO)
+                </li>
+              </ul>
+            </div>
+            <div>
+              <div class="tag-row">
+                <span class="tech-tag">HRM+</span>
+                <span class="tech-tag">Nexére</span>
+                <span class="tech-tag">Pointage Biométrique</span>
+                <span class="tech-tag">Stocks &amp; GMAO</span>
+              </div>
+              <button type="button" class="inline-action-link" data-select-solution="erp" style="background:none;border:0;padding:0;margin-top:12px;">
+                Qualifier un projet ERP / SIRH
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Pole 03 -->
+          <article class="expertise-cell reveal">
+            <div>
+              <div class="expertise-head">
+                <span class="expertise-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                </span>
+                <span class="expertise-index">03 / CORPORATE WEB</span>
+              </div>
+              <h3 class="expertise-title">Sites Web Corporate &amp; Plateformes B2B</h3>
+              <p class="expertise-desc">
+                Design architectural sur mesure, SEO technique rigoureux et outils interactifs dédiés à la crédibilité institutionnelle et à la conversion B2B.
+              </p>
+              <ul class="deliverables-list">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Portails multilingues (FR / EN / AR) avec prise en charge RTL et structure sémantique
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Catalogues normatifs structurés (ISO, QHSE, métrologie) et simulateurs de démonstration
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Parcours de demande de devis ou d’audit avec latence minimale et zéro surcharge script
+                </li>
+              </ul>
+            </div>
+            <div>
+              <div class="tag-row">
+                <span class="tech-tag">FR / EN / AR</span>
+                <span class="tech-tag">SEO Technique</span>
+                <span class="tech-tag">Conversion B2B</span>
+                <span class="tech-tag">Core Web Vitals</span>
+              </div>
+              <button type="button" class="inline-action-link" data-select-solution="corporate" style="background:none;border:0;padding:0;margin-top:12px;">
+                Qualifier un site web corporate
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Pole 04 -->
+          <article class="expertise-cell reveal">
+            <div>
+              <div class="expertise-head">
+                <span class="expertise-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </span>
+                <span class="expertise-index">04 / AUTOMATISATION</span>
+              </div>
+              <h3 class="expertise-title">Digitalisation &amp; Automatisation des Processus</h3>
+              <p class="expertise-desc">
+                Suppression des ressaisies Excel et connexion directe entre vos équipements de terrain, vos APIs et vos documents réglementaires.
+              </p>
+              <ul class="deliverables-list">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Collecte et synchronisation de terminaux biométriques et équipements industriels
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Génération automatisée de registres PDF certifiés (SHA-256, Horodatage UTC, QR Code)
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  APIs REST sécurisées, reprise et assainissement de bases de données existantes
+                </li>
+              </ul>
+            </div>
+            <div>
+              <div class="tag-row">
+                <span class="tech-tag">API REST</span>
+                <span class="tech-tag">Terminaux Biométriques</span>
+                <span class="tech-tag">PDF Certifiés</span>
+                <span class="tech-tag">Migration Données</span>
+              </div>
+              <button type="button" class="inline-action-link" data-select-solution="automation" style="background:none;border:0;padding:0;margin-top:12px;">
+                Qualifier un besoin d’automatisation
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Produits Propriétaires Softneer (HRM+ & Nexére) -->
+    <section id="produits" class="section dark-band">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Suites Logicielles Propriétaires</span>
+          <h2 class="section-title">HRM+ en production et Nexére en développement actif.</h2>
+          <p class="section-desc">
+            Au-delà du développement sur mesure pour nos clients, Softneer édite ses propres plateformes métiers : un SIRH éprouvé pour la conformité sociale et une suite ERP modulaire de nouvelle génération.
+          </p>
+        </div>
+
+        <div class="products-stack">
+          <!-- Flagship 1: HRM+ -->
+          <article class="product-panel reveal">
+            <div class="product-meta">
+              <div class="product-brand-row">
+                <span class="status-badge status-badge--production">En production</span>
+                <span class="mono-tag">SIRH &amp; Conformité Loi 90-11</span>
+              </div>
+              <h3 class="product-title">HRM+ — Gestion RH Industrielle &amp; Registres Certifiés</h3>
+              <p class="product-summary">
+                Conçu pour les entreprises soumises aux exigences de l’Inspection du Travail et de la CNAS : centralisation des dossiers employés, pointage biométrique, paie automatisée et production instantanée de registres opposables.
+              </p>
+
+              <ul class="spec-list-dark">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>Registre Art. 156 en 1 clic :</strong> empreinte SHA-256, UUID unique, horodatage UTC (Loi 15-04) et QR Code de vérification.</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>Alertes d’échéances automatisées :</strong> comptes à rebours d’affiliation CNAS et fins de période d’essai.</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>8 modules interconnectés :</strong> Paie, Pointage, Congés, Prêts &amp; Avances, ATS, G29/301 bis, Portail Employé et Analytics.</span>
+                </li>
+              </ul>
+
+              <div class="tag-row">
+                <span class="tech-tag">Loi 90-11 (Art. 154/156)</span>
+                <span class="tech-tag">CNAS G29 / 301 bis</span>
+                <span class="tech-tag">SHA-256 &amp; UTC</span>
+                <span class="tech-tag">Terminaux Biométriques</span>
+              </div>
+
+              <div class="hero-cta-row" style="margin-bottom:0;margin-top:8px;">
+                <button type="button" class="btn btn-accent-dark" data-select-solution="erp" data-prefill-note="Demande de démonstration de la plateforme SIRH HRM+">
+                  Demander une démo HRM+
+                </button>
+                <button type="button" class="btn btn-ghost-dark" id="hrm-open-lightbox-btn">
+                  Plein écran HD
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="media-switcher" role="tablist" aria-label="Séquences et vues de HRM+">
+                <button type="button" class="switch-pill is-active" id="hrm-tab-loop" role="tab" aria-selected="true" aria-controls="hrm-stage-viewport" tabindex="0" data-hrm-media="loop">01 Boucle UI (1080p)</button>
+                <button type="button" class="switch-pill" id="hrm-tab-sha256" role="tab" aria-selected="false" aria-controls="hrm-stage-viewport" tabindex="-1" data-hrm-media="sha256">02 Registre Art. 156</button>
+                <button type="button" class="switch-pill" id="hrm-tab-full" role="tab" aria-selected="false" aria-controls="hrm-stage-viewport" tabindex="-1" data-hrm-media="full">03 Présentation Audio</button>
+                <button type="button" class="switch-pill" id="hrm-tab-analytics" role="tab" aria-selected="false" aria-controls="hrm-stage-viewport" tabindex="-1" data-hrm-media="analytics">04 Analytics RH</button>
+                <button type="button" class="switch-pill" id="hrm-tab-portal" role="tab" aria-selected="false" aria-controls="hrm-stage-viewport" tabindex="-1" data-hrm-media="portal">05 Portail 8 Modules</button>
+              </div>
+
+              <div class="app-frame">
+                <div class="app-frame-bar">
+                  <span class="frame-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="frame-address" id="hrm-stage-url">hrm-plus.softneer.dz/workflow-n1-art156</span>
+                </div>
+                <div class="frame-viewport" id="hrm-stage-viewport" role="tabpanel" aria-labelledby="hrm-tab-loop">
+                  <video
+                    id="hrm-stage-video"
+                    src="./public/assets/videos/hrm-ui-loop.mp4"
+                    poster="./public/assets/images/optimized/hrm-poster-workflow.webp"
+                    width="1920"
+                    height="1080"
+                    preload="metadata"
+                    controls
+                    muted
+                    loop
+                    playsinline
+                    aria-label="Séquence vidéo de présentation de HRM+"
+                  ></video>
+                </div>
+              </div>
+              <p class="media-caption" id="hrm-stage-caption">
+                Extrait 1080p issu de l’application HRM+ : validation hiérarchique N+1/RH, export certifié du registre Art. 156 (horodatage UTC, QR Code, hash SHA-256) et suivi des échéances CNAS.
+              </p>
+            </div>
+          </article>
+
+          <!-- Flagship 2: Nexére -->
+          <article class="product-panel reveal">
+            <div class="product-meta">
+              <div class="product-brand-row">
+                <span class="nexere-emblem-box">
+                  <img
+                    src="./public/assets/images/optimized/nexere-logo.png"
+                    alt="Logo Nexére"
+                    width="185"
+                    height="140"
+                  >
+                </span>
+                <span class="status-badge status-badge--development">En développement</span>
+              </div>
+              <h3 class="product-title">Nexére — Suite ERP Modulaire PME &amp; Industrie</h3>
+              <p class="product-summary">
+                Progiciel de gestion intégré en cours de développement au sein de Softneer. Nexére réunit dans une console unifiée les indicateurs financiers en DZD, l’état des stocks, l’assurance qualité, les ventes/achats, les ressources humaines et la maintenance (GMAO).
+              </p>
+
+              <ul class="spec-list-dark">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>Pilotage Financier &amp; Stocks (DZD) :</strong> suivi du chiffre d’affaires mensuel, commandes en attente et alertes de rupture de stock.</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>Assurance Qualité intégrée :</strong> suivi du taux de défauts, pourcentage d’audits validés et traçabilité des incidents.</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>Couverture 7 pôles :</strong> Dashboard, Qualité, RH, Inventaire, Ventes &amp; Achats, Maintenance GMAO et Rapports.</span>
+                </li>
+              </ul>
+
+              <div class="tag-row">
+                <span class="tech-tag">Suite ERP</span>
+                <span class="tech-tag">Devises DZD</span>
+                <span class="tech-tag">Inventaire &amp; Alertes</span>
+                <span class="tech-tag">Qualité &amp; GMAO</span>
+                <span class="tech-tag">R&amp;D Active</span>
+              </div>
+
+              <div class="hero-cta-row" style="margin-bottom:0;margin-top:8px;">
+                <button type="button" class="btn btn-accent-dark" data-select-solution="erp" data-prefill-note="Demande d'accès avant-première / présentation de l'ERP Nexére">
+                  Suivre le programme bêta Nexére
+                </button>
+                <button type="button" class="btn btn-ghost-dark" id="nexere-open-lightbox-btn">
+                  Inspecter la console
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="app-frame">
+                <div class="app-frame-bar">
+                  <span class="frame-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="frame-address">app.nexere.dz/dashboard — Aperçu R&amp;D</span>
+                </div>
+                <div class="frame-viewport">
+                  <picture>
+                    <source srcset="./public/assets/images/optimized/nexere-erp-dashboard.webp" type="image/webp">
+                    <img
+                      src="./public/assets/images/images%20de%20la%20web%20app%20Nex%C3%A9re/Screenshot%202026-12-09%20201318.png"
+                      alt="Console centrale de l’ERP Nexére en cours de développement : KPIs en DZD, gestion des stocks, ressources humaines, assurance qualité et ventes mensuelles"
+                      width="1906"
+                      height="1066"
+                      loading="lazy"
+                    >
+                  </picture>
+                </div>
+              </div>
+              <p class="media-caption">
+                Interface réelle de développement Nexére : modules Qualité, RH, Inventaire, Ventes &amp; Achats, Maintenance et Rapports consolidés.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Showcase / Réalisations Clients & Projets -->
+    <section id="realisations" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Showcase &amp; Réalisations</span>
+          <h2 class="section-title">Projets déployés pour des acteurs industriels, normatifs et technologiques.</h2>
+          <p class="section-desc">
+            Chaque réalisation ci-dessous provient de captures authentiques : basculez entre les écrans de chaque projet ou agrandissez-les en pleine résolution.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtrer les réalisations par catégorie">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Toutes les réalisations (5)</button>
+          <button type="button" class="filter-btn" data-filter="corporate" aria-pressed="false">Sites Corporate &amp; Simulateurs B2B (3)</button>
+          <button type="button" class="filter-btn" data-filter="erp" aria-pressed="false">Applications Web &amp; ERP (2)</button>
+        </div>
+
+        <div id="showcase-grid" class="showcase-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Méthodologie de Travail -->
+    <section id="methodologie" class="section" style="background: var(--bg-surface);">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Méthodologie d’Ingénierie</span>
+          <h2 class="section-title">Un cycle de livraison prévisible, de l’audit métier à la mise en production.</h2>
+          <p class="section-desc">
+            Quatre jalons transparents avec livrables vérifiables à chaque étape, sans tunnel de développement opaque.
+          </p>
+        </div>
+
+        <ol class="methodology-grid">
+          <li class="method-step reveal">
+            <span class="method-num">01 / AUDIT</span>
+            <h3 class="method-title">Audit &amp; Cahier des charges</h3>
+            <p class="method-desc">
+              Analyse de vos flux opérationnels, contraintes réglementaires (CNAS, ISO, Loi 90-11), intégrations matérielles et règles de gestion.
+            </p>
+            <div class="method-output">Livrable : Spécifications &amp; Chiffrage</div>
+          </li>
+          <li class="method-step reveal">
+            <span class="method-num">02 / ARCHITECTURE</span>
+            <h3 class="method-title">Architecture &amp; Prototypage</h3>
+            <p class="method-desc">
+              Modélisation de la base de données, définition des droits d’accès (RBAC), conception des interfaces et validation sur maquettes interactives.
+            </p>
+            <div class="method-output">Livrable : Schéma SI &amp; Maquettes UI</div>
+          </li>
+          <li class="method-step reveal">
+            <span class="method-num">03 / ENGINEERING</span>
+            <h3 class="method-title">Développement Agile</h3>
+            <p class="method-desc">
+              Développement itératif par modules prioritaires avec revues régulières sur environnement de pré-production et jeux de tests métiers réels.
+            </p>
+            <div class="method-output">Livrable : Sprints &amp; Recette Client</div>
+          </li>
+          <li class="method-step reveal">
+            <span class="method-num">04 / PRODUCTION</span>
+            <h3 class="method-title">Déploiement &amp; Maintenance</h3>
+            <p class="method-desc">
+              Mise en production sécurisée, migration des données, formation de vos équipes administrateurs et accompagnement évolutif continu.
+            </p>
+            <div class="method-output">Livrable : Exploitation &amp; Support SLA</div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Section 5: Direction Technique & Formulaire de Qualification -->
+    <section id="qualification" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Contact &amp; Qualification de Projet</span>
+          <h2 class="section-title">Cadrons votre besoin logiciel ou votre plateforme corporate.</h2>
+          <p class="section-desc">
+            Précisez la nature de votre projet, votre enveloppe budgétaire indicative et votre horizon de déploiement pour obtenir une réponse technique structurée.
+          </p>
+        </div>
+
+        <div class="qualification-grid">
+          <!-- Architect / Direct Contact Column -->
+          <aside class="architect-card" aria-label="Coordonnées de l’architecte logiciel">
+            <div class="architect-identity">
+              <div class="architect-monogram" aria-hidden="true">BM</div>
+              <div>
+                <h3 class="architect-name">BELDI Mohamed Lamine</h3>
+                <p class="architect-role">Software Creator &amp; Systems Architect · Softneer</p>
+              </div>
+            </div>
+
+            <p style="font-size: 0.9375rem; color: var(--text-secondary);">
+              Ingénieur Full-Stack et Architecte Systèmes spécialisé dans la conception de SIRH industriels sécurisés, l’intégration de terminaux biométriques, les architectures ERP conformes aux référentiels normatifs et les plateformes web B2B haute performance.
+            </p>
+
+            <div class="contact-channels">
+              <div class="channel-box">
+                <div>
+                  <span class="channel-label">Email Professionnel</span>
+                  <a href="mailto:beldimohamedlamine@gmail.com" class="channel-value">beldimohamedlamine@gmail.com</a>
+                </div>
+                <div class="channel-actions">
+                  <button type="button" class="ctrl-btn copy-btn" data-copy="beldimohamedlamine@gmail.com" aria-label="Copier l’adresse email">
+                    Copier
+                  </button>
+                  <a href="mailto:beldimohamedlamine@gmail.com" class="btn btn-primary btn-sm">Email</a>
+                </div>
+              </div>
+
+              <div class="channel-box">
+                <div>
+                  <span class="channel-label">Téléphone Direct / WhatsApp</span>
+                  <a href="tel:+213777481928" class="channel-value">+213 777 48 19 28</a>
+                </div>
+                <div class="channel-actions">
+                  <button type="button" class="ctrl-btn copy-btn" data-copy="+213777481928" aria-label="Copier le numéro de téléphone">
+                    Copier
+                  </button>
+                  <a href="https://wa.me/213777481928" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp</a>
+                </div>
+              </div>
+            </div>
+
+            <div style="padding-top: 12px; border-top: var(--border-hairline); font-size: 0.84375rem; color: var(--text-muted);">
+              <strong style="color: var(--text-heading);">Engagement de cadrage :</strong> étude initiale sous 24 à 48h ouvrées avec estimation d’architecture, jalons et budget détaillé.
+            </div>
+          </aside>
+
+          <!-- Interactive Qualification Form -->
+          <div class="qualification-form-card">
+            <form id="qualification-form" novalidate>
+              <fieldset class="form-section-group">
+                <legend class="form-legend">1. Type de solution recherchée *</legend>
+                <div class="chip-grid">
+                  <div class="choice-chip">
+                    <input type="radio" id="sol-erp" name="solutionType" value="erp" checked>
+                    <label for="sol-erp">ERP / SIRH (HRM+, Nexére, Sur mesure)</label>
+                  </div>
+                  <div class="choice-chip">
+                    <input type="radio" id="sol-webapp" name="solutionType" value="webapp">
+                    <label for="sol-webapp">Application Web Métier</label>
+                  </div>
+                  <div class="choice-chip">
+                    <input type="radio" id="sol-corporate" name="solutionType" value="corporate">
+                    <label for="sol-corporate">Site Web Corporate &amp; B2B</label>
+                  </div>
+                  <div class="choice-chip">
+                    <input type="radio" id="sol-automation" name="solutionType" value="automation">
+                    <label for="sol-automation">Automatisation &amp; API</label>
+                  </div>
+                  <div class="choice-chip">
+                    <input type="radio" id="sol-other" name="solutionType" value="other">
+                    <label for="sol-other">Autre</label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-section-group">
+                <legend class="form-legend">2. Enveloppe budgétaire estimée *</legend>
+                <div class="chip-grid">
+                  <div class="choice-chip">
+                    <input type="radio" id="bud-1" name="budget" value="< 150 000 DZD">
+                    <label for="bud-1">&lt; 150 000 DZD</label>
+                  </div>
+                  <div class="choice-chip">
+                    <input type="radio" id="bud-2" name="budget" value="150 000 – 400 000 DZD" checked>
+                    <label for="bud-2">150 000 – 400 000 DZD</label>
+                  </div>
+                  <div class="choice-chip">
+                    <input type="radio" id="bud-3" name="budget" value="400 000 – 900 000 DZD">
+                    <label for="bud-3">400 000 – 900 000 DZD</label>
+                  </div>
+                  <div class="choice-chip">
+                    <input type="radio" id="bud-4" name="budget" value="> 900 000 DZD / Sur cahier des charges">
+                    <label for="bud-4">&gt; 900 000 DZD / Cahier des charges</label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-section-group">
+                <legend class="form-legend">3. Délai souhaité de mise en production *</legend>
+                <div class="chip-grid">
+                  <div class="choice-chip">
+                    <input type="radio" id="del-1" name="timeline" value="Urgent (< 1 mois)">
+                    <label for="del-1">Urgent (&lt; 1 mois)</label>
+                  </div>
+                  <div class="choice-chip">
+                    <input type="radio" id="del-2" name="timeline" value="1 à 3 mois" checked>
+                    <label for="del-2">1 à 3 mois</label>
+                  </div>
+                  <div class="choice-chip">
+                    <input type="radio" id="del-3" name="timeline" value="3 à 6 mois">
+                    <label for="del-3">3 à 6 mois</label>
+                  </div>
+                  <div class="choice-chip">
+                    <input type="radio" id="del-4" name="timeline" value="Phase d'étude & cadrage">
+                    <label for="del-4">Phase d’étude &amp; cadrage</label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="form-fields-grid">
+                <div class="field-group">
+                  <label class="field-label" for="client-name">Nom &amp; Prénom *</label>
+                  <input class="field-input" id="client-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name" placeholder="Ex. Karim Benali">
+                  <span class="field-error" id="err-name" aria-live="polite"></span>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="client-company">Entreprise / Organisation</label>
+                  <input class="field-input" id="client-company" name="company" type="text" autocomplete="organization" placeholder="Ex. Groupe Industriel / Cabinet">
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="client-email">Email professionnel *</label>
+                  <input class="field-input" id="client-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email" placeholder="nom@entreprise.dz">
+                  <span class="field-error" id="err-email" aria-live="polite"></span>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="client-phone">Téléphone / WhatsApp *</label>
+                  <input class="field-input" id="client-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="err-phone" placeholder="+213 5XX XX XX XX">
+                  <span class="field-error" id="err-phone" aria-live="polite"></span>
+                </div>
+
+                <div class="field-group field-group--full">
+                  <label class="field-label" for="client-description">Description du besoin &amp; contraintes techniques *</label>
+                  <textarea class="field-textarea" id="client-description" name="description" required aria-describedby="err-description" placeholder="Décrivez vos objectifs, le nombre d’utilisateurs ou de sites, les modules attendus (pointage, paie, stocks, catalogue normatif, simulateur...) ou vos systèmes existants."></textarea>
+                  <span class="field-error" id="err-description" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">
+                Générer et transmettre la fiche de qualification
+              </button>
+            </form>
+
+            <div class="brief-result" id="brief-result" hidden aria-live="polite">
+              <h3 style="font-size: 1.0625rem; margin-bottom: 4px;">Fiche de qualification prête à transmettre</h3>
+              <p style="font-size: 0.875rem; color: var(--text-secondary);">
+                Votre cahier de cadrage structuré a été compilé. Choisissez votre canal d’envoi direct vers BELDI Mohamed Lamine :
+              </p>
+              <pre class="brief-preview" id="brief-preview"></pre>
+              <div class="brief-actions">
+                <a id="brief-whatsapp-link" href="https://wa.me/213777481928" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  Envoyer via WhatsApp
+                </a>
+                <a id="brief-mailto-link" href="mailto:beldimohamedlamine@gmail.com" class="btn btn-secondary btn-sm">
+                  Ouvrir dans mon client Email
+                </a>
+                <button type="button" id="brief-copy-btn" class="btn btn-secondary btn-sm">
+                  Copier le brief
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand-lockup" aria-label="Softneer — Haut de page" style="margin-bottom: 14px;">
+            <img
+              src="./public/assets/brand/logo-mark.png"
+              alt="Emblème Softneer"
+              class="brand-mark"
+              width="34"
+              height="34"
+            >
+            <span class="brand-wordmark-wrap">
+              <img
+                src="./public/assets/brand/logo-wordmark-light.png"
+                alt="Softneer"
+                class="brand-wordmark"
+                width="112"
+                height="15"
+              >
+              <span class="brand-sub" style="color: var(--text-on-dark-muted);">Software &amp; Network Solutions</span>
+            </span>
+          </a>
+          <p style="font-size: 0.875rem; color: var(--text-on-dark-muted); max-width: 34ch; line-height: 1.6;">
+            Architecture et développement d’applications web métier, systèmes ERP/SIRH conformes et plateformes corporate B2B.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#expertise">Pôles d’expertise</a></li>
+            <li><a href="#produits">Produits HRM+ &amp; Nexére</a></li>
+            <li><a href="#realisations">Réalisations clients</a></li>
+            <li><a href="#methodologie">Méthodologie</a></li>
+            <li><a href="#qualification">Qualifier un projet</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Solutions &amp; Projets</h3>
+          <ul class="footer-links">
+            <li><a href="#produits">HRM+ (SIRH en production)</a></li>
+            <li><a href="#produits">Nexére (ERP en développement)</a></li>
+            <li><a href="#realisations">PMQ Services (Métrologie)</a></li>
+            <li><a href="#realisations">CAB.EX Certification ISO</a></li>
+            <li><a href="#realisations">AHF Consulting QHSE</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Direction Technique</h3>
+          <ul class="footer-links">
+            <li><span style="color: var(--white); font-weight: 600;">BELDI Mohamed Lamine</span></li>
+            <li><a href="mailto:beldimohamedlamine@gmail.com">beldimohamedlamine@gmail.com</a></li>
+            <li><a href="tel:+213777481928">+213 777 48 19 28</a></li>
+            <li><a href="https://wa.me/213777481928" target="_blank" rel="noopener noreferrer">WhatsApp Direct</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Softneer — Software &amp; Network Solutions. Tous droits réservés.</span>
+        <span class="mono-tag" style="color: var(--text-on-dark-muted);">Architecture Web &amp; ERP · Algérie</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Lightbox Modal for Full-Resolution Screenshots & Video -->
+  <dialog id="media-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-title">
+    <div class="lightbox-header">
+      <div>
+        <span class="mono-tag" id="lightbox-counter" style="color: var(--color-signal-dark);">01 / 01</span>
+        <h3 class="lightbox-title" id="lightbox-title">Aperçu média</h3>
+      </div>
+      <button type="button" class="ctrl-btn" id="lightbox-close" aria-label="Fermer l’aperçu">
+        Fermer (Échap)
+      </button>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage"></div>
+    <div class="lightbox-footer">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <div class="video-toolbar-group" id="lightbox-nav-controls">
+        <button type="button" class="ctrl-btn" id="lightbox-prev">Précédent</button>
+        <button type="button" class="ctrl-btn" id="lightbox-next">Suivant</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

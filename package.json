@@ -1,0 +1,12 @@
+{
+  "name": "softneer-corporate-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site web vitrine corporate et solutions logicielles — Softneer (Software & Network Solutions)",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "start": "node scripts/dev-server.mjs",
+    "audit": "node scripts/qa-audit.mjs"
+  }
+}

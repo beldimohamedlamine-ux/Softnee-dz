@@ -1,0 +1,204 @@
+/* ==========================================================================
+   Softneer Design System Tokens — 3-Layer Architecture (WCAG AA Verified)
+   Layer 1: Primitive | Layer 2: Semantic | Layer 3: Component
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. PRIMITIVE TOKENS (Extracted & harmonized with public/assets/brand/logo.jpeg)
+     ------------------------------------------------------------------------ */
+  --navy-950: #050E1F;
+  --navy-900: #011B3C;
+  --navy-800: #0A274E;
+  --navy-700: #123663;
+
+  --slate-950: #090D16;
+  --slate-900: #0F172A;
+  --slate-800: #1E293B;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748B;
+  --slate-400: #94A3B8;
+  --slate-300: #CBD5E1;
+  --slate-200: #E2E8F0;
+  --slate-100: #F1F5F9;
+  --slate-50: #F8FAFC;
+  --white: #FFFFFF;
+
+  --accent-800: #075985;
+  --accent-700: #0369A1;
+  --accent-600: #0284C7;
+  --accent-100: #E0F2FE;
+  --accent-50: #F0F9FF;
+
+  --cyan-400: #1DC3D9;
+  --cyan-300: #67E8F9;
+
+  --emerald-700: #047857;
+  --emerald-600: #059669;
+  --emerald-400: #34D399;
+  --emerald-100: #D1FAE5;
+
+  --amber-700: #B45309;
+  --amber-600: #D97706;
+  --amber-400: #FBBF24;
+  --amber-100: #FEF3C7;
+
+  --red-700: #B91C1C;
+  --red-600: #DC2626;
+  --red-400: #F87171;
+  --red-100: #FEE2E2;
+  --red-50: #FEF2F2;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.75rem;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.6;
+
+  --tracking-display: -0.025em;
+  --tracking-mono: 0.04em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Radii & Precision */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-pill: 9999px;
+  --border-width-hairline: 1px;
+  --icon-stroke: 1.5px;
+  --touch-target-min: 44px;
+
+  /* Motion */
+  --ease-architect: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-architect: 180ms;
+  --duration-base: 200ms;
+
+  /* ------------------------------------------------------------------------
+     2. SEMANTIC TOKENS
+     ------------------------------------------------------------------------ */
+  --bg-page: var(--slate-50);
+  --bg-surface: var(--white);
+  --bg-surface-muted: var(--slate-100);
+  --bg-dark-band: var(--navy-950);
+  --bg-dark-surface: var(--navy-900);
+  --bg-dark-elevated: var(--navy-800);
+
+  --text-primary: var(--slate-950);
+  --text-heading: var(--navy-900);
+  --text-secondary: var(--slate-700);
+  --text-muted: var(--slate-600);
+  --text-on-dark: var(--white);
+  --text-on-dark-muted: var(--slate-300);
+
+  --color-accent: var(--accent-700);
+  --color-accent-hover: var(--accent-800);
+  --color-accent-tint: var(--accent-50);
+  --color-signal-dark: var(--cyan-400);
+  --text-link: var(--accent-700);
+  --text-link-hover: var(--accent-800);
+
+  --border-subtle: var(--slate-200);
+  --border-strong: var(--slate-300);
+  --border-interactive: var(--slate-500);
+  --border-on-dark: rgba(255, 255, 255, 0.12);
+  --border-on-dark-strong: rgba(255, 255, 255, 0.24);
+  --border-interactive-dark: rgba(255, 255, 255, 0.38);
+  --border-hairline: var(--border-width-hairline) solid var(--border-subtle);
+  --border-hairline-dark: var(--border-width-hairline) solid var(--border-on-dark);
+
+  /* Accessible WCAG >= 3:1 Focus Indicators */
+  --focus-outline: 2px solid var(--accent-700);
+  --focus-outline-dark: 2px solid var(--cyan-400);
+  --focus-outline-offset: 2px;
+  --focus-ring: 0 0 0 3px rgba(3, 105, 161, 0.75);
+  --focus-ring-dark: 0 0 0 3px rgba(29, 195, 217, 0.75);
+  --shadow-hairline: 0 1px 2px rgba(1, 27, 60, 0.04);
+
+  /* Semantic Status Tokens (WCAG AA >= 4.5:1) */
+  --status-success-text: var(--emerald-700);
+  --status-success-bg: var(--emerald-100);
+  --status-success-dark: var(--emerald-400);
+
+  --status-warning-text: var(--amber-700);
+  --status-warning-bg: var(--amber-100);
+  --status-warning-dark: var(--amber-400);
+
+  --status-error-text: var(--red-700);
+  --status-error-bg: var(--red-50);
+  --status-error-dark: var(--red-400);
+
+  /* ------------------------------------------------------------------------
+     3. COMPONENT TOKENS (Strictly referencing Semantic Layer)
+     ------------------------------------------------------------------------ */
+  --container-max: 1240px;
+  --container-gutter-mobile: var(--space-5);
+  --container-gutter-desktop: var(--space-8);
+  --header-height: 72px;
+
+  --btn-min-height: var(--touch-target-min);
+  --btn-primary-bg: var(--text-heading);
+  --btn-primary-bg-hover: var(--color-accent);
+  --btn-primary-text: var(--bg-surface);
+
+  --btn-secondary-bg: var(--bg-surface);
+  --btn-secondary-bg-hover: var(--bg-surface-muted);
+  --btn-secondary-border: var(--border-strong);
+  --btn-secondary-text: var(--text-heading);
+
+  --card-bg: var(--bg-surface);
+  --card-border: var(--border-hairline);
+  --card-radius: var(--radius-lg);
+  --card-padding: var(--space-6);
+
+  --input-bg: var(--bg-surface);
+  --input-border: var(--border-interactive);
+  --input-border-focus: var(--color-accent);
+  --input-border-error: var(--status-error-text);
+  --input-min-height: var(--touch-target-min);
+  --input-radius: var(--radius-md);
+
+  --frame-bg: var(--bg-surface);
+  --frame-topbar-bg: var(--bg-surface-muted);
+  --frame-border: var(--border-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-architect: 0ms;
+    --duration-base: 0ms;
+  }
+}
