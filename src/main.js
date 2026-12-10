@@ -5,6 +5,64 @@ document.documentElement.classList.add('js-ready');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* --------------------------------------------------------------------------
+   Shared Roving Focus Helper for ARIA Role="tablist"
+   -------------------------------------------------------------------------- */
+function bindTablistRovingFocus(tabs, onActivate) {
+  const tabList = Array.from(tabs);
+  tabList.forEach((tab, idx) => {
+    tab.addEventListener('click', () => onActivate(tab, idx));
+    tab.addEventListener('keydown', (event) => {
+      let nextIdx = null;
+      if (event.key === 'ArrowRight') nextIdx = (idx + 1) % tabList.length;
+      else if (event.key === 'ArrowLeft') nextIdx = (idx - 1 + tabList.length) % tabList.length;
+      else if (event.key === 'Home') nextIdx = 0;
+      else if (event.key === 'End') nextIdx = tabList.length - 1;
+
+      if (nextIdx !== null) {
+        event.preventDefault();
+        tabList[nextIdx].focus();
+        onActivate(tabList[nextIdx], nextIdx);
+      }
+    });
+  });
+}
+
+function buildMediaNode(mediaItem, { autoplayVideo = false } = {}) {
+  if (mediaItem.type === 'video') {
+    const video = document.createElement('video');
+    video.src = mediaItem.src;
+    video.poster = mediaItem.poster;
+    video.width = mediaItem.width || 1920;
+    video.height = mediaItem.height || 1080;
+    video.preload = 'metadata';
+    video.muted = mediaItem.muted !== false;
+    video.loop = mediaItem.loop !== false;
+    video.playsInline = true;
+    video.controls = mediaItem.controls !== false;
+    video.setAttribute('aria-label', mediaItem.alt || mediaItem.caption || 'Démonstration vidéo Softneer');
+    if (autoplayVideo && !prefersReducedMotion) {
+      video.autoplay = true;
+    }
+    return video;
+  }
+
+  const picture = document.createElement('picture');
+  if (mediaItem.webp) {
+    const source = document.createElement('source');
+    source.srcset = mediaItem.webp;
+    source.type = 'image/webp';
+    picture.appendChild(source);
+  }
+  const img = document.createElement('img');
+  img.src = mediaItem.fallback || mediaItem.webp;
+  img.alt = mediaItem.alt || '';
+  img.width = mediaItem.width || 1906;
+  img.height = mediaItem.height || 1066;
+  picture.appendChild(img);
+  return picture;
+}
+
+/* --------------------------------------------------------------------------
    1. Mobile Menu Drawer
    -------------------------------------------------------------------------- */
 const menuToggle = document.getElementById('menu-toggle');
@@ -40,7 +98,7 @@ if (menuToggle && mobileDrawer) {
 }
 
 /* --------------------------------------------------------------------------
-   2. Scroll Reveal (Subtle, immediate when reduced-motion is enabled)
+   2. Scroll Reveal
    -------------------------------------------------------------------------- */
 const revealEls = document.querySelectorAll('.reveal');
 if (prefersReducedMotion || !('IntersectionObserver' in window)) {
@@ -61,37 +119,164 @@ if (prefersReducedMotion || !('IntersectionObserver' in window)) {
 }
 
 /* --------------------------------------------------------------------------
-   3. Hero Video Controls & Reduced Motion Respect
+   3. Hero 4-Slide Auto-Progress Diapo (Plane.so Pattern A)
    -------------------------------------------------------------------------- */
-const heroVideo = document.getElementById('hero-demo-video');
-const heroPlayToggle = document.getElementById('hero-play-toggle');
-const heroPlayLabel = document.getElementById('hero-play-label');
-const heroFullModalBtn = document.getElementById('hero-full-modal-btn');
-
-if (heroVideo && heroPlayToggle && heroPlayLabel) {
-  const syncHeroButton = () => {
-    const isPaused = heroVideo.paused;
-    heroPlayToggle.setAttribute('aria-pressed', String(!isPaused));
-    heroPlayLabel.textContent = isPaused ? 'Lire' : 'Pause';
-  };
-
-  if (prefersReducedMotion) {
-    heroVideo.removeAttribute('autoplay');
-    heroVideo.pause();
-    syncHeroButton();
+const HERO_SLIDES = [
+  {
+    type: 'video',
+    src: './public/assets/videos/hrm-ui-loop.mp4',
+    poster: './public/assets/images/optimized/hrm-poster-workflow.webp',
+    width: 1920,
+    height: 1080,
+    controls: false,
+    muted: true,
+    loop: true,
+    url: 'hrm-plus.softneer.dz/legal-registers/art-156',
+    badgeClass: 'status-badge--production',
+    badgeLabel: 'En production',
+    note: 'Séquence UI 1080p extraite de HRM+ (N+1/RH & Art. 156 SHA-256)',
+    alt: 'Démonstration vidéo de l’interface HRM+ : validation N+1/RH et certification SHA-256 du registre Article 156'
+  },
+  {
+    type: 'image',
+    webp: './public/assets/images/optimized/nexere-erp-dashboard.webp',
+    fallback: './public/assets/images/images%20de%20la%20web%20app%20Nex%C3%A9re/Screenshot%202026-12-09%20201318.png',
+    width: 1906,
+    height: 1066,
+    url: 'app.nexere.dz/dashboard',
+    badgeClass: 'status-badge--development',
+    badgeLabel: 'En développement',
+    note: 'Console R&D de Nexére : KPIs en DZD, stocks, qualité, RH et maintenance GMAO',
+    alt: 'Console centrale de l’ERP Nexére en cours de développement'
+  },
+  {
+    type: 'image',
+    webp: './public/assets/images/optimized/pmq-thermal-simulator.webp',
+    fallback: './public/assets/images/images%20du%20site%20web%20PMQ/Screenshot%202026-12-09%20194038.png',
+    width: 1182,
+    height: 709,
+    url: 'pmq-services.dz/simulateur-thermique',
+    badgeClass: 'status-badge--delivered',
+    badgeLabel: 'Déployé',
+    note: 'Simulateur interactif de cartographie thermique conçu pour PMQ Services',
+    alt: 'Simulateur interactif de cartographie thermique sur le site web PMQ Services'
+  },
+  {
+    type: 'image',
+    webp: './public/assets/images/optimized/cabex-iso-portal.webp',
+    fallback: './public/assets/images/image%20du%20site%20web%20CABEX/Screenshot%202026-12-09%20194509.png',
+    width: 1888,
+    height: 816,
+    url: 'cabex.dz/certification-iso',
+    badgeClass: 'status-badge--delivered',
+    badgeLabel: 'Déployé',
+    note: 'Portail corporate B2B de EURL CAB.EX Certification Algeria',
+    alt: 'Portail de certification ISO de EURL CAB.EX Certification Algeria'
   }
+];
 
-  heroPlayToggle.addEventListener('click', () => {
-    if (heroVideo.paused) {
-      heroVideo.play().catch(() => {});
-    } else {
-      heroVideo.pause();
+const heroViewport = document.getElementById('hero-diapo-viewport');
+const heroUrlEl = document.getElementById('hero-diapo-url');
+const heroBadgeEl = document.getElementById('hero-diapo-badge');
+const heroNoteEl = document.getElementById('hero-diapo-note');
+const heroTabs = document.querySelectorAll('[data-hero-slide]');
+const heroAutoToggle = document.getElementById('hero-auto-toggle');
+const heroAutoLabel = document.getElementById('hero-auto-label');
+const heroShell = document.getElementById('hero-diapo-shell');
+
+let heroIndex = 0;
+let heroAutoEnabled = !prefersReducedMotion;
+let heroPausedByInteraction = false;
+let heroProgress = 0;
+let heroLastTick = performance.now();
+const HERO_SLIDE_MS = 7000;
+
+function updateHeroProgressBars(percent) {
+  heroTabs.forEach((tab, idx) => {
+    const bar = tab.querySelector('.diapo-tab-progress');
+    if (bar) {
+      bar.style.width = idx === heroIndex ? `${percent}%` : '0%';
     }
-    syncHeroButton();
+  });
+}
+
+function setHeroSlide(idx) {
+  const slide = HERO_SLIDES[idx];
+  if (!slide || !heroViewport) return;
+  heroIndex = idx;
+  heroProgress = 0;
+
+  heroTabs.forEach((tab, i) => {
+    const active = i === idx;
+    tab.classList.toggle('is-active', active);
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
   });
 
-  heroVideo.addEventListener('play', syncHeroButton);
-  heroVideo.addEventListener('pause', syncHeroButton);
+  heroViewport.setAttribute('aria-labelledby', `hero-tab-${idx}`);
+  heroUrlEl.textContent = slide.url;
+  heroNoteEl.textContent = slide.note;
+  heroBadgeEl.className = `status-badge ${slide.badgeClass}`;
+  heroBadgeEl.textContent = slide.badgeLabel;
+
+  heroViewport.innerHTML = '';
+  const node = buildMediaNode(slide, { autoplayVideo: true });
+  heroViewport.appendChild(node);
+  if (node.tagName === 'VIDEO' && !prefersReducedMotion) {
+    node.play().catch(() => {});
+  }
+  updateHeroProgressBars(0);
+}
+
+if (heroTabs.length) {
+  if (prefersReducedMotion) {
+    const initialVid = document.getElementById('hero-demo-video');
+    if (initialVid) {
+      initialVid.removeAttribute('autoplay');
+      initialVid.pause();
+    }
+    if (heroAutoLabel) heroAutoLabel.textContent = 'Diapo auto : Manuel';
+    if (heroAutoToggle) heroAutoToggle.setAttribute('aria-pressed', 'false');
+  }
+
+  bindTablistRovingFocus(heroTabs, (tab) => {
+    const idx = Number(tab.getAttribute('data-hero-slide'));
+    setHeroSlide(idx);
+  });
+
+  heroAutoToggle?.addEventListener('click', () => {
+    heroAutoEnabled = !heroAutoEnabled;
+    heroAutoToggle.setAttribute('aria-pressed', String(heroAutoEnabled));
+    heroAutoLabel.textContent = heroAutoEnabled ? 'Diapo auto : Active' : 'Diapo auto : Pause';
+    if (!heroAutoEnabled) updateHeroProgressBars(0);
+  });
+
+  heroShell?.addEventListener('mouseenter', () => { heroPausedByInteraction = true; });
+  heroShell?.addEventListener('mouseleave', () => {
+    heroPausedByInteraction = false;
+    heroLastTick = performance.now();
+  });
+  heroShell?.addEventListener('focusin', () => { heroPausedByInteraction = true; });
+  heroShell?.addEventListener('focusout', () => {
+    heroPausedByInteraction = false;
+    heroLastTick = performance.now();
+  });
+
+  const tickHeroDiapo = (now) => {
+    const dt = now - heroLastTick;
+    heroLastTick = now;
+
+    if (heroAutoEnabled && !heroPausedByInteraction && !document.hidden) {
+      heroProgress += (dt / HERO_SLIDE_MS) * 100;
+      if (heroProgress >= 100) {
+        setHeroSlide((heroIndex + 1) % HERO_SLIDES.length);
+      } else {
+        updateHeroProgressBars(heroProgress);
+      }
+    }
+    requestAnimationFrame(tickHeroDiapo);
+  };
+  requestAnimationFrame(tickHeroDiapo);
 }
 
 /* --------------------------------------------------------------------------
@@ -123,36 +308,20 @@ function renderLightboxItem() {
   lightboxStage.innerHTML = '';
 
   if (item.type === 'video') {
-    const video = document.createElement('video');
-    video.src = item.fullSrc || item.src;
-    video.poster = item.poster || './public/assets/images/optimized/hrm-poster-workflow.webp';
-    video.width = item.width || 1920;
-    video.height = item.height || 1080;
-    video.preload = 'metadata';
-    video.controls = true;
-    video.playsInline = true;
-    if (!item.withAudio) {
-      video.muted = true;
-      video.loop = true;
-    }
-    video.setAttribute('aria-label', item.alt || item.title);
+    const video = buildMediaNode(
+      {
+        ...item,
+        src: item.fullSrc || item.src,
+        muted: !item.withAudio,
+        loop: !item.withAudio,
+        controls: true
+      },
+      { autoplayVideo: false }
+    );
     lightboxStage.appendChild(video);
     video.play().catch(() => {});
   } else {
-    const picture = document.createElement('picture');
-    if (item.webp) {
-      const source = document.createElement('source');
-      source.srcset = item.webp;
-      source.type = 'image/webp';
-      picture.appendChild(source);
-    }
-    const img = document.createElement('img');
-    img.src = item.fallback || item.webp;
-    img.alt = item.alt || item.title;
-    img.width = item.width || 1920;
-    img.height = item.height || 1080;
-    picture.appendChild(img);
-    lightboxStage.appendChild(picture);
+    lightboxStage.appendChild(buildMediaNode(item));
   }
 }
 
@@ -180,11 +349,9 @@ if (lightbox) {
     lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
     renderLightboxItem();
   });
-
   lightbox.addEventListener('click', (event) => {
     if (event.target === lightbox) closeLightbox();
   });
-
   lightbox.addEventListener('close', () => {
     const activeVideo = lightboxStage.querySelector('video');
     if (activeVideo) activeVideo.pause();
@@ -193,7 +360,6 @@ if (lightbox) {
       lastTriggerEl.focus();
     }
   });
-
   document.addEventListener('keydown', (event) => {
     if (!lightbox.open) return;
     if (event.key === 'ArrowLeft' && lightboxItems.length > 1) {
@@ -206,30 +372,31 @@ if (lightbox) {
   });
 }
 
-if (heroFullModalBtn) {
-  heroFullModalBtn.addEventListener('click', () => {
-    openLightbox(
-      [
-        {
-          title: 'HRM+ — Présentation complète du produit (1080p · Audio)',
-          type: 'video',
-          src: './public/assets/videos/hrm-full-demo.mp4',
-          poster: './public/assets/images/optimized/hrm-poster-sha256.webp',
-          width: 1920,
-          height: 1080,
-          withAudio: true,
-          caption: 'Présentation complète HRM+ : validation hiérarchique N+1/RH, certification en 1 clic du registre légal Art. 156 (horodatage UTC, QR Code, SHA-256) et suivi des échéances CNAS.',
-          alt: 'Vidéo complète de présentation de l’application SIRH HRM+'
-        }
-      ],
-      0,
-      heroFullModalBtn
-    );
-  });
+function openHrmFullAudio(triggerEl) {
+  openLightbox(
+    [
+      {
+        title: 'HRM+ — Présentation complète du produit (1080p · Audio)',
+        type: 'video',
+        src: './public/assets/videos/hrm-full-demo.mp4',
+        poster: './public/assets/images/optimized/hrm-poster-sha256.webp',
+        width: 1920,
+        height: 1080,
+        withAudio: true,
+        caption: 'Présentation complète HRM+ : validation hiérarchique N+1/RH, certification en 1 clic du registre légal Art. 156 (horodatage UTC, QR Code, SHA-256) et suivi des échéances CNAS.',
+        alt: 'Vidéo complète de présentation de l’application SIRH HRM+'
+      }
+    ],
+    0,
+    triggerEl
+  );
 }
 
+document.getElementById('hero-full-modal-btn')?.addEventListener('click', (e) => openHrmFullAudio(e.currentTarget));
+document.getElementById('hrm-audio-btn')?.addEventListener('click', (e) => openHrmFullAudio(e.currentTarget));
+
 /* --------------------------------------------------------------------------
-   5. Proprietary Products Interactive Stage (HRM+ & Nexére)
+   5. Dark Band HRM+ Split Accordion Stepper & Nexére Lightbox
    -------------------------------------------------------------------------- */
 const HRM_MEDIA_VIEWS = {
   loop: {
@@ -241,7 +408,7 @@ const HRM_MEDIA_VIEWS = {
     muted: true,
     loop: true,
     url: 'hrm-plus.softneer.dz/workflow-n1-art156',
-    caption: 'Extrait 1080p issu de l’application HRM+ : validation hiérarchique N+1/RH, export certifié du registre Art. 156 (horodatage UTC, QR Code, hash SHA-256) et suivi des échéances CNAS.'
+    caption: 'Extrait 1080p issu de l’application HRM+ : validation hiérarchique N+1/RH, certification du registre Art. 156 et alertes CNAS.'
   },
   sha256: {
     type: 'video',
@@ -252,18 +419,7 @@ const HRM_MEDIA_VIEWS = {
     muted: true,
     loop: true,
     url: 'hrm-plus.softneer.dz/legal-registers/art-156-sha256',
-    caption: 'Séquence dédiée au registre légal Art. 156 (Loi 90-11 & Loi 15-04) : certification cryptographique SHA-256, identifiant UUID, horodatage UTC et alertes d’échéances CNAS.'
-  },
-  full: {
-    type: 'video',
-    src: './public/assets/videos/hrm-full-demo.mp4',
-    poster: './public/assets/images/optimized/hrm-poster-workflow.webp',
-    width: 1920,
-    height: 1080,
-    muted: false,
-    loop: false,
-    url: 'hrm-plus.softneer.dz/presentation-complete-audio',
-    caption: 'Présentation complète HRM+ avec piste audio (21 secondes, 1080p) : du contrôle de l’Inspection du Travail à la conformité instantanée.'
+    caption: 'Focus sur le registre légal Art. 156 (Loi 90-11 & Loi 15-04) : signature SHA-256, UUID, horodatage UTC, QR Code et compte à rebours CNAS.'
   },
   analytics: {
     type: 'image',
@@ -272,7 +428,7 @@ const HRM_MEDIA_VIEWS = {
     width: 1906,
     height: 1066,
     url: 'hrm-plus.softneer.dz/dashboard/analytics',
-    caption: 'Workforce & Talent Analytics : effectifs actifs, départements, demandes en cours, trajectoire d’embauche sur 12 mois et répartition par service.',
+    caption: 'Workforce & Talent Analytics : effectifs actifs, courbe d’embauche sur 12 mois et concentration par département.',
     alt: 'Tableau de bord analytique HRM+ montrant les effectifs, la courbe d’embauche sur 12 mois et la répartition par département'
   },
   portal: {
@@ -282,7 +438,7 @@ const HRM_MEDIA_VIEWS = {
     width: 1774,
     height: 947,
     url: 'hrm-plus.softneer.dz/portal',
-    caption: 'Portail unifié HRM+ reliant 8 modules métiers : HR Management, Time & Attendance, Automated Payroll, Leave & Absences, Loans & Advances, Employee Portal, G29/301 bis et ATS.',
+    caption: 'Portail unifié HRM+ reliant 8 modules : HR Management, Pointage, Paie automatisée, Congés, Prêts, ATS, G29/301 bis et Portail Employé.',
     alt: 'Portail de connexion HRM+ illustrant les 8 modules connectés'
   }
 };
@@ -302,56 +458,11 @@ function renderHrmStage(key) {
   hrmStageCaption.textContent = view.caption;
   hrmStageViewport.innerHTML = '';
 
-  if (view.type === 'video') {
-    const video = document.createElement('video');
-    video.src = view.src;
-    video.poster = view.poster;
-    video.width = view.width;
-    video.height = view.height;
-    video.preload = 'metadata';
-    video.controls = true;
-    video.playsInline = true;
-    video.muted = view.muted;
-    video.loop = view.loop;
-    video.setAttribute('aria-label', view.caption);
-    hrmStageViewport.appendChild(video);
-    if (view.muted && !prefersReducedMotion) {
-      video.play().catch(() => {});
-    }
-  } else {
-    const picture = document.createElement('picture');
-    const source = document.createElement('source');
-    source.srcset = view.webp;
-    source.type = 'image/webp';
-    const img = document.createElement('img');
-    img.src = view.fallback;
-    img.alt = view.alt;
-    img.width = view.width;
-    img.height = view.height;
-    picture.appendChild(source);
-    picture.appendChild(img);
-    hrmStageViewport.appendChild(picture);
+  const node = buildMediaNode(view, { autoplayVideo: view.muted });
+  hrmStageViewport.appendChild(node);
+  if (node.tagName === 'VIDEO' && view.muted && !prefersReducedMotion) {
+    node.play().catch(() => {});
   }
-}
-
-function bindTablistRovingFocus(tabs, onActivate) {
-  const tabList = Array.from(tabs);
-  tabList.forEach((tab, idx) => {
-    tab.addEventListener('click', () => onActivate(tab, idx));
-    tab.addEventListener('keydown', (event) => {
-      let nextIdx = null;
-      if (event.key === 'ArrowRight') nextIdx = (idx + 1) % tabList.length;
-      else if (event.key === 'ArrowLeft') nextIdx = (idx - 1 + tabList.length) % tabList.length;
-      else if (event.key === 'Home') nextIdx = 0;
-      else if (event.key === 'End') nextIdx = tabList.length - 1;
-
-      if (nextIdx !== null) {
-        event.preventDefault();
-        tabList[nextIdx].focus();
-        onActivate(tabList[nextIdx], nextIdx);
-      }
-    });
-  });
 }
 
 bindTablistRovingFocus(hrmTabs, (tab) => {
@@ -374,7 +485,7 @@ document.getElementById('hrm-open-lightbox-btn')?.addEventListener('click', (e) 
   const items = keys.map((k) => ({
     ...HRM_MEDIA_VIEWS[k],
     title: `HRM+ — ${HRM_MEDIA_VIEWS[k].url}`,
-    withAudio: k === 'full'
+    withAudio: false
   }));
   openLightbox(items, startIdx, e.currentTarget);
 });
@@ -390,200 +501,262 @@ document.getElementById('nexere-open-lightbox-btn')?.addEventListener('click', (
 });
 
 /* --------------------------------------------------------------------------
-   6. Showcase / Réalisations Rendering & Filtering
+   6. Interactive Case-Study Diapo Deck & Thumbnail Strip (Cal.com + Retool)
    -------------------------------------------------------------------------- */
-const showcaseGrid = document.getElementById('showcase-grid');
-const filterBtns = document.querySelectorAll('.filter-btn');
+const filterBtns = document.querySelectorAll('[data-filter]');
+const showcaseCounter = document.getElementById('showcase-counter');
+const showcasePrev = document.getElementById('showcase-prev');
+const showcaseNext = document.getElementById('showcase-next');
+const projectTabsContainer = document.getElementById('showcase-project-tabs');
+const thumbsContainer = document.getElementById('showcase-thumbs');
 
-function buildMediaNode(mediaItem) {
-  if (mediaItem.type === 'video') {
-    const video = document.createElement('video');
-    video.src = mediaItem.src;
-    video.poster = mediaItem.poster;
-    video.width = mediaItem.width;
-    video.height = mediaItem.height;
-    video.preload = 'metadata';
-    video.muted = true;
-    video.loop = true;
-    video.playsInline = true;
-    video.controls = true;
-    video.setAttribute('aria-label', mediaItem.alt);
-    return video;
-  }
+const deckViewport = document.getElementById('deck-viewport');
+const deckUrl = document.getElementById('deck-url');
+const deckSubtabs = document.getElementById('deck-subtabs');
+const deckCaption = document.getElementById('deck-caption');
+const deckCategory = document.getElementById('deck-category');
+const deckStatus = document.getElementById('deck-status');
+const deckTitle = document.getElementById('deck-title');
+const deckSector = document.getElementById('deck-sector');
+const deckSummary = document.getElementById('deck-summary');
+const deckChallenge = document.getElementById('deck-challenge');
+const deckHighlights = document.getElementById('deck-highlights');
+const deckTags = document.getElementById('deck-tags');
+const deckSimilarBtn = document.getElementById('deck-similar-btn');
+const deckZoomBtn = document.getElementById('deck-zoom-btn');
 
-  const picture = document.createElement('picture');
-  if (mediaItem.webp) {
-    const source = document.createElement('source');
-    source.srcset = mediaItem.webp;
-    source.type = 'image/webp';
-    picture.appendChild(source);
+let activeFilter = 'all';
+let visibleProjects = [...PROJECTS];
+let activeProjectIdx = 0;
+let activeSubMediaIdx = 0;
+
+function renderDeckMedia() {
+  const project = visibleProjects[activeProjectIdx];
+  if (!project || !deckViewport) return;
+  const mediaItem = project.media[activeSubMediaIdx] || project.media[0];
+
+  deckUrl.textContent = mediaItem.urlLabel;
+  deckCaption.textContent = mediaItem.caption;
+  deckViewport.innerHTML = '';
+  const node = buildMediaNode(mediaItem, { autoplayVideo: true });
+  deckViewport.appendChild(node);
+  if (node.tagName === 'VIDEO' && !prefersReducedMotion) {
+    node.play().catch(() => {});
   }
-  const img = document.createElement('img');
-  img.src = mediaItem.fallback || mediaItem.webp;
-  img.alt = mediaItem.alt;
-  img.width = mediaItem.width;
-  img.height = mediaItem.height;
-  img.loading = 'lazy';
-  picture.appendChild(img);
-  return picture;
 }
 
-function createProjectCard(project, index) {
-  const card = document.createElement('article');
-  card.className = `showcase-card reveal is-visible${index === 0 ? ' showcase-card--featured' : ''}`;
-  card.dataset.category = project.category;
+function renderActiveProject() {
+  const project = visibleProjects[activeProjectIdx];
+  if (!project) return;
+  activeSubMediaIdx = 0;
 
-  const statusClass =
+  if (showcaseCounter) {
+    showcaseCounter.textContent = `${String(activeProjectIdx + 1).padStart(2, '0')} / ${String(visibleProjects.length).padStart(2, '0')}`;
+  }
+
+  deckCategory.textContent = project.categoryLabel;
+  deckStatus.textContent = project.statusLabel;
+  deckStatus.className = `status-badge ${
     project.status === 'production'
       ? 'status-badge--production'
       : project.status === 'development'
         ? 'status-badge--development'
-        : 'status-badge--delivered';
+        : 'status-badge--delivered'
+  }`;
+  deckTitle.textContent = project.title;
+  deckSector.textContent = `${project.client} · ${project.sector}`;
+  deckSummary.textContent = project.summary;
+  deckChallenge.textContent = project.challenge;
 
-  const viewportId = `showcase-viewport-${project.id}`;
-  const mediaTabsHtml =
-    project.media.length > 1
-      ? `<div class="media-switcher" role="tablist" aria-label="Vues de ${project.title}">
-          ${project.media
-            .map(
-              (m, idx) =>
-                `<button type="button" class="switch-pill${idx === 0 ? ' is-active' : ''}" id="tab-${project.id}-${idx}" role="tab" aria-selected="${idx === 0}" aria-controls="${viewportId}" tabindex="${idx === 0 ? '0' : '-1'}" data-media-idx="${idx}">${m.tabLabel}</button>`
-            )
-            .join('')}
-        </div>`
-      : '';
+  deckHighlights.innerHTML = project.highlights
+    .map(
+      (h) => `
+      <li>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span>${h}</span>
+      </li>`
+    )
+    .join('');
 
-  const firstMedia = project.media[0];
-  const panelRoleAttrs = project.media.length > 1 ? ` role="tabpanel" aria-labelledby="tab-${project.id}-0"` : '';
+  deckTags.innerHTML = project.techTags.map((t) => `<span class="tech-tag">${t}</span>`).join('');
+  deckSimilarBtn.setAttribute('data-select-solution', project.solutionTarget);
+  deckSimilarBtn.setAttribute('data-prefill-note', `Projet similaire à : ${project.title}`);
 
-  card.innerHTML = `
-    <div class="showcase-visual">
-      ${mediaTabsHtml}
-      <div class="app-frame">
-        <div class="app-frame-bar">
-          <span class="frame-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span class="frame-address" data-url-el>${firstMedia.urlLabel}</span>
-          <button type="button" class="ctrl-btn" data-zoom-btn style="font-size:0.75rem;">
-            Agrandir
-          </button>
-        </div>
-        <div class="frame-viewport" id="${viewportId}"${panelRoleAttrs} data-viewport-el></div>
-      </div>
-      <p class="media-caption" data-caption-el>${firstMedia.caption}</p>
-    </div>
-
-    <div class="showcase-body">
-      <div>
-        <div class="showcase-top">
-          <span class="mono-tag" style="color: var(--color-accent);">${project.categoryLabel}</span>
-          <span class="status-badge ${statusClass}">${project.statusLabel}</span>
-        </div>
-        <h3 class="showcase-title">${project.title}</h3>
-        <p class="showcase-sector">${project.client} · ${project.sector}</p>
-        <p style="margin-top: 12px; font-size: 0.9375rem; color: var(--text-secondary);">${project.summary}</p>
-
-        <div class="showcase-challenge" style="margin-top: 14px;">
-          <strong style="color: var(--text-heading);">Enjeu technique :</strong> ${project.challenge}
-        </div>
-
-        <ul class="deliverables-list" style="margin-top: 14px; margin-bottom: 0;">
-          ${project.highlights
-            .map(
-              (item) => `
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>${item}</span>
-              </li>`
-            )
-            .join('')}
-        </ul>
-      </div>
-
-      <div>
-        <div class="tag-row" style="margin-bottom: 14px;">
-          ${project.techTags.map((t) => `<span class="tech-tag">${t}</span>`).join('')}
-        </div>
-        <div class="showcase-actions">
-          <button type="button" class="btn btn-secondary btn-sm" data-inspect-btn>
-            Inspecter les médias (${project.media.length})
-          </button>
-          <button type="button" class="inline-action-link" data-select-solution="${project.solutionTarget}" data-prefill-note="Projet similaire à : ${project.title}" style="background:none;border:0;padding:0;">
-            Demander un projet similaire
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  `;
-
-  const viewportEl = card.querySelector('[data-viewport-el]');
-  const urlEl = card.querySelector('[data-url-el]');
-  const captionEl = card.querySelector('[data-caption-el]');
-  let activeMediaIdx = 0;
-
-  const setCardMedia = (idx) => {
-    activeMediaIdx = idx;
-    const item = project.media[idx];
-    viewportEl.innerHTML = '';
-    viewportEl.appendChild(buildMediaNode(item));
-    urlEl.textContent = item.urlLabel;
-    captionEl.textContent = item.caption;
-  };
-
-  setCardMedia(0);
-
-  const tabBtns = card.querySelectorAll('[data-media-idx]');
-  bindTablistRovingFocus(tabBtns, (btn) => {
-    const idx = Number(btn.dataset.mediaIdx);
-    tabBtns.forEach((b) => {
-      const active = b === btn;
-      b.classList.toggle('is-active', active);
-      b.setAttribute('aria-selected', String(active));
-      b.tabIndex = active ? 0 : -1;
+  // Render sub-screen tabs
+  deckSubtabs.innerHTML = '';
+  if (project.media.length > 1) {
+    deckSubtabs.hidden = false;
+    project.media.forEach((m, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `segmented-pill${idx === 0 ? ' is-active' : ''}`;
+      btn.id = `deck-subtab-${project.id}-${idx}`;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(idx === 0));
+      btn.setAttribute('aria-controls', 'deck-viewport');
+      btn.tabIndex = idx === 0 ? 0 : -1;
+      btn.textContent = m.tabLabel;
+      deckSubtabs.appendChild(btn);
     });
-    if (btn.id) viewportEl.setAttribute('aria-labelledby', btn.id);
-    setCardMedia(idx);
+    const subButtons = deckSubtabs.querySelectorAll('[role="tab"]');
+    bindTablistRovingFocus(subButtons, (btn, idx) => {
+      activeSubMediaIdx = idx;
+      subButtons.forEach((b) => {
+        const selected = b === btn;
+        b.classList.toggle('is-active', selected);
+        b.setAttribute('aria-selected', String(selected));
+        b.tabIndex = selected ? 0 : -1;
+      });
+      deckViewport.setAttribute('aria-labelledby', btn.id);
+      renderDeckMedia();
+    });
+    deckViewport.setAttribute('aria-labelledby', subButtons[0].id);
+  } else {
+    deckSubtabs.hidden = true;
+    deckViewport.removeAttribute('aria-labelledby');
+  }
+
+  // Sync top pill track & bottom thumbnail strip active state
+  projectTabsContainer?.querySelectorAll('[role="tab"]').forEach((btn, idx) => {
+    const active = idx === activeProjectIdx;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+    btn.tabIndex = active ? 0 : -1;
   });
 
-  const openCardLightbox = (triggerEl) => {
+  thumbsContainer?.querySelectorAll('.thumb-tile').forEach((tile) => {
+    tile.classList.toggle('is-active', tile.dataset.projectId === project.id);
+  });
+
+  renderDeckMedia();
+}
+
+function buildShowcaseControls() {
+  if (!projectTabsContainer || !thumbsContainer) return;
+
+  projectTabsContainer.innerHTML = '';
+  visibleProjects.forEach((p, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `segmented-pill${idx === activeProjectIdx ? ' is-active' : ''}`;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', String(idx === activeProjectIdx));
+    btn.tabIndex = idx === activeProjectIdx ? 0 : -1;
+    btn.textContent = p.title.split(' — ')[0];
+    projectTabsContainer.appendChild(btn);
+  });
+
+  bindTablistRovingFocus(projectTabsContainer.querySelectorAll('[role="tab"]'), (_btn, idx) => {
+    activeProjectIdx = idx;
+    renderActiveProject();
+  });
+
+  // Update thumbnails visibility
+  thumbsContainer.querySelectorAll('.thumb-tile').forEach((tile) => {
+    const match = activeFilter === 'all' || tile.dataset.category === activeFilter;
+    tile.hidden = !match;
+  });
+
+  renderActiveProject();
+}
+
+if (thumbsContainer) {
+  PROJECTS.forEach((p) => {
+    const thumbMedia = p.media.find((m) => m.type === 'image') || p.media[0];
+    const thumbSrc = thumbMedia.webp || thumbMedia.poster;
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'thumb-tile';
+    tile.dataset.projectId = p.id;
+    tile.dataset.category = p.category;
+    tile.innerHTML = `
+      <div class="thumb-img-wrap">
+        <img src="${thumbSrc}" alt="Aperçu ${p.title}" width="${thumbMedia.width || 1906}" height="${thumbMedia.height || 1066}" loading="lazy">
+      </div>
+      <span class="thumb-title">${p.title.split(' — ')[0]}</span>
+      <span class="thumb-sub">${p.statusLabel}</span>
+    `;
+    tile.addEventListener('click', () => {
+      const idx = visibleProjects.findIndex((vp) => vp.id === p.id);
+      if (idx >= 0) {
+        activeProjectIdx = idx;
+        renderActiveProject();
+      }
+    });
+    thumbsContainer.appendChild(tile);
+  });
+
+  buildShowcaseControls();
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.filter;
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      visibleProjects =
+        activeFilter === 'all'
+          ? [...PROJECTS]
+          : PROJECTS.filter((p) => p.category === activeFilter);
+      activeProjectIdx = 0;
+      buildShowcaseControls();
+    });
+  });
+
+  showcasePrev?.addEventListener('click', () => {
+    activeProjectIdx = (activeProjectIdx - 1 + visibleProjects.length) % visibleProjects.length;
+    renderActiveProject();
+  });
+
+  showcaseNext?.addEventListener('click', () => {
+    activeProjectIdx = (activeProjectIdx + 1) % visibleProjects.length;
+    renderActiveProject();
+  });
+
+  deckZoomBtn?.addEventListener('click', (e) => {
+    const project = visibleProjects[activeProjectIdx];
+    if (!project) return;
     openLightbox(
       project.media.map((m) => ({
         ...m,
         title: `${project.title} — ${m.tabLabel}`,
         withAudio: false
       })),
-      activeMediaIdx,
-      triggerEl
+      activeSubMediaIdx,
+      e.currentTarget
     );
-  };
-
-  card.querySelector('[data-zoom-btn]')?.addEventListener('click', (e) => openCardLightbox(e.currentTarget));
-  card.querySelector('[data-inspect-btn]')?.addEventListener('click', (e) => openCardLightbox(e.currentTarget));
-
-  return card;
+  });
 }
 
-if (showcaseGrid) {
-  PROJECTS.forEach((project, idx) => {
-    showcaseGrid.appendChild(createProjectCard(project, idx));
-  });
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter;
-      filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-
-      const cards = showcaseGrid.querySelectorAll('.showcase-card');
-      cards.forEach((card) => {
-        const match = filter === 'all' || card.dataset.category === filter;
-        card.hidden = !match;
+// Jump from WorkOS 5-tile systems strip directly to the selected project in the Diapo
+document.querySelectorAll('[data-jump-project]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const targetId = btn.getAttribute('data-jump-project');
+    if (activeFilter !== 'all') {
+      activeFilter = 'all';
+      visibleProjects = [...PROJECTS];
+      filterBtns.forEach((b) => {
+        const isAll = b.dataset.filter === 'all';
+        b.classList.toggle('is-active', isAll);
+        b.setAttribute('aria-pressed', String(isAll));
       });
+      buildShowcaseControls();
+    }
+    const idx = visibleProjects.findIndex((p) => p.id === targetId);
+    if (idx >= 0) {
+      activeProjectIdx = idx;
+      renderActiveProject();
+    }
+    document.getElementById('realisations')?.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth'
     });
   });
-}
+});
 
 /* --------------------------------------------------------------------------
-   7. Pre-fill Qualification Form from Expertise / Product / Showcase CTAs
+   7. Pre-fill Qualification Form
    -------------------------------------------------------------------------- */
 const qualificationSection = document.getElementById('qualification');
 const descriptionField = document.getElementById('client-description');
@@ -666,7 +839,6 @@ if (form) {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-
     let firstInvalid = null;
 
     if (!nameInput.value.trim() || nameInput.value.trim().length < 2) {
@@ -677,8 +849,7 @@ if (form) {
     }
 
     const emailVal = emailInput.value.trim();
-    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
-    if (!emailValid) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
       setError(emailInput, 'err-email', 'Veuillez saisir une adresse email valide.');
       firstInvalid = firstInvalid || emailInput;
     } else {
@@ -686,8 +857,7 @@ if (form) {
     }
 
     const phoneVal = phoneInput.value.trim();
-    const digitsCount = phoneVal.replace(/\D/g, '').length;
-    if (digitsCount < 8) {
+    if (phoneVal.replace(/\D/g, '').length < 8) {
       setError(phoneInput, 'err-phone', 'Veuillez indiquer un numéro de téléphone ou WhatsApp joignable.');
       firstInvalid = firstInvalid || phoneInput;
     } else {

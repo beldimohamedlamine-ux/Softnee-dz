@@ -1,37 +1,50 @@
 /* ==========================================================================
-   Softneer Layout — Architectural Bands, Grids & Responsive Structure
+   Softneer Layout — Floating Pill Nav, Hero Diapo Stage, Bento & Dark Band
    ========================================================================== */
 
-/* Header & Navigation */
+/* Floating Inset Frosted Pill Header (Cal.com / Vercel) */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  height: var(--header-height);
-  background: rgba(248, 250, 252, 0.94);
-  backdrop-filter: blur(8px);
-  border-bottom: var(--border-hairline);
+  padding: 12px var(--container-gutter-mobile) 0;
+  pointer-events: none;
 }
 
-.header-inner {
+@media (min-width: 768px) {
+  .site-header {
+    padding-inline: var(--container-gutter-desktop);
+  }
+}
+
+.header-bar {
+  pointer-events: auto;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  height: 62px;
+  padding-inline: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-6);
-  height: 100%;
+  gap: var(--space-4);
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 10px;
   min-height: var(--touch-target-min);
   flex-shrink: 0;
 }
 
 .brand-mark {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
 }
 
@@ -42,14 +55,14 @@
 }
 
 .brand-wordmark {
-  height: 15px;
+  height: 14px;
   width: auto;
   object-fit: contain;
 }
 
 .brand-sub {
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.6rem;
   letter-spacing: 0.08em;
   color: var(--text-muted);
   text-transform: uppercase;
@@ -63,24 +76,21 @@
 }
 
 .primary-nav a {
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 500;
-  color: var(--text-secondary);
-  padding: var(--space-2) 0;
-  border-bottom: 1.5px solid transparent;
-  transition: color var(--duration-architect) var(--ease-architect),
-    border-color var(--duration-architect) var(--ease-architect);
+  color: var(--text-muted);
+  padding: 6px 2px;
+  transition: color var(--duration-fast) var(--ease-architect);
 }
 
 .primary-nav a:hover {
-  color: var(--text-heading);
-  border-bottom-color: var(--color-accent);
+  color: var(--text-primary);
 }
 
 .header-actions {
   display: none;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .menu-toggle {
@@ -89,16 +99,20 @@
   justify-content: center;
   width: var(--touch-target-min);
   height: var(--touch-target-min);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   color: var(--text-heading);
 }
 
 .mobile-drawer {
-  border-bottom: var(--border-hairline);
-  background: var(--bg-surface);
-  padding: var(--space-4) var(--container-gutter-mobile) var(--space-6);
+  pointer-events: auto;
+  max-width: var(--container-max);
+  margin: 8px auto 0;
+  background: var(--white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
 }
 
 .mobile-drawer[hidden] {
@@ -108,7 +122,7 @@
 .mobile-drawer-links {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: 2px;
   margin-bottom: var(--space-4);
 }
 
@@ -119,13 +133,13 @@
   padding-inline: var(--space-2);
   font-weight: 500;
   color: var(--text-heading);
-  border-bottom: var(--border-hairline);
+  border-bottom: 1px solid var(--grid-line);
 }
 
 .mobile-drawer-actions {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 @media (min-width: 1024px) {
@@ -140,326 +154,258 @@
   }
 }
 
-/* Section Rhythms */
-.section {
+/* Sections */
+.section-block {
   padding-block: var(--space-16);
-  border-bottom: var(--border-hairline);
 }
 
 @media (min-width: 1024px) {
-  .section {
+  .section-block {
     padding-block: var(--space-20);
   }
 }
 
-/* Hero Section */
+/* Hero Editorial Header + Full-Width Double-Bezel Diapo Stage (Plane.so Pattern) */
 .hero-section {
   padding-top: var(--space-12);
-  padding-bottom: var(--space-12);
-  background: var(--bg-surface);
-  border-bottom: var(--border-hairline);
+  padding-bottom: var(--space-16);
 }
 
 @media (min-width: 1024px) {
   .hero-section {
     padding-top: var(--space-16);
-    padding-bottom: var(--space-16);
+    padding-bottom: var(--space-20);
   }
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-10);
+.hero-editorial {
+  max-width: 860px;
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  margin-bottom: var(--space-10);
 }
 
-@media (min-width: 1024px) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.12fr);
-    gap: var(--space-12);
-  }
+.hero-pill-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-6);
+}
+
+.hero-pill-tag {
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--navy-900);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.65rem;
 }
 
 .hero-title {
-  font-size: clamp(2rem, 3.8vw, 3rem);
-  font-weight: 700;
-  line-height: 1.1;
+  font-size: clamp(2.25rem, 4.4vw, 3.625rem);
+  font-weight: 600;
+  letter-spacing: var(--tracking-hero);
+  line-height: var(--leading-tight);
   margin-bottom: var(--space-5);
 }
 
 .hero-lead {
-  font-size: 1.0625rem;
-  color: var(--text-secondary);
-  line-height: 1.65;
+  font-size: 1.09375rem;
+  color: var(--text-muted);
+  line-height: 1.62;
+  max-width: 64ch;
   margin-bottom: var(--space-8);
-  max-width: 58ch;
 }
 
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-3);
-  margin-bottom: var(--space-8);
 }
 
-.hero-specs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
-  padding-top: var(--space-6);
-  border-top: var(--border-hairline);
+/* WorkOS-style 5-System Architectural Tile Grid */
+.systems-strip {
+  padding-block: var(--space-10);
+  background: var(--bg-canvas);
 }
 
-.hero-spec-item {
+.systems-strip-head {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
 }
 
-.hero-spec-label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.hero-spec-value {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--text-heading);
-}
-
-/* Proof Strip */
-.proof-strip {
-  background: var(--bg-page);
-  border-bottom: var(--border-hairline);
-}
-
-.proof-grid {
+.systems-tile-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  background: var(--white);
 }
 
 @media (min-width: 640px) {
-  .proof-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .systems-tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1024px) {
-  .proof-grid {
-    grid-template-columns: repeat(4, 1fr);
+  .systems-tile-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
-.proof-cell {
-  padding: var(--space-5) var(--space-5);
-  border-bottom: var(--border-hairline);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-@media (min-width: 640px) {
-  .proof-cell {
-    border-right: var(--border-hairline);
-  }
-  .proof-cell:nth-child(2n) {
-    border-right: none;
-  }
-}
-
-@media (min-width: 1024px) {
-  .proof-cell {
-    border-bottom: none;
-    border-right: var(--border-hairline);
-    padding-block: var(--space-6);
-  }
-  .proof-cell:nth-child(2n) {
-    border-right: var(--border-hairline);
-  }
-  .proof-cell:last-child {
-    border-right: none;
-  }
-}
-
-.proof-index {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-accent);
-  font-weight: 600;
-}
-
-.proof-title {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--text-heading);
-}
-
-.proof-sub {
-  font-size: 0.8125rem;
-  color: var(--text-muted);
-}
-
-/* Expertise 2x2 Architectural Matrix */
-.expertise-matrix {
-  display: grid;
-  grid-template-columns: 1fr;
-  background: var(--bg-surface);
-  border: var(--border-hairline);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-
-@media (min-width: 768px) {
-  .expertise-matrix {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.expertise-cell {
-  padding: var(--space-8);
+.system-tile {
+  background: var(--bg-subtle);
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-6);
-  border-bottom: var(--border-hairline);
-  transition: background-color var(--duration-architect) var(--ease-architect);
+  gap: 8px;
+  border: 1px solid var(--grid-line);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration-fast) var(--ease-architect),
+    border-color var(--duration-fast) var(--ease-architect);
 }
 
-.expertise-cell:last-child {
-  border-bottom: none;
+.system-tile:hover {
+  background: var(--bg-well);
+  border-color: var(--gray-300);
 }
 
-@media (min-width: 768px) {
-  .expertise-cell {
-    border-right: var(--border-hairline);
+/* Concentric Bento Grid (Cal.com / WorkOS / Vercel) */
+.bento-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+@media (min-width: 900px) {
+  .bento-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .expertise-cell:nth-child(2n) {
-    border-right: none;
-  }
-  .expertise-cell:nth-last-child(-n + 2) {
-    border-bottom: none;
+
+  .bento-card--wide {
+    grid-column: span 2;
   }
 }
 
-.expertise-cell:hover {
-  background: var(--bg-page);
-}
-
-/* Dark Band — Proprietary Products (HRM+ & Nexere) */
+/* Surgical Dark Band (Plane.so / WorkOS) */
 .dark-band {
   background: var(--bg-dark-band);
   color: var(--text-on-dark);
-  border-bottom: var(--border-hairline-dark);
 }
 
-.products-stack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-10);
-}
-
-.product-panel {
+.dark-stepper-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
-  padding: var(--space-6);
-  background: var(--bg-dark-surface);
-  border: var(--border-hairline-dark);
-  border-radius: var(--radius-xl);
+  align-items: start;
 }
 
 @media (min-width: 1024px) {
-  .product-panel {
-    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.15fr);
-    padding: var(--space-8);
-    align-items: start;
+  .dark-stepper-grid {
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+    gap: var(--space-10);
   }
 }
 
-/* Showcase Grid */
-.showcase-grid {
+.nexere-dark-panel {
+  margin-top: var(--space-12);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--border-on-dark);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
+  align-items: center;
 }
 
 @media (min-width: 1024px) {
-  .showcase-grid {
+  .nexere-dark-panel {
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+    gap: var(--space-10);
+  }
+}
+
+/* Interactive Case-Study Diapo Deck (Cal.com Pattern B + Retool Strip) */
+.diapo-deck-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+  .diapo-deck-grid {
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr);
+    gap: var(--space-8);
+  }
+}
+
+.diapo-thumbs-strip {
+  margin-top: var(--space-6);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .diapo-thumbs-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .showcase-card--featured {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    align-items: stretch;
+@media (min-width: 1024px) {
+  .diapo-thumbs-strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
-/* Methodology Architectural Rail */
-.methodology-grid {
+/* Plane.so Blueprint Methodology (Vertical Left-Rail Columns) */
+.blueprint-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  border: var(--border-hairline);
-  border-radius: var(--radius-lg);
-  background: var(--bg-surface);
-  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
 }
 
 @media (min-width: 768px) {
-  .methodology-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .blueprint-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8) var(--space-6);
   }
 }
 
 @media (min-width: 1024px) {
-  .methodology-grid {
-    grid-template-columns: repeat(4, 1fr);
+  .blueprint-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
   }
 }
 
-.method-step {
-  padding: var(--space-6);
-  border-bottom: var(--border-hairline);
+.blueprint-col {
+  border-left: 1px solid var(--grid-line);
+  padding-left: var(--space-5);
+  padding-right: var(--space-5);
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
-.method-step:last-child {
-  border-bottom: none;
-}
-
-@media (min-width: 768px) {
-  .method-step {
-    border-right: var(--border-hairline);
-  }
-  .method-step:nth-child(2n) {
-    border-right: none;
-  }
-  .method-step:nth-last-child(-n + 2) {
-    border-bottom: none;
-  }
-}
-
-@media (min-width: 1024px) {
-  .method-step {
-    border-bottom: none;
-    border-right: var(--border-hairline);
-  }
-  .method-step:nth-child(2n) {
-    border-right: var(--border-hairline);
-  }
-  .method-step:last-child {
-    border-right: none;
-  }
-}
-
-/* Contact & Qualification Section */
+/* Qualification Section */
 .qualification-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -476,18 +422,19 @@
 
 /* Footer */
 .site-footer {
-  background: var(--bg-dark-surface);
+  background: var(--bg-dark-band);
   color: var(--text-on-dark);
   padding-top: var(--space-16);
   padding-bottom: var(--space-10);
+  border-top: 1px solid var(--border-on-dark);
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-10);
   padding-bottom: var(--space-12);
-  border-bottom: var(--border-hairline-dark);
+  border-bottom: 1px solid var(--border-on-dark);
 }
 
 @media (min-width: 768px) {
