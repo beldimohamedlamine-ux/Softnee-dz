@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Méthodologie d’Ingénierie — Softneer</title>
+  <meta name="description" content="Cycle de livraison logiciel Softneer en 4 jalons vérifiables : Audit & Cahier des charges, Architecture & Prototypage, Développement Agile, Déploiement & Support SLA.">
+  <link rel="canonical" href="https://softneer.dz/methodologie.html">
+  <meta property="og:title" content="Méthodologie d’Ingénierie — Softneer">
+  <meta property="og:description" content="Cycle de livraison architectural en 4 étapes : audit, prototypage, sprints agiles et exploitation sous SLA.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_DZ">
+  <meta property="og:image" content="./public/assets/images/optimized/hrm-modular-portal.webp">
+  <link rel="icon" type="image/png" href="./public/assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles/tokens.css">
+  <link rel="stylesheet" href="./src/styles/base.css">
+  <link rel="stylesheet" href="./src/styles/layout.css">
+  <link rel="stylesheet" href="./src/styles/components.css">
+</head>
+<body data-root-prefix=".">
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="header-bar">
+      <a href="./index.html" class="brand-lockup" aria-label="Softneer — Accueil">
+        <img src="./public/assets/brand/logo-mark.png" alt="Emblème réseau Softneer" class="brand-mark" width="32" height="32">
+        <span class="brand-wordmark-wrap">
+          <img src="./public/assets/brand/logo-wordmark-dark.png" alt="Softneer" class="brand-wordmark" width="104" height="14">
+          <span class="brand-sub">Software &amp; Network Solutions</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <a href="./index.html">Accueil</a>
+        <a href="./produits.html">Produits</a>
+        <a href="./realisations.html">Réalisations</a>
+        <a href="./methodologie.html" aria-current="page">Méthodologie</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="./produits.html#hrm-plus" class="btn btn-secondary btn-sm">Démo HRM+</a>
+        <a href="./contact.html" class="btn btn-primary btn-sm">Démarrer un projet</a>
+      </div>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Ouvrir le menu de navigation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-drawer-links" aria-label="Navigation mobile">
+        <a href="./index.html">Accueil &amp; Services</a>
+        <a href="./produits.html">Produits (HRM+ &amp; Nexére)</a>
+        <a href="./realisations.html">Réalisations</a>
+        <a href="./methodologie.html" aria-current="page">Méthodologie</a>
+        <a href="./contact.html">Contact &amp; Qualification</a>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <a href="./produits.html#hrm-plus" class="btn btn-secondary">Voir la démo HRM+</a>
+        <a href="./contact.html" class="btn btn-primary">Démarrer un projet</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="arch-rail">
+        <div class="container">
+          <div class="page-hero-inner">
+            <span class="eyebrow">Méthodologie d’Exécution</span>
+            <h1 class="page-hero-title">Un cycle de livraison architectural en 4 jalons vérifiables.</h1>
+            <p class="two-tone">
+              <strong>Zéro tunnel opaque.</strong>
+              De l’audit réglementaire initial jusqu’à la formation des équipes et au support SLA, chaque phase produit un livrable validé.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-divider"><div class="grid-divider-rail"><span class="crosshair crosshair--left" aria-hidden="true"></span><span class="crosshair crosshair--right" aria-hidden="true"></span></div></div>
+
+    <section class="section-block" style="background:var(--bg-subtle);">
+      <div class="arch-rail">
+        <div class="container">
+          <ol class="blueprint-grid">
+            <li class="blueprint-col reveal">
+              <span class="method-num">ÉTAPE 01 · CADRAGE</span>
+              <h2 class="method-title" style="font-size:1.125rem;">Audit &amp; Cahier des charges</h2>
+              <p class="method-desc">
+                Analyse complète des processus métiers, des contraintes réglementaires (Loi 90-11, CNAS, ISO, ANPP), des flux utilisateurs et des équipements matériels existants.
+              </p>
+              <ul class="deliverables-list" style="margin-top:6px;">
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Entretiens métiers &amp; cartographie des flux</span>
+                </li>
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Chiffrage budgétaire &amp; planning jalonné</span>
+                </li>
+              </ul>
+              <div class="method-output">Livrable : Spécifications &amp; Chiffrage</div>
+            </li>
+
+            <li class="blueprint-col reveal">
+              <span class="method-num">ÉTAPE 02 · CONCEPTION</span>
+              <h2 class="method-title" style="font-size:1.125rem;">Architecture &amp; Prototypage</h2>
+              <p class="method-desc">
+                Modélisation relationnelle des données, matrice des rôles (RBAC), conception des écrans haute densité et validation interactive avant codage.
+              </p>
+              <ul class="deliverables-list" style="margin-top:6px;">
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Schéma de base de données &amp; APIs</span>
+                </li>
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Maquettes UI validées par vos équipes</span>
+                </li>
+              </ul>
+              <div class="method-output">Livrable : Schéma SI &amp; Maquettes UI</div>
+            </li>
+
+            <li class="blueprint-col reveal">
+              <span class="method-num">ÉTAPE 03 · ENGINEERING</span>
+              <h2 class="method-title" style="font-size:1.125rem;">Développement Agile</h2>
+              <p class="method-desc">
+                Développement itératif par modules prioritaires avec mises à disposition sur environnement de pré-production et tests sur données réelles.
+              </p>
+              <ul class="deliverables-list" style="margin-top:6px;">
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Démonstrations régulières de sprint</span>
+                </li>
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Recette fonctionnelle &amp; sécurité</span>
+                </li>
+              </ul>
+              <div class="method-output">Livrable : Sprints &amp; Recette Client</div>
+            </li>
+
+            <li class="blueprint-col reveal">
+              <span class="method-num">ÉTAPE 04 · EXPLOITATION</span>
+              <h2 class="method-title" style="font-size:1.125rem;">Déploiement &amp; Maintenance</h2>
+              <p class="method-desc">
+                Mise en production sécurisée (serveur local ou cloud dédié), reprise et assainissement de vos historiques, formation et support SLA continu.
+              </p>
+              <ul class="deliverables-list" style="margin-top:6px;">
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Migration des données &amp; formation terrain</span>
+                </li>
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Maintenance corrective &amp; évolutive</span>
+                </li>
+              </ul>
+              <div class="method-output">Livrable : Production &amp; Support SLA</div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-divider"><div class="grid-divider-rail"><span class="crosshair crosshair--left" aria-hidden="true"></span><span class="crosshair crosshair--right" aria-hidden="true"></span></div></div>
+
+    <section class="section-block">
+      <div class="arch-rail">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Standards d’Ingénierie</span>
+            <h2 class="section-title">Exigences techniques appliquées à chaque projet.</h2>
+          </div>
+
+          <div class="spec-grid-2" style="margin-bottom:var(--space-10);">
+            <article class="arch-card reveal">
+              <span class="mono-tag" style="color:var(--color-eyebrow);">01 · INTÉGRITÉ</span>
+              <h3 style="font-size:1.125rem;font-weight:600;">Modélisation Relationnelle &amp; Migration Maîtrisée</h3>
+              <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;">
+                Vos données RH, stocks, factures et journaux d’audit reposent sur des schémas stricts avec scripts de reprise audités pour remplacer vos fichiers Excel sans perte d’historique.
+              </p>
+            </article>
+
+            <article class="arch-card reveal">
+              <span class="mono-tag" style="color:var(--color-eyebrow);">02 · SÉCURITÉ</span>
+              <h3 style="font-size:1.125rem;font-weight:600;">RBAC, Traçabilité &amp; Scellé SHA-256</h3>
+              <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;">
+                Séparation stricte des permissions par rôle (Employé, N+1, RH, Direction, Admin) et journalisation horodatée UTC des opérations critiques et exports.
+              </p>
+            </article>
+
+            <article class="arch-card reveal">
+              <span class="mono-tag" style="color:var(--color-eyebrow);">03 · INTERFACE</span>
+              <h3 style="font-size:1.125rem;font-weight:600;">Performance Front-End &amp; Accessibilité WCAG AA</h3>
+              <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;">
+                Interfaces architecturales légères, sans bibliothèques superflues, avec navigation clavier complète, contrastes vérifiés et affichage fluide sur poste bureau comme sur mobile.
+              </p>
+            </article>
+
+            <article class="arch-card reveal">
+              <span class="mono-tag" style="color:var(--color-eyebrow);">04 · CONTINUITÉ</span>
+              <h3 style="font-size:1.125rem;font-weight:600;">Documentation, Transfert &amp; Support Direct</h3>
+              <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;">
+                Chaque livraison inclut la documentation technique, les guides d’administration et un interlocuteur direct pour les évolutions réglementaires ou métier.
+              </p>
+            </article>
+          </div>
+
+          <div class="cta-banner">
+            <div class="cta-banner-copy">
+              <h3 style="font-size:1.375rem;font-weight:600;">Démarrez la phase de cadrage</h3>
+              <p style="font-size:0.9375rem;color:var(--text-muted);">
+                Partagez vos objectifs et contraintes pour planifier l’audit initial sous 24 à 48h ouvrées.
+              </p>
+            </div>
+            <div class="cta-banner-actions">
+              <a href="./contact.html" class="btn btn-primary">Qualifier mon projet →</a>
+              <a href="./realisations.html" class="btn btn-secondary">Voir nos réalisations</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="./index.html" class="brand-lockup" aria-label="Softneer — Accueil" style="margin-bottom:14px;">
+            <img src="./public/assets/brand/logo-mark.png" alt="Emblème Softneer" class="brand-mark" width="32" height="32">
+            <span class="brand-wordmark-wrap">
+              <img src="./public/assets/brand/logo-wordmark-light.png" alt="Softneer" class="brand-wordmark" width="104" height="14">
+              <span class="brand-sub" style="color:var(--text-on-dark-muted);">Software &amp; Network Solutions</span>
+            </span>
+          </a>
+          <p style="font-size:0.875rem;color:var(--text-on-dark-muted);max-width:34ch;line-height:1.6;">
+            Architecture et développement d’applications web métier, systèmes ERP/SIRH et plateformes corporate B2B.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Pages</h3>
+          <ul class="footer-links">
+            <li><a href="./index.html">Accueil &amp; Services</a></li>
+            <li><a href="./produits.html">Produits (HRM+ &amp; Nexére)</a></li>
+            <li><a href="./realisations.html">Réalisations</a></li>
+            <li><a href="./methodologie.html">Méthodologie</a></li>
+            <li><a href="./contact.html">Contact &amp; Qualification</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Études de Cas &amp; Légal</h3>
+          <ul class="footer-links">
+            <li><a href="./realisations/hrm-plus.html">HRM+ (SIRH en production)</a></li>
+            <li><a href="./realisations/nexere-erp.html">Nexére (ERP en développement)</a></li>
+            <li><a href="./realisations/pmq-services.html">PMQ Services (Métrologie)</a></li>
+            <li><a href="./mentions-legales.html">Mentions légales</a></li>
+            <li><a href="./confidentialite.html">Politique de confidentialité</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Direction Technique</h3>
+          <ul class="footer-links">
+            <li><span style="color:var(--white);font-weight:600;">BELDI Mohamed Lamine</span></li>
+            <li><a href="mailto:beldimohamedlamine@gmail.com">beldimohamedlamine@gmail.com</a></li>
+            <li><a href="tel:+213777481928">+213 777 48 19 28</a></li>
+            <li><a href="https://wa.me/213777481928" target="_blank" rel="noopener noreferrer">WhatsApp Direct</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Softneer — Software &amp; Network Solutions. Tous droits réservés.</span>
+        <span class="mono-tag" style="color:var(--text-on-dark-muted);">Architecture Web &amp; ERP · Algérie</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

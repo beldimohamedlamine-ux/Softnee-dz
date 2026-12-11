@@ -3,6 +3,13 @@ import { PROJECTS, SOLUTIONS_MAP } from './data/projects.js';
 document.documentElement.classList.add('js-ready');
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ROOT_PREFIX = document.body?.dataset?.rootPrefix || '.';
+
+function resolveAssetPath(p) {
+  if (!p) return '';
+  if (ROOT_PREFIX === '.' || !p.startsWith('./')) return p;
+  return `${ROOT_PREFIX}/${p.slice(2)}`;
+}
 
 /* --------------------------------------------------------------------------
    Shared Roving Focus Helper for ARIA Role="tablist"
@@ -27,11 +34,14 @@ function bindTablistRovingFocus(tabs, onActivate) {
   });
 }
 
-function buildMediaNode(mediaItem, { autoplayVideo = false } = {}) {
+function buildMediaNode(mediaItem, { autoplayVideo = false, preferInline = false } = {}) {
   if (mediaItem.type === 'video') {
     const video = document.createElement('video');
-    video.src = mediaItem.src;
-    video.poster = mediaItem.poster;
+    const chosenSrc = preferInline
+      ? (mediaItem.inlineSrc || mediaItem.src)
+      : (mediaItem.fullSrc || mediaItem.src);
+    video.src = resolveAssetPath(chosenSrc);
+    video.poster = resolveAssetPath(mediaItem.poster);
     video.width = mediaItem.width || 1920;
     video.height = mediaItem.height || 1080;
     video.preload = 'metadata';
@@ -43,18 +53,33 @@ function buildMediaNode(mediaItem, { autoplayVideo = false } = {}) {
     if (autoplayVideo && !prefersReducedMotion) {
       video.autoplay = true;
     }
+    if (mediaItem.subtitlesFr) {
+      const track = document.createElement('track');
+      track.kind = 'subtitles';
+      track.srclang = 'fr';
+      track.label = 'Français';
+      track.src = resolveAssetPath(mediaItem.subtitlesFr);
+      track.default = true;
+      video.appendChild(track);
+    }
     return video;
   }
 
   const picture = document.createElement('picture');
+  if (mediaItem.avif) {
+    const avifSource = document.createElement('source');
+    avifSource.srcset = resolveAssetPath(mediaItem.avif);
+    avifSource.type = 'image/avif';
+    picture.appendChild(avifSource);
+  }
   if (mediaItem.webp) {
-    const source = document.createElement('source');
-    source.srcset = mediaItem.webp;
-    source.type = 'image/webp';
-    picture.appendChild(source);
+    const webpSource = document.createElement('source');
+    webpSource.srcset = resolveAssetPath(mediaItem.webp);
+    webpSource.type = 'image/webp';
+    picture.appendChild(webpSource);
   }
   const img = document.createElement('img');
-  img.src = mediaItem.fallback || mediaItem.webp;
+  img.src = resolveAssetPath(mediaItem.fallback || mediaItem.webp);
   img.alt = mediaItem.alt || '';
   img.width = mediaItem.width || 1906;
   img.height = mediaItem.height || 1066;
@@ -63,7 +88,7 @@ function buildMediaNode(mediaItem, { autoplayVideo = false } = {}) {
 }
 
 /* --------------------------------------------------------------------------
-   1. Mobile Menu Drawer
+   1. Mobile Menu Drawer (Shared across all pages)
    -------------------------------------------------------------------------- */
 const menuToggle = document.getElementById('menu-toggle');
 const mobileDrawer = document.getElementById('mobile-drawer');
@@ -98,7 +123,7 @@ if (menuToggle && mobileDrawer) {
 }
 
 /* --------------------------------------------------------------------------
-   2. Scroll Reveal
+   2. Scroll Reveal (Shared across all pages)
    -------------------------------------------------------------------------- */
 const revealEls = document.querySelectorAll('.reveal');
 if (prefersReducedMotion || !('IntersectionObserver' in window)) {
@@ -119,136 +144,176 @@ if (prefersReducedMotion || !('IntersectionObserver' in window)) {
 }
 
 /* --------------------------------------------------------------------------
-   3. Hero 4-Slide Auto-Progress Diapo (Plane.so Pattern A)
+   3. Hero Compact Left-Sliding Diapo with Touch Swipe (index.html)
    -------------------------------------------------------------------------- */
-const HERO_SLIDES = [
-  {
-    type: 'video',
-    src: './public/assets/videos/hrm-ui-loop.mp4',
-    poster: './public/assets/images/optimized/hrm-poster-workflow.webp',
-    width: 1920,
-    height: 1080,
-    controls: false,
-    muted: true,
-    loop: true,
-    url: 'hrm-plus.softneer.dz/legal-registers/art-156',
-    badgeClass: 'status-badge--production',
-    badgeLabel: 'En production',
-    note: 'Séquence UI 1080p extraite de HRM+ (N+1/RH & Art. 156 SHA-256)',
-    alt: 'Démonstration vidéo de l’interface HRM+ : validation N+1/RH et certification SHA-256 du registre Article 156'
-  },
-  {
-    type: 'image',
-    webp: './public/assets/images/optimized/nexere-erp-dashboard.webp',
-    fallback: './public/assets/images/images%20de%20la%20web%20app%20Nex%C3%A9re/Screenshot%202026-12-09%20201318.png',
-    width: 1906,
-    height: 1066,
-    url: 'app.nexere.dz/dashboard',
-    badgeClass: 'status-badge--development',
-    badgeLabel: 'En développement',
-    note: 'Console R&D de Nexére : KPIs en DZD, stocks, qualité, RH et maintenance GMAO',
-    alt: 'Console centrale de l’ERP Nexére en cours de développement'
-  },
-  {
-    type: 'image',
-    webp: './public/assets/images/optimized/pmq-thermal-simulator.webp',
-    fallback: './public/assets/images/images%20du%20site%20web%20PMQ/Screenshot%202026-12-09%20194038.png',
-    width: 1182,
-    height: 709,
-    url: 'pmq-services.dz/simulateur-thermique',
-    badgeClass: 'status-badge--delivered',
-    badgeLabel: 'Déployé',
-    note: 'Simulateur interactif de cartographie thermique conçu pour PMQ Services',
-    alt: 'Simulateur interactif de cartographie thermique sur le site web PMQ Services'
-  },
-  {
-    type: 'image',
-    webp: './public/assets/images/optimized/cabex-iso-portal.webp',
-    fallback: './public/assets/images/image%20du%20site%20web%20CABEX/Screenshot%202026-12-09%20194509.png',
-    width: 1888,
-    height: 816,
-    url: 'cabex.dz/certification-iso',
-    badgeClass: 'status-badge--delivered',
-    badgeLabel: 'Déployé',
-    note: 'Portail corporate B2B de EURL CAB.EX Certification Algeria',
-    alt: 'Portail de certification ISO de EURL CAB.EX Certification Algeria'
-  }
+const HERO_SLIDE_META = [
+  { badgeClass: 'status-badge--production', badgeLabel: 'En production' },
+  { badgeClass: 'status-badge--development', badgeLabel: 'En développement' },
+  { badgeClass: 'status-badge--delivered', badgeLabel: 'Déployé' },
+  { badgeClass: 'status-badge--delivered', badgeLabel: 'Déployé' },
+  { badgeClass: 'status-badge--delivered', badgeLabel: 'Déployé' }
 ];
 
-const heroViewport = document.getElementById('hero-diapo-viewport');
-const heroUrlEl = document.getElementById('hero-diapo-url');
+const heroSliderTrack = document.getElementById('hero-slider-track');
+const heroTitleTrack = document.getElementById('hero-title-track');
 const heroBadgeEl = document.getElementById('hero-diapo-badge');
-const heroNoteEl = document.getElementById('hero-diapo-note');
-const heroTabs = document.querySelectorAll('[data-hero-slide]');
+const heroDots = document.querySelectorAll('[data-hero-dot]');
+const heroPrevBtn = document.getElementById('hero-prev-btn');
+const heroNextBtn = document.getElementById('hero-next-btn');
 const heroAutoToggle = document.getElementById('hero-auto-toggle');
 const heroAutoLabel = document.getElementById('hero-auto-label');
 const heroShell = document.getElementById('hero-diapo-shell');
+const heroDemoVideo = document.getElementById('hero-demo-video');
 
+const HERO_SLIDE_COUNT = HERO_SLIDE_META.length;
+const HERO_SLIDE_MS = 5500;
 let heroIndex = 0;
+let heroTrackPos = 0;
 let heroAutoEnabled = !prefersReducedMotion;
 let heroPausedByInteraction = false;
 let heroProgress = 0;
 let heroLastTick = performance.now();
-const HERO_SLIDE_MS = 7000;
+let heroSnapping = false;
 
-function updateHeroProgressBars(percent) {
-  heroTabs.forEach((tab, idx) => {
-    const bar = tab.querySelector('.diapo-tab-progress');
-    if (bar) {
-      bar.style.width = idx === heroIndex ? `${percent}%` : '0%';
+function updateHeroDotProgress(percent) {
+  heroDots.forEach((dot, idx) => {
+    const fill = dot.querySelector('.diapo-dot-fill');
+    if (fill) {
+      fill.style.width = idx === heroIndex ? `${percent}%` : '0%';
     }
   });
 }
 
-function setHeroSlide(idx) {
-  const slide = HERO_SLIDES[idx];
-  if (!slide || !heroViewport) return;
-  heroIndex = idx;
+function syncHeroMetaAndDots() {
+  const meta = HERO_SLIDE_META[heroIndex];
+  if (heroBadgeEl && meta) {
+    heroBadgeEl.className = `status-badge ${meta.badgeClass}`;
+    heroBadgeEl.textContent = meta.badgeLabel;
+  }
+  heroDots.forEach((dot, i) => {
+    const active = i === heroIndex;
+    dot.classList.toggle('is-active', active);
+    dot.setAttribute('aria-selected', String(active));
+  });
+  if (heroDemoVideo) {
+    if (heroIndex === 0 && !prefersReducedMotion) {
+      heroDemoVideo.play().catch(() => {});
+    } else {
+      heroDemoVideo.pause();
+    }
+  }
+}
+
+function applyHeroTransform(pos, instant = false) {
+  if (!heroSliderTrack || !heroTitleTrack) return;
+  heroSliderTrack.classList.toggle('no-transition', instant);
+  heroTitleTrack.classList.toggle('no-transition', instant);
+  const offset = `translate3d(-${pos * 100}%, 0, 0)`;
+  heroSliderTrack.style.transform = offset;
+  heroTitleTrack.style.transform = offset;
+}
+
+function goToHeroSlide(targetIdx, { forceLeftWrap = false } = {}) {
+  if (!heroSliderTrack || !heroTitleTrack || heroSnapping) return;
   heroProgress = 0;
 
-  heroTabs.forEach((tab, i) => {
-    const active = i === idx;
-    tab.classList.toggle('is-active', active);
-    tab.setAttribute('aria-selected', String(active));
-    tab.tabIndex = active ? 0 : -1;
-  });
+  if (forceLeftWrap && heroIndex === HERO_SLIDE_COUNT - 1 && targetIdx === 0) {
+    heroIndex = 0;
+    heroTrackPos = HERO_SLIDE_COUNT;
+    syncHeroMetaAndDots();
+    updateHeroDotProgress(0);
+    applyHeroTransform(heroTrackPos, false);
 
-  heroViewport.setAttribute('aria-labelledby', `hero-tab-${idx}`);
-  heroUrlEl.textContent = slide.url;
-  heroNoteEl.textContent = slide.note;
-  heroBadgeEl.className = `status-badge ${slide.badgeClass}`;
-  heroBadgeEl.textContent = slide.badgeLabel;
-
-  heroViewport.innerHTML = '';
-  const node = buildMediaNode(slide, { autoplayVideo: true });
-  heroViewport.appendChild(node);
-  if (node.tagName === 'VIDEO' && !prefersReducedMotion) {
-    node.play().catch(() => {});
+    if (prefersReducedMotion) {
+      heroTrackPos = 0;
+      applyHeroTransform(0, true);
+    } else {
+      heroSnapping = true;
+    }
+    return;
   }
-  updateHeroProgressBars(0);
+
+  heroIndex = (targetIdx + HERO_SLIDE_COUNT) % HERO_SLIDE_COUNT;
+  heroTrackPos = heroIndex;
+  syncHeroMetaAndDots();
+  updateHeroDotProgress(0);
+  applyHeroTransform(heroTrackPos, prefersReducedMotion);
 }
 
-if (heroTabs.length) {
-  if (prefersReducedMotion) {
-    const initialVid = document.getElementById('hero-demo-video');
-    if (initialVid) {
-      initialVid.removeAttribute('autoplay');
-      initialVid.pause();
+if (heroSliderTrack && heroTitleTrack) {
+  const firstSlide = heroSliderTrack.firstElementChild;
+  const firstTitle = heroTitleTrack.firstElementChild;
+  if (firstSlide && firstTitle) {
+    const cloneSlide = firstSlide.cloneNode(true);
+    cloneSlide.setAttribute('aria-hidden', 'true');
+    const cloneVid = cloneSlide.querySelector('video');
+    if (cloneVid) {
+      cloneVid.removeAttribute('id');
+      cloneVid.removeAttribute('autoplay');
     }
-    if (heroAutoLabel) heroAutoLabel.textContent = 'Diapo auto : Manuel';
+    heroSliderTrack.appendChild(cloneSlide);
+
+    const cloneTitle = firstTitle.cloneNode(true);
+    cloneTitle.setAttribute('aria-hidden', 'true');
+    heroTitleTrack.appendChild(cloneTitle);
+  }
+
+  heroSliderTrack.addEventListener('transitionend', (event) => {
+    if (event.target !== heroSliderTrack || !heroSnapping) return;
+    heroSnapping = false;
+    heroTrackPos = 0;
+    applyHeroTransform(0, true);
+  });
+
+  if (prefersReducedMotion && heroDemoVideo) {
+    heroDemoVideo.removeAttribute('autoplay');
+    heroDemoVideo.pause();
+    if (heroAutoLabel) heroAutoLabel.textContent = 'Manuel';
     if (heroAutoToggle) heroAutoToggle.setAttribute('aria-pressed', 'false');
   }
 
-  bindTablistRovingFocus(heroTabs, (tab) => {
-    const idx = Number(tab.getAttribute('data-hero-slide'));
-    setHeroSlide(idx);
+  heroPrevBtn?.addEventListener('click', () => {
+    goToHeroSlide((heroIndex - 1 + HERO_SLIDE_COUNT) % HERO_SLIDE_COUNT);
+  });
+
+  heroNextBtn?.addEventListener('click', () => {
+    const nextIdx = (heroIndex + 1) % HERO_SLIDE_COUNT;
+    goToHeroSlide(nextIdx, { forceLeftWrap: heroIndex === HERO_SLIDE_COUNT - 1 });
+  });
+
+  // Mobile touch swipe support
+  let swipeStartX = 0;
+  let swipeStartY = 0;
+  heroSliderTrack.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    swipeStartX = e.touches[0].clientX;
+    swipeStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  heroSliderTrack.addEventListener('touchend', (e) => {
+    if (!e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - swipeStartX;
+    const dy = e.changedTouches[0].clientY - swipeStartY;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) {
+        const nextIdx = (heroIndex + 1) % HERO_SLIDE_COUNT;
+        goToHeroSlide(nextIdx, { forceLeftWrap: heroIndex === HERO_SLIDE_COUNT - 1 });
+      } else {
+        goToHeroSlide((heroIndex - 1 + HERO_SLIDE_COUNT) % HERO_SLIDE_COUNT);
+      }
+    }
+  }, { passive: true });
+
+  bindTablistRovingFocus(heroDots, (dot) => {
+    const idx = Number(dot.getAttribute('data-hero-dot'));
+    goToHeroSlide(idx);
   });
 
   heroAutoToggle?.addEventListener('click', () => {
     heroAutoEnabled = !heroAutoEnabled;
     heroAutoToggle.setAttribute('aria-pressed', String(heroAutoEnabled));
-    heroAutoLabel.textContent = heroAutoEnabled ? 'Diapo auto : Active' : 'Diapo auto : Pause';
-    if (!heroAutoEnabled) updateHeroProgressBars(0);
+    if (heroAutoLabel) heroAutoLabel.textContent = heroAutoEnabled ? 'Auto' : 'Pause';
+    if (!heroAutoEnabled) updateHeroDotProgress(0);
   });
 
   heroShell?.addEventListener('mouseenter', () => { heroPausedByInteraction = true; });
@@ -266,12 +331,13 @@ if (heroTabs.length) {
     const dt = now - heroLastTick;
     heroLastTick = now;
 
-    if (heroAutoEnabled && !heroPausedByInteraction && !document.hidden) {
+    if (heroAutoEnabled && !heroPausedByInteraction && !heroSnapping && !document.hidden) {
       heroProgress += (dt / HERO_SLIDE_MS) * 100;
       if (heroProgress >= 100) {
-        setHeroSlide((heroIndex + 1) % HERO_SLIDES.length);
+        const nextIdx = (heroIndex + 1) % HERO_SLIDE_COUNT;
+        goToHeroSlide(nextIdx, { forceLeftWrap: heroIndex === HERO_SLIDE_COUNT - 1 });
       } else {
-        updateHeroProgressBars(heroProgress);
+        updateHeroDotProgress(heroProgress);
       }
     }
     requestAnimationFrame(tickHeroDiapo);
@@ -280,110 +346,87 @@ if (heroTabs.length) {
 }
 
 /* --------------------------------------------------------------------------
-   4. Accessible Lightbox Modal (Images & HD Video)
+   4. Pure Frameless Media Popup Helper (With accessible SR close + focus restore)
    -------------------------------------------------------------------------- */
-const lightbox = document.getElementById('media-lightbox');
-const lightboxTitle = document.getElementById('lightbox-title');
-const lightboxCounter = document.getElementById('lightbox-counter');
-const lightboxStage = document.getElementById('lightbox-stage');
-const lightboxCaption = document.getElementById('lightbox-caption');
-const lightboxClose = document.getElementById('lightbox-close');
-const lightboxPrev = document.getElementById('lightbox-prev');
-const lightboxNext = document.getElementById('lightbox-next');
-const lightboxNavControls = document.getElementById('lightbox-nav-controls');
+function setupPureMediaDialog(dialogEl, stageEl) {
+  if (!dialogEl || !stageEl) return null;
+  let triggerEl = null;
 
-let lightboxItems = [];
-let lightboxIndex = 0;
-let lastTriggerEl = null;
+  const close = () => {
+    if (dialogEl.open) dialogEl.close();
+  };
 
-function renderLightboxItem() {
-  if (!lightboxStage || !lightboxItems.length) return;
-  const item = lightboxItems[lightboxIndex];
+  const srCloseBtn = dialogEl.querySelector('[data-dialog-sr-close]');
+  srCloseBtn?.addEventListener('click', close);
 
-  lightboxCounter.textContent = `${String(lightboxIndex + 1).padStart(2, '0')} / ${String(lightboxItems.length).padStart(2, '0')}`;
-  lightboxTitle.textContent = item.title || 'Aperçu Softneer';
-  lightboxCaption.textContent = item.caption || '';
-  lightboxNavControls.hidden = lightboxItems.length <= 1;
+  dialogEl.addEventListener('click', (event) => {
+    if (event.target === srCloseBtn) return;
+    const rect = stageEl.getBoundingClientRect();
+    const clickedOutside =
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom;
+    if (event.target === dialogEl || clickedOutside) {
+      close();
+    }
+  });
 
-  lightboxStage.innerHTML = '';
+  dialogEl.addEventListener('close', () => {
+    const activeVideo = stageEl.querySelector('video');
+    if (activeVideo) activeVideo.pause();
+    stageEl.innerHTML = '';
+    if (triggerEl && typeof triggerEl.focus === 'function') {
+      triggerEl.focus();
+    }
+  });
 
-  if (item.type === 'video') {
-    const video = buildMediaNode(
-      {
-        ...item,
-        src: item.fullSrc || item.src,
-        muted: !item.withAudio,
-        loop: !item.withAudio,
-        controls: true
-      },
-      { autoplayVideo: false }
-    );
-    lightboxStage.appendChild(video);
-    video.play().catch(() => {});
-  } else {
-    lightboxStage.appendChild(buildMediaNode(item));
-  }
+  return (mediaItem, callerEl = null) => {
+    if (!mediaItem) return;
+    triggerEl = callerEl || document.activeElement;
+    stageEl.innerHTML = '';
+
+    if (mediaItem.type === 'video') {
+      const video = buildMediaNode(
+        {
+          ...mediaItem,
+          muted: !mediaItem.withAudio,
+          loop: !mediaItem.withAudio,
+          controls: true
+        },
+        { autoplayVideo: false, preferInline: false }
+      );
+      stageEl.appendChild(video);
+      dialogEl.showModal();
+      video.play().catch(() => {});
+    } else {
+      stageEl.appendChild(buildMediaNode(mediaItem));
+      dialogEl.showModal();
+    }
+  };
 }
+
+const openPureLightbox = setupPureMediaDialog(
+  document.getElementById('media-lightbox'),
+  document.getElementById('lightbox-stage')
+);
 
 function openLightbox(items, startIndex = 0, triggerEl = null) {
-  if (!lightbox || !items.length) return;
-  lightboxItems = items;
-  lightboxIndex = startIndex;
-  lastTriggerEl = triggerEl || document.activeElement;
-  renderLightboxItem();
-  lightbox.showModal();
-}
-
-function closeLightbox() {
-  if (!lightbox || !lightbox.open) return;
-  lightbox.close();
-}
-
-if (lightbox) {
-  lightboxClose?.addEventListener('click', closeLightbox);
-  lightboxPrev?.addEventListener('click', () => {
-    lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
-    renderLightboxItem();
-  });
-  lightboxNext?.addEventListener('click', () => {
-    lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
-    renderLightboxItem();
-  });
-  lightbox.addEventListener('click', (event) => {
-    if (event.target === lightbox) closeLightbox();
-  });
-  lightbox.addEventListener('close', () => {
-    const activeVideo = lightboxStage.querySelector('video');
-    if (activeVideo) activeVideo.pause();
-    lightboxStage.innerHTML = '';
-    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
-      lastTriggerEl.focus();
-    }
-  });
-  document.addEventListener('keydown', (event) => {
-    if (!lightbox.open) return;
-    if (event.key === 'ArrowLeft' && lightboxItems.length > 1) {
-      lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
-      renderLightboxItem();
-    } else if (event.key === 'ArrowRight' && lightboxItems.length > 1) {
-      lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
-      renderLightboxItem();
-    }
-  });
+  if (!openPureLightbox || !items.length) return;
+  openPureLightbox(items[startIndex] || items[0], triggerEl);
 }
 
 function openHrmFullAudio(triggerEl) {
   openLightbox(
     [
       {
-        title: 'HRM+ — Présentation complète du produit (1080p · Audio)',
         type: 'video',
         src: './public/assets/videos/hrm-full-demo.mp4',
+        subtitlesFr: './public/assets/videos/hrm-full-demo.fr.vtt',
         poster: './public/assets/images/optimized/hrm-poster-sha256.webp',
         width: 1920,
         height: 1080,
         withAudio: true,
-        caption: 'Présentation complète HRM+ : validation hiérarchique N+1/RH, certification en 1 clic du registre légal Art. 156 (horodatage UTC, QR Code, SHA-256) et suivi des échéances CNAS.',
         alt: 'Vidéo complète de présentation de l’application SIRH HRM+'
       }
     ],
@@ -396,33 +439,36 @@ document.getElementById('hero-full-modal-btn')?.addEventListener('click', (e) =>
 document.getElementById('hrm-audio-btn')?.addEventListener('click', (e) => openHrmFullAudio(e.currentTarget));
 
 /* --------------------------------------------------------------------------
-   5. Dark Band HRM+ Split Accordion Stepper & Nexére Lightbox
+   5. Produits Page — HRM+ Split Accordion Stepper & Nexére Lightbox
    -------------------------------------------------------------------------- */
 const HRM_MEDIA_VIEWS = {
   loop: {
     type: 'video',
+    inlineSrc: './public/assets/videos/hrm-ui-loop-720p.mp4',
     src: './public/assets/videos/hrm-ui-loop.mp4',
     poster: './public/assets/images/optimized/hrm-poster-workflow.webp',
-    width: 1920,
-    height: 1080,
+    width: 1280,
+    height: 720,
     muted: true,
     loop: true,
     url: 'hrm-plus.softneer.dz/workflow-n1-art156',
-    caption: 'Extrait 1080p issu de l’application HRM+ : validation hiérarchique N+1/RH, certification du registre Art. 156 et alertes CNAS.'
+    caption: 'Extrait issu de l’application HRM+ : validation hiérarchique N+1/RH, export Art. 156 avec scellé SHA-256 et alertes CNAS.'
   },
   sha256: {
     type: 'video',
+    inlineSrc: './public/assets/videos/hrm-compliance-sha256-720p.mp4',
     src: './public/assets/videos/hrm-compliance-sha256.mp4',
     poster: './public/assets/images/optimized/hrm-poster-sha256.webp',
-    width: 1920,
-    height: 1080,
+    width: 1280,
+    height: 720,
     muted: true,
     loop: true,
     url: 'hrm-plus.softneer.dz/legal-registers/art-156-sha256',
-    caption: 'Focus sur le registre légal Art. 156 (Loi 90-11 & Loi 15-04) : signature SHA-256, UUID, horodatage UTC, QR Code et compte à rebours CNAS.'
+    caption: 'Focus sur le registre Art. 156 (Loi 90-11 & Loi 15-04) : scellé SHA-256, UUID, horodatage UTC, QR Code et compte à rebours CNAS.'
   },
   analytics: {
     type: 'image',
+    avif: './public/assets/images/optimized/hrm-analytics-dashboard.avif',
     webp: './public/assets/images/optimized/hrm-analytics-dashboard.webp',
     fallback: './public/assets/images/images%20de%20la%20web%20app%20HRM%2B/Screenshot%202026-12-09%20194256.png',
     width: 1906,
@@ -433,6 +479,7 @@ const HRM_MEDIA_VIEWS = {
   },
   portal: {
     type: 'image',
+    avif: './public/assets/images/optimized/hrm-modular-portal.avif',
     webp: './public/assets/images/optimized/hrm-modular-portal.webp',
     fallback: './public/assets/images/images%20de%20la%20web%20app%20HRM%2B/Screenshot%202026-12-09%20194230.png',
     width: 1774,
@@ -458,307 +505,175 @@ function renderHrmStage(key) {
   hrmStageCaption.textContent = view.caption;
   hrmStageViewport.innerHTML = '';
 
-  const node = buildMediaNode(view, { autoplayVideo: view.muted });
+  const node = buildMediaNode(view, { autoplayVideo: view.muted, preferInline: true });
   hrmStageViewport.appendChild(node);
   if (node.tagName === 'VIDEO' && view.muted && !prefersReducedMotion) {
     node.play().catch(() => {});
   }
 }
 
-bindTablistRovingFocus(hrmTabs, (tab) => {
-  const key = tab.getAttribute('data-hrm-media');
-  hrmTabs.forEach((btn) => {
-    const isSelected = btn === tab;
-    btn.classList.toggle('is-active', isSelected);
-    btn.setAttribute('aria-selected', String(isSelected));
-    btn.tabIndex = isSelected ? 0 : -1;
+if (hrmTabs.length && hrmStageViewport) {
+  bindTablistRovingFocus(hrmTabs, (tab) => {
+    const key = tab.getAttribute('data-hrm-media');
+    hrmTabs.forEach((btn) => {
+      const isSelected = btn === tab;
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-selected', String(isSelected));
+      btn.tabIndex = isSelected ? 0 : -1;
+    });
+    if (tab.id) hrmStageViewport.setAttribute('aria-labelledby', tab.id);
+    renderHrmStage(key);
   });
-  if (hrmStageViewport && tab.id) {
-    hrmStageViewport.setAttribute('aria-labelledby', tab.id);
-  }
-  renderHrmStage(key);
-});
+}
 
 document.getElementById('hrm-open-lightbox-btn')?.addEventListener('click', (e) => {
   const keys = Object.keys(HRM_MEDIA_VIEWS);
   const startIdx = Math.max(0, keys.indexOf(activeHrmKey));
-  const items = keys.map((k) => ({
-    ...HRM_MEDIA_VIEWS[k],
-    title: `HRM+ — ${HRM_MEDIA_VIEWS[k].url}`,
-    withAudio: false
-  }));
+  const items = keys.map((k) => ({ ...HRM_MEDIA_VIEWS[k], withAudio: false }));
   openLightbox(items, startIdx, e.currentTarget);
 });
 
 document.getElementById('nexere-open-lightbox-btn')?.addEventListener('click', (e) => {
   const nexere = PROJECTS.find((p) => p.id === 'nexere-erp');
   if (!nexere) return;
-  openLightbox(
-    nexere.media.map((m) => ({ ...m, title: nexere.title })),
-    0,
-    e.currentTarget
-  );
+  openLightbox(nexere.media, 0, e.currentTarget);
 });
 
 /* --------------------------------------------------------------------------
-   6. Interactive Case-Study Diapo Deck & Thumbnail Strip (Cal.com + Retool)
+   6. Réalisations & Case-Study Pages — Cards + Pure Media Popup
    -------------------------------------------------------------------------- */
+const cardsGrid = document.getElementById('showcase-cards-grid');
 const filterBtns = document.querySelectorAll('[data-filter]');
-const showcaseCounter = document.getElementById('showcase-counter');
-const showcasePrev = document.getElementById('showcase-prev');
-const showcaseNext = document.getElementById('showcase-next');
-const projectTabsContainer = document.getElementById('showcase-project-tabs');
-const thumbsContainer = document.getElementById('showcase-thumbs');
+const cardsVisibleCount = document.getElementById('cards-visible-count');
 
-const deckViewport = document.getElementById('deck-viewport');
-const deckUrl = document.getElementById('deck-url');
-const deckSubtabs = document.getElementById('deck-subtabs');
-const deckCaption = document.getElementById('deck-caption');
-const deckCategory = document.getElementById('deck-category');
-const deckStatus = document.getElementById('deck-status');
-const deckTitle = document.getElementById('deck-title');
-const deckSector = document.getElementById('deck-sector');
-const deckSummary = document.getElementById('deck-summary');
-const deckChallenge = document.getElementById('deck-challenge');
-const deckHighlights = document.getElementById('deck-highlights');
-const deckTags = document.getElementById('deck-tags');
-const deckSimilarBtn = document.getElementById('deck-similar-btn');
-const deckZoomBtn = document.getElementById('deck-zoom-btn');
+const openPureProjectDemo = setupPureMediaDialog(
+  document.getElementById('project-demo-dialog'),
+  document.getElementById('demo-dialog-stage')
+);
 
-let activeFilter = 'all';
-let visibleProjects = [...PROJECTS];
-let activeProjectIdx = 0;
-let activeSubMediaIdx = 0;
-
-function renderDeckMedia() {
-  const project = visibleProjects[activeProjectIdx];
-  if (!project || !deckViewport) return;
-  const mediaItem = project.media[activeSubMediaIdx] || project.media[0];
-
-  deckUrl.textContent = mediaItem.urlLabel;
-  deckCaption.textContent = mediaItem.caption;
-  deckViewport.innerHTML = '';
-  const node = buildMediaNode(mediaItem, { autoplayVideo: true });
-  deckViewport.appendChild(node);
-  if (node.tagName === 'VIDEO' && !prefersReducedMotion) {
-    node.play().catch(() => {});
-  }
+function openProjectDemoModal(project, triggerEl = null) {
+  if (!openPureProjectDemo || !project || !project.media.length) return;
+  openPureProjectDemo(project.media[0], triggerEl);
 }
 
-function renderActiveProject() {
-  const project = visibleProjects[activeProjectIdx];
-  if (!project) return;
-  activeSubMediaIdx = 0;
-
-  if (showcaseCounter) {
-    showcaseCounter.textContent = `${String(activeProjectIdx + 1).padStart(2, '0')} / ${String(visibleProjects.length).padStart(2, '0')}`;
-  }
-
-  deckCategory.textContent = project.categoryLabel;
-  deckStatus.textContent = project.statusLabel;
-  deckStatus.className = `status-badge ${
-    project.status === 'production'
-      ? 'status-badge--production'
-      : project.status === 'development'
-        ? 'status-badge--development'
-        : 'status-badge--delivered'
-  }`;
-  deckTitle.textContent = project.title;
-  deckSector.textContent = `${project.client} · ${project.sector}`;
-  deckSummary.textContent = project.summary;
-  deckChallenge.textContent = project.challenge;
-
-  deckHighlights.innerHTML = project.highlights
-    .map(
-      (h) => `
-      <li>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        <span>${h}</span>
-      </li>`
-    )
-    .join('');
-
-  deckTags.innerHTML = project.techTags.map((t) => `<span class="tech-tag">${t}</span>`).join('');
-  deckSimilarBtn.setAttribute('data-select-solution', project.solutionTarget);
-  deckSimilarBtn.setAttribute('data-prefill-note', `Projet similaire à : ${project.title}`);
-
-  // Render sub-screen tabs
-  deckSubtabs.innerHTML = '';
-  if (project.media.length > 1) {
-    deckSubtabs.hidden = false;
-    project.media.forEach((m, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `segmented-pill${idx === 0 ? ' is-active' : ''}`;
-      btn.id = `deck-subtab-${project.id}-${idx}`;
-      btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-selected', String(idx === 0));
-      btn.setAttribute('aria-controls', 'deck-viewport');
-      btn.tabIndex = idx === 0 ? 0 : -1;
-      btn.textContent = m.tabLabel;
-      deckSubtabs.appendChild(btn);
-    });
-    const subButtons = deckSubtabs.querySelectorAll('[role="tab"]');
-    bindTablistRovingFocus(subButtons, (btn, idx) => {
-      activeSubMediaIdx = idx;
-      subButtons.forEach((b) => {
-        const selected = b === btn;
-        b.classList.toggle('is-active', selected);
-        b.setAttribute('aria-selected', String(selected));
-        b.tabIndex = selected ? 0 : -1;
-      });
-      deckViewport.setAttribute('aria-labelledby', btn.id);
-      renderDeckMedia();
-    });
-    deckViewport.setAttribute('aria-labelledby', subButtons[0].id);
-  } else {
-    deckSubtabs.hidden = true;
-    deckViewport.removeAttribute('aria-labelledby');
-  }
-
-  // Sync top pill track & bottom thumbnail strip active state
-  projectTabsContainer?.querySelectorAll('[role="tab"]').forEach((btn, idx) => {
-    const active = idx === activeProjectIdx;
-    btn.classList.toggle('is-active', active);
-    btn.setAttribute('aria-selected', String(active));
-    btn.tabIndex = active ? 0 : -1;
+// Case-study page gallery modal triggers (`[data-open-project][data-open-media]`)
+document.querySelectorAll('[data-open-project][data-open-media]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const project = PROJECTS.find((p) => p.id === btn.dataset.openProject);
+    const mediaItem = project?.media.find((m) => m.id === btn.dataset.openMedia);
+    if (mediaItem) openLightbox([mediaItem], 0, btn);
   });
+});
 
-  thumbsContainer?.querySelectorAll('.thumb-tile').forEach((tile) => {
-    tile.classList.toggle('is-active', tile.dataset.projectId === project.id);
-  });
+if (cardsGrid) {
+  PROJECTS.forEach((project) => {
+    const thumbMedia = project.media.find((m) => m.type === 'image') || project.media[0];
+    const hasVideo = project.media.some((m) => m.type === 'video');
+    const mediaBadgeLabel = hasVideo ? 'Démo vidéo' : 'Aperçu';
 
-  renderDeckMedia();
-}
+    const statusClass =
+      project.status === 'production'
+        ? 'status-badge--production'
+        : project.status === 'development'
+          ? 'status-badge--development'
+          : 'status-badge--delivered';
 
-function buildShowcaseControls() {
-  if (!projectTabsContainer || !thumbsContainer) return;
+    const shell = document.createElement('article');
+    shell.className = 'project-card-shell reveal is-visible';
+    shell.dataset.projectId = project.id;
+    shell.dataset.category = project.category;
 
-  projectTabsContainer.innerHTML = '';
-  visibleProjects.forEach((p, idx) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `segmented-pill${idx === activeProjectIdx ? ' is-active' : ''}`;
-    btn.setAttribute('role', 'tab');
-    btn.setAttribute('aria-selected', String(idx === activeProjectIdx));
-    btn.tabIndex = idx === activeProjectIdx ? 0 : -1;
-    btn.textContent = p.title.split(' — ')[0];
-    projectTabsContainer.appendChild(btn);
-  });
-
-  bindTablistRovingFocus(projectTabsContainer.querySelectorAll('[role="tab"]'), (_btn, idx) => {
-    activeProjectIdx = idx;
-    renderActiveProject();
-  });
-
-  // Update thumbnails visibility
-  thumbsContainer.querySelectorAll('.thumb-tile').forEach((tile) => {
-    const match = activeFilter === 'all' || tile.dataset.category === activeFilter;
-    tile.hidden = !match;
-  });
-
-  renderActiveProject();
-}
-
-if (thumbsContainer) {
-  PROJECTS.forEach((p) => {
-    const thumbMedia = p.media.find((m) => m.type === 'image') || p.media[0];
-    const thumbSrc = thumbMedia.webp || thumbMedia.poster;
-    const tile = document.createElement('button');
-    tile.type = 'button';
-    tile.className = 'thumb-tile';
-    tile.dataset.projectId = p.id;
-    tile.dataset.category = p.category;
-    tile.innerHTML = `
-      <div class="thumb-img-wrap">
-        <img src="${thumbSrc}" alt="Aperçu ${p.title}" width="${thumbMedia.width || 1906}" height="${thumbMedia.height || 1066}" loading="lazy">
+    shell.innerHTML = `
+      <button type="button" class="project-card-preview-btn" aria-label="Ouvrir la démonstration média de ${project.title}">
+        <div class="project-card-well">
+          <picture>
+            ${thumbMedia.avif ? `<source srcset="${thumbMedia.avif}" type="image/avif">` : ''}
+            <source srcset="${thumbMedia.webp}" type="image/webp">
+            <img
+              src="${thumbMedia.fallback}"
+              alt="${thumbMedia.alt}"
+              width="${thumbMedia.width}"
+              height="${thumbMedia.height}"
+              loading="lazy"
+            >
+          </picture>
+          <span class="project-card-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            ${mediaBadgeLabel}
+          </span>
+        </div>
+      </button>
+      <div class="project-card-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span class="mono-tag" style="color:var(--color-eyebrow);font-size:0.68rem;">${project.client}</span>
+          <span class="status-badge ${statusClass}">${project.statusLabel}</span>
+        </div>
+        <h2 class="project-card-title">${project.title}</h2>
+        <p class="project-card-summary">${project.summary}</p>
+        <div class="tag-row" style="padding-top:4px;">
+          ${project.techTags.slice(0, 4).map((t) => `<span class="tech-tag">${t}</span>`).join('')}
+        </div>
+        <div class="project-card-actions">
+          <button type="button" class="project-card-demo-link" data-card-demo-trigger>
+            Aperçu rapide
+          </button>
+          <a href="./realisations/${project.slug}.html" class="inline-action-link" style="font-size:0.8125rem;">
+            Étude de cas complète →
+          </a>
+        </div>
       </div>
-      <span class="thumb-title">${p.title.split(' — ')[0]}</span>
-      <span class="thumb-sub">${p.statusLabel}</span>
     `;
-    tile.addEventListener('click', () => {
-      const idx = visibleProjects.findIndex((vp) => vp.id === p.id);
-      if (idx >= 0) {
-        activeProjectIdx = idx;
-        renderActiveProject();
-      }
-    });
-    thumbsContainer.appendChild(tile);
+
+    const previewBtn = shell.querySelector('.project-card-preview-btn');
+    const quickDemoBtn = shell.querySelector('[data-card-demo-trigger]');
+    previewBtn?.addEventListener('click', () => openProjectDemoModal(project, previewBtn));
+    quickDemoBtn?.addEventListener('click', () => openProjectDemoModal(project, quickDemoBtn));
+
+    cardsGrid.appendChild(shell);
   });
 
-  buildShowcaseControls();
+  const applyFilter = (filter) => {
+    filterBtns.forEach((b) => {
+      const active = b.dataset.filter === filter;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    let count = 0;
+    cardsGrid.querySelectorAll('.project-card-shell').forEach((card) => {
+      const match = filter === 'all' || card.dataset.category === filter;
+      card.hidden = !match;
+      if (match) count += 1;
+    });
+    if (cardsVisibleCount) {
+      cardsVisibleCount.textContent = `${count} réalisation${count > 1 ? 's' : ''}`;
+    }
+  };
 
   filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeFilter = btn.dataset.filter;
-      filterBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-      visibleProjects =
-        activeFilter === 'all'
-          ? [...PROJECTS]
-          : PROJECTS.filter((p) => p.category === activeFilter);
-      activeProjectIdx = 0;
-      buildShowcaseControls();
-    });
+    btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
   });
 
-  showcasePrev?.addEventListener('click', () => {
-    activeProjectIdx = (activeProjectIdx - 1 + visibleProjects.length) % visibleProjects.length;
-    renderActiveProject();
-  });
+  // Backwards-compatible ?filter= and ?project= support
+  const params = new URLSearchParams(window.location.search);
+  const reqFilter = params.get('filter');
+  const reqProject = params.get('project');
 
-  showcaseNext?.addEventListener('click', () => {
-    activeProjectIdx = (activeProjectIdx + 1) % visibleProjects.length;
-    renderActiveProject();
-  });
-
-  deckZoomBtn?.addEventListener('click', (e) => {
-    const project = visibleProjects[activeProjectIdx];
-    if (!project) return;
-    openLightbox(
-      project.media.map((m) => ({
-        ...m,
-        title: `${project.title} — ${m.tabLabel}`,
-        withAudio: false
-      })),
-      activeSubMediaIdx,
-      e.currentTarget
-    );
-  });
+  if (reqFilter === 'corporate' || reqFilter === 'erp') {
+    applyFilter(reqFilter);
+  }
+  if (reqProject) {
+    const found = PROJECTS.find((p) => p.id === reqProject);
+    if (found) {
+      const cardEl = cardsGrid.querySelector(`[data-project-id="${found.id}"] .project-card-preview-btn`);
+      openProjectDemoModal(found, cardEl);
+    }
+  }
 }
 
-// Jump from WorkOS 5-tile systems strip directly to the selected project in the Diapo
-document.querySelectorAll('[data-jump-project]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const targetId = btn.getAttribute('data-jump-project');
-    if (activeFilter !== 'all') {
-      activeFilter = 'all';
-      visibleProjects = [...PROJECTS];
-      filterBtns.forEach((b) => {
-        const isAll = b.dataset.filter === 'all';
-        b.classList.toggle('is-active', isAll);
-        b.setAttribute('aria-pressed', String(isAll));
-      });
-      buildShowcaseControls();
-    }
-    const idx = visibleProjects.findIndex((p) => p.id === targetId);
-    if (idx >= 0) {
-      activeProjectIdx = idx;
-      renderActiveProject();
-    }
-    document.getElementById('realisations')?.scrollIntoView({
-      behavior: prefersReducedMotion ? 'auto' : 'smooth'
-    });
-  });
-});
-
 /* --------------------------------------------------------------------------
-   7. Pre-fill Qualification Form
+   7. Cross-Page Navigation Handlers ([data-select-solution])
    -------------------------------------------------------------------------- */
-const qualificationSection = document.getElementById('qualification');
+const qualificationForm = document.getElementById('qualification-form');
 const descriptionField = document.getElementById('client-description');
 
 document.addEventListener('click', (event) => {
@@ -767,21 +682,29 @@ document.addEventListener('click', (event) => {
 
   const solutionKey = trigger.getAttribute('data-select-solution');
   const prefillNote = trigger.getAttribute('data-prefill-note');
-  const radio = document.querySelector(`input[name="solutionType"][value="${solutionKey}"]`);
-  if (radio) radio.checked = true;
 
-  if (prefillNote && descriptionField && !descriptionField.value.trim()) {
-    descriptionField.value = `${prefillNote}\n\nContexte et besoins principaux : `;
+  if (qualificationForm) {
+    const radio = document.querySelector(`input[name="solutionType"][value="${solutionKey}"]`);
+    if (radio) radio.checked = true;
+    if (prefillNote && descriptionField && !descriptionField.value.trim()) {
+      descriptionField.value = `${prefillNote}\n\nContexte et besoins principaux : `;
+    }
+    document.getElementById('qualification')?.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth'
+    });
+    setTimeout(() => {
+      document.getElementById('client-name')?.focus({ preventScroll: true });
+    }, prefersReducedMotion ? 0 : 300);
+  } else {
+    const query = new URLSearchParams();
+    if (solutionKey) query.set('solution', solutionKey);
+    if (prefillNote) query.set('note', prefillNote);
+    window.location.href = `${ROOT_PREFIX}/contact.html?${query.toString()}`;
   }
-
-  qualificationSection?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-  setTimeout(() => {
-    document.getElementById('client-name')?.focus({ preventScroll: true });
-  }, prefersReducedMotion ? 0 : 300);
 });
 
 /* --------------------------------------------------------------------------
-   8. Copy Buttons (Email & Phone)
+   8. Copy Buttons (contact.html)
    -------------------------------------------------------------------------- */
 document.querySelectorAll('.copy-btn').forEach((btn) => {
   btn.addEventListener('click', async () => {
@@ -801,21 +724,35 @@ document.querySelectorAll('.copy-btn').forEach((btn) => {
 });
 
 /* --------------------------------------------------------------------------
-   9. Qualification Form Validation & Brief Compilation
+   9. Contact Page — Pre-fill, Validation, POST /api/leads & Brief Actions
    -------------------------------------------------------------------------- */
-const form = document.getElementById('qualification-form');
 const briefResult = document.getElementById('brief-result');
 const briefPreview = document.getElementById('brief-preview');
 const briefWhatsappLink = document.getElementById('brief-whatsapp-link');
 const briefMailtoLink = document.getElementById('brief-mailto-link');
 const briefCopyBtn = document.getElementById('brief-copy-btn');
+const leadApiStatus = document.getElementById('lead-api-status');
+const submitBtn = document.getElementById('qualification-submit');
 
-if (form) {
+if (qualificationForm) {
+  const params = new URLSearchParams(window.location.search);
+  const reqSol = params.get('solution');
+  const reqNote = params.get('note');
+
+  if (reqSol) {
+    const radio = qualificationForm.querySelector(`input[name="solutionType"][value="${reqSol}"]`);
+    if (radio) radio.checked = true;
+  }
+  if (reqNote && descriptionField && !descriptionField.value.trim()) {
+    descriptionField.value = `${reqNote}\n\nContexte et besoins principaux : `;
+  }
+
   const nameInput = document.getElementById('client-name');
   const companyInput = document.getElementById('client-company');
   const emailInput = document.getElementById('client-email');
   const phoneInput = document.getElementById('client-phone');
   const descInput = document.getElementById('client-description');
+  const honeypotInput = document.getElementById('website-url');
 
   const setError = (input, errorId, message) => {
     const errEl = document.getElementById(errorId);
@@ -837,7 +774,7 @@ if (form) {
     el?.addEventListener('input', () => setError(el, errId, ''));
   });
 
-  form.addEventListener('submit', (event) => {
+  qualificationForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     let firstInvalid = null;
 
@@ -876,10 +813,10 @@ if (form) {
       return;
     }
 
-    const solutionKey = form.querySelector('input[name="solutionType"]:checked')?.value || 'erp';
+    const solutionKey = qualificationForm.querySelector('input[name="solutionType"]:checked')?.value || 'erp';
     const solutionLabel = SOLUTIONS_MAP[solutionKey] || solutionKey;
-    const budget = form.querySelector('input[name="budget"]:checked')?.value || 'Non précisé';
-    const timeline = form.querySelector('input[name="timeline"]:checked')?.value || 'Non précisé';
+    const budget = qualificationForm.querySelector('input[name="budget"]:checked')?.value || 'Non précisé';
+    const timeline = qualificationForm.querySelector('input[name="timeline"]:checked')?.value || 'Non précisé';
     const company = companyInput.value.trim() || 'Non précisée';
 
     const compiledBrief = [
@@ -902,6 +839,43 @@ if (form) {
     const subject = encodeURIComponent(`[Softneer] Qualification Projet — ${solutionLabel}`);
     briefWhatsappLink.href = `https://wa.me/213777481928?text=${encodedText}`;
     briefMailtoLink.href = `mailto:beldimohamedlamine@gmail.com?subject=${subject}&body=${encodedText}`;
+
+    if (submitBtn) submitBtn.disabled = true;
+    if (leadApiStatus) {
+      leadApiStatus.hidden = false;
+      leadApiStatus.className = 'lead-api-status';
+      leadApiStatus.textContent = 'Enregistrement de votre demande en cours...';
+    }
+
+    try {
+      const resp = await fetch(`${ROOT_PREFIX}/api/leads`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          solutionType: solutionKey,
+          budget,
+          timeline,
+          name: nameInput.value.trim(),
+          company: companyInput.value.trim(),
+          email: emailVal,
+          phone: phoneVal,
+          description: descInput.value.trim(),
+          website_url: honeypotInput?.value || ''
+        })
+      });
+      const data = await resp.json();
+      if (resp.ok && data.ok) {
+        leadApiStatus.className = 'lead-api-status lead-api-status--ok';
+        leadApiStatus.textContent = `Demande enregistrée (référence ${data.id}). Vous pouvez aussi l’envoyer directement via WhatsApp ou Email ci-dessous.`;
+      } else {
+        throw new Error(data.error || 'Erreur serveur');
+      }
+    } catch {
+      leadApiStatus.className = 'lead-api-status lead-api-status--warn';
+      leadApiStatus.textContent = 'Serveur de capture indisponible en mode fichier statique : utilisez les boutons WhatsApp, Email ou Copier ci-dessous.';
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
 
     briefResult.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
   });

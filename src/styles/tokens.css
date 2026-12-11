@@ -70,7 +70,7 @@
   --text-3xl: 2rem;
   --text-4xl: 2.5rem;
 
-  --leading-tight: 1.06;
+  --leading-tight: 1.10;
   --leading-snug: 1.18;
   --leading-normal: 1.6;
 
@@ -98,10 +98,17 @@
   --radius-lg: 12px;
   --radius-xl: 16px;
   --radius-bento: 20px;
-  --radius-well: 13px;
+  --radius-well: 12px;
   --radius-pill: 9999px;
   --border-width-hairline: 1px;
   --touch-target-min: 44px;
+
+  /* Z-index scale */
+  --z-base: 1;
+  --z-rail: 10;
+  --z-header: 100;
+  --z-drawer: 110;
+  --z-modal: 500;
 
   /* Motion */
   --ease-architect: cubic-bezier(0.16, 1, 0.3, 1);

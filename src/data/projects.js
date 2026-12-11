@@ -14,42 +14,89 @@ export const SOLUTIONS_MAP = {
 export const PROJECTS = [
   {
     id: 'hrm-plus',
+    slug: 'hrm-plus',
     category: 'erp',
     categoryLabel: 'Produit Propriétaire · SIRH & Conformité',
     status: 'production',
     statusLabel: 'En production',
-    title: 'HRM+ — SIRH Industriel & Conformité Légale',
+    title: 'HRM+ — SIRH Industriel & Accompagnement Conformité',
     client: 'Produit Softneer',
     sector: 'Industrie, Pharmaceutique & Entreprises multi-sites',
     summary:
-      'Plateforme de gestion des ressources humaines conçue autour du droit du travail algérien : pointage biométrique, paie automatisée, workflows d’approbation N+1/RH et registres légaux certifiés.',
+      'Plateforme de gestion des ressources humaines conçue autour du droit du travail algérien : pointage biométrique, paie automatisée, workflows d’approbation N+1/RH et registres avec scellé d’intégrité SHA-256.',
+    context:
+      'Les entreprises industrielles et multi-sites gèrent des effectifs soumis aux contrôles de l’Inspection du Travail et de la CNAS sur plusieurs équipes, avec des terminaux biométriques hétérogènes et des feuilles de suivi dispersées.',
+    problem:
+      'Éliminer les ressaisies manuelles entre pointeuses, congés et paie, tout en facilitant la préparation des registres prévus par la Loi 90-11 (Art. 154 & 156) et des déclarations CNAS G29 / 301 bis.',
+    solution:
+      'Déploiement d’une architecture SIRH centralisée à 8 modules reliant la collecte biométrique, un circuit de validation N+1 → RH, le calcul de paie et un module d’export de registres doté d’un identifiant UUID, d’un horodatage UTC, d’un QR Code et d’une empreinte cryptographique SHA-256.',
     challenge:
-      'Éliminer les saisies manuelles dispersées et garantir une traçabilité opposable lors des contrôles de l’Inspection du Travail et de la CNAS.',
+      'Fiabiliser la traçabilité interne des mouvements du personnel et réduire le temps de préparation des dossiers lors des contrôles sociaux.',
+    result:
+      'Centralisation de l’ensemble du cycle RH (recrutement ATS jusqu’à la paie et aux prêts) avec suivi automatisé des échéances d’affiliation CNAS et des fins de période d’essai.',
+    metrics: [
+      { label: 'Modules intégrés', value: '8 modules connectés' },
+      { label: 'Intégrité des exports', value: 'SHA-256 · UTC · QR Code' },
+      { label: 'Référentiels pris en charge', value: 'Loi 90-11 & CNAS G29' }
+    ],
     highlights: [
-      'Registres légaux Art. 154 & 156 certifiés en 1 clic (Hash SHA-256, Horodatage UTC, QR Code)',
-      'Déclarations CNAS G29 / 301 bis, suivi automatisé des affiliations et fins de période d’essai',
-      'Circuits de validation hiérarchique N+1 → RH, paie automatisée, prêts, congés et ATS'
+      'Registres Art. 154 & 156 générés en 1 clic avec scellé d’intégrité (SHA-256, horodatage UTC, QR Code) — conçu pour aider à la conformité Loi 90-11 & Loi 15-04',
+      'Préparation des déclarations CNAS G29 / 301 bis, alertes automatisées d’affiliation et suivi des périodes d’essai',
+      'Circuits de validation hiérarchique N+1 → RH, paie automatisée, prêts, congés, ATS et portail employé'
     ],
     techTags: ['SIRH', 'Loi 90-11', 'CNAS G29', 'Biométrie', 'SHA-256'],
     solutionTarget: 'erp',
     media: [
       {
         id: 'hrm-video-ui',
-        tabLabel: '01 Démo UI (1080p)',
+        tabLabel: '01 Démo UI',
         type: 'video',
+        inlineSrc: './public/assets/videos/hrm-ui-loop-720p.mp4',
         src: './public/assets/videos/hrm-ui-loop.mp4',
         fullSrc: './public/assets/videos/hrm-full-demo.mp4',
+        subtitlesFr: './public/assets/videos/hrm-full-demo.fr.vtt',
+        posterAvif: './public/assets/images/optimized/hrm-poster-workflow.avif',
         poster: './public/assets/images/optimized/hrm-poster-workflow.webp',
         width: 1920,
         height: 1080,
         urlLabel: 'hrm-plus.softneer.dz/legal-registers/art-156',
-        caption: 'Workflow d’approbation N+1/RH, génération du registre Art. 156 certifié SHA-256 et alertes CNAS.',
-        alt: 'Démonstration vidéo de l’interface HRM+ : validation des demandes N+1 et certification SHA-256 du registre légal Article 156'
+        caption: 'Workflow d’approbation N+1/RH, génération du registre Art. 156 avec scellé SHA-256 et alertes d’échéances CNAS.',
+        alt: 'Démonstration vidéo de l’interface HRM+ : validation des demandes N+1 et export du registre Article 156'
+      },
+      {
+        id: 'hrm-video-sha256',
+        tabLabel: '02 Registre Art. 156',
+        type: 'video',
+        inlineSrc: './public/assets/videos/hrm-compliance-sha256-720p.mp4',
+        src: './public/assets/videos/hrm-compliance-sha256.mp4',
+        posterAvif: './public/assets/images/optimized/hrm-poster-sha256.avif',
+        poster: './public/assets/images/optimized/hrm-poster-sha256.webp',
+        width: 1920,
+        height: 1080,
+        urlLabel: 'hrm-plus.softneer.dz/legal-registers/sha256',
+        caption: 'Focus sur le scellé d’intégrité SHA-256, l’horodatage UTC (Loi 15-04), le QR Code et les échéances CNAS.',
+        alt: 'Vidéo focus sur l’export du registre Article 156 avec scellé SHA-256 dans HRM+'
+      },
+      {
+        id: 'hrm-video-audio',
+        tabLabel: '03 Présentation Audio (0:21)',
+        type: 'video',
+        src: './public/assets/videos/hrm-full-demo.mp4',
+        subtitlesFr: './public/assets/videos/hrm-full-demo.fr.vtt',
+        posterAvif: './public/assets/images/optimized/hrm-poster-workflow.avif',
+        poster: './public/assets/images/optimized/hrm-poster-workflow.webp',
+        width: 1920,
+        height: 1080,
+        withAudio: true,
+        urlLabel: 'hrm-plus.softneer.dz/presentation-audio',
+        caption: 'Présentation complète avec piste audio et sous-titres français (21 secondes, 1080p) du scénario HRM+.',
+        alt: 'Présentation vidéo complète avec audio et sous-titres de HRM+'
       },
       {
         id: 'hrm-analytics',
-        tabLabel: '02 Analytics RH',
+        tabLabel: '04 Analytics RH',
         type: 'image',
+        avif: './public/assets/images/optimized/hrm-analytics-dashboard.avif',
         webp: './public/assets/images/optimized/hrm-analytics-dashboard.webp',
         fallback: './public/assets/images/images%20de%20la%20web%20app%20HRM%2B/Screenshot%202026-12-09%20194256.png',
         width: 1906,
@@ -60,8 +107,9 @@ export const PROJECTS = [
       },
       {
         id: 'hrm-portal',
-        tabLabel: '03 Portail 8 Modules',
+        tabLabel: '05 Portail 8 Modules',
         type: 'image',
+        avif: './public/assets/images/optimized/hrm-modular-portal.avif',
         webp: './public/assets/images/optimized/hrm-modular-portal.webp',
         fallback: './public/assets/images/images%20de%20la%20web%20app%20HRM%2B/Screenshot%202026-12-09%20194230.png',
         width: 1774,
@@ -74,6 +122,7 @@ export const PROJECTS = [
   },
   {
     id: 'nexere-erp',
+    slug: 'nexere-erp',
     category: 'erp',
     categoryLabel: 'Produit R&D · Suite ERP Modulaire',
     status: 'development',
@@ -83,12 +132,25 @@ export const PROJECTS = [
     sector: 'Distribution, Industrie & Services Techniques',
     summary:
       'Suite ERP unifiée actuellement en développement actif, articulant pilotage financier en DZD, gestion des stocks, achats/ventes, assurance qualité, ressources humaines et maintenance GMAO.',
-    challenge:
+    context:
+      'Les PME industrielles et de distribution utilisent fréquemment des outils séparés pour le stock, la facturation, la qualité et la maintenance des équipements, créant des écarts de pilotage.',
+    problem:
       'Unifier dans une seule interface réactive les flux opérationnels souvent cloisonnés entre comptabilité matière, qualité, RH et maintenance équipements.',
+    solution:
+      'Conception d’une console ERP modulaire centrée sur les flux en dinar algérien (DZD), intégrant 7 pôles natifs reliés à une base de données unique et des alertes automatisées.',
+    challenge:
+      'Maintenir une interface rapide et lisible tout en regroupant des indicateurs financiers, logistiques, qualité et GMAO.',
+    result:
+      'Noyau d’interface et tableau de bord consolidé opérationnels en environnement de développement actif, avec programme d’accès bêta privée ouvert aux entreprises pilotes.',
+    metrics: [
+      { label: 'Pôles applicatifs', value: '7 modules ERP natifs' },
+      { label: 'Devise native', value: 'DZD (Dinar algérien)' },
+      { label: 'Statut actuel', value: 'R&D active · Bêta privée' }
+    ],
     highlights: [
       'Pilotage consolidé en DZD : chiffre d’affaires mensuel, commandes en attente et projets actifs',
       'Module Assurance Qualité (taux de défauts, audits validés) et module Stocks avec seuils d’alerte',
-      'Architecture multi-modules prête pour la GMAO (Maintenance), Ventes & Achats et Reporting'
+      'Architecture modulaire couvrant Dashboard, Qualité, RH, Inventaire, Ventes & Achats, Maintenance GMAO et Rapports'
     ],
     techTags: ['ERP', 'DZD', 'Stocks', 'Qualité', 'GMAO', 'En développement'],
     solutionTarget: 'erp',
@@ -98,6 +160,7 @@ export const PROJECTS = [
         id: 'nexere-dashboard',
         tabLabel: '01 Console ERP',
         type: 'image',
+        avif: './public/assets/images/optimized/nexere-erp-dashboard.avif',
         webp: './public/assets/images/optimized/nexere-erp-dashboard.webp',
         fallback: './public/assets/images/images%20de%20la%20web%20app%20Nex%C3%A9re/Screenshot%202026-12-09%20201318.png',
         width: 1906,
@@ -110,6 +173,7 @@ export const PROJECTS = [
   },
   {
     id: 'pmq-services',
+    slug: 'pmq-services',
     category: 'corporate',
     categoryLabel: 'Site Web Corporate & Simulateur Métier',
     status: 'delivered',
@@ -119,32 +183,47 @@ export const PROJECTS = [
     sector: 'Métrologie Industrielle & Pharmaceutique',
     summary:
       'Plateforme corporate multilingue (FR / EN / AR) dédiée à la qualification thermique et hygrométrique des entrepôts et chambres froides selon les référentiels ANPP, FD X 15-140 et OMS Annexe 9.',
+    context:
+      'PMQ Services intervient auprès des laboratoires pharmaceutiques, distributeurs et entrepôts logistiques soumis aux exigences strictes de qualification de stockage.',
+    problem:
+      'Rendre tangibles des protocoles de qualification métrologique complexes dès la visite du site tout en générant des demandes de devis qualifiées en trois langues.',
+    solution:
+      'Développement d’un portail trilingue (FR / EN / AR) intégrant un simulateur interactif de cartographie thermique en entrepôt (visualisation des gradients chauds/froids et lecture de sonde en temps réel).',
     challenge:
-      'Rendre tangibles des protocoles de qualification métrologique complexes dès la visite du site tout en générant des demandes de devis qualifiées.',
+      'Démontrer visuellement la maîtrise des points critiques thermiques (groupe climatisation vs quai de chargement) sans alourdir la navigation.',
+    result:
+      'Mise en ligne d’une plateforme technique structurée autour des normes FD X 15-140, ANPP et OMS Annexe 9 avec parcours direct de demande de devis.',
+    metrics: [
+      { label: 'Couverture linguistique', value: '3 langues (FR · EN · AR)' },
+      { label: 'Outil métier intégré', value: 'Simulateur 15,8 °C – 24,8 °C' },
+      { label: 'Référentiels présentés', value: 'ANPP · FD X 15-140 · OMS' }
+    ],
     highlights: [
       'Simulateur interactif de cartographie thermique intégré (détection point froid 15,8 °C / point chaud 24,8 °C)',
-      'Interface trilingue FR / EN / AR avec sélecteur de plage thermique et conformité ANPP / OMS',
+      'Interface trilingue FR / EN / AR avec sélecteur de plage thermique et présentation ANPP / OMS',
       'Parcours de conversion direct vers devis technique et contact WhatsApp professionnel'
     ],
-    techTags: ['FR / EN / AR', 'Simulateur Canvas/UI', 'FD X 15-140', 'B2B'],
+    techTags: ['FR / EN / AR', 'Simulateur UI', 'FD X 15-140', 'B2B'],
     solutionTarget: 'corporate',
     media: [
       {
         id: 'pmq-hero',
         tabLabel: '01 Accueil & Normes',
         type: 'image',
+        avif: './public/assets/images/optimized/pmq-corporate-hero.avif',
         webp: './public/assets/images/optimized/pmq-corporate-hero.webp',
         fallback: './public/assets/images/images%20du%20site%20web%20PMQ/Screenshot%202026-12-09%20194018.png',
         width: 1687,
         height: 815,
         urlLabel: 'pmq-services.dz/fr',
         caption: 'Section d’accueil PMQ Services avec dossier technique interactif (20,4 °C / 42,5 % HR) et sélecteur trilingue FR / EN / AR.',
-        alt: 'Page d’accueil du site web PMQ Services présentant la cartographie de température et d’humidité conforme FD X 15-140 et OMS'
+        alt: 'Page d’accueil du site web PMQ Services présentant la cartographie de température et d’humidité selon FD X 15-140 et OMS'
       },
       {
         id: 'pmq-simulator',
         tabLabel: '02 Simulateur Thermique',
         type: 'image',
+        avif: './public/assets/images/optimized/pmq-thermal-simulator.avif',
         webp: './public/assets/images/optimized/pmq-thermal-simulator.webp',
         fallback: './public/assets/images/images%20du%20site%20web%20PMQ/Screenshot%202026-12-09%20194038.png',
         width: 1182,
@@ -157,6 +236,7 @@ export const PROJECTS = [
   },
   {
     id: 'cabex-certification',
+    slug: 'cabex-certification',
     category: 'corporate',
     categoryLabel: 'Plateforme Corporate B2B & Conversion',
     status: 'delivered',
@@ -166,8 +246,21 @@ export const PROJECTS = [
     sector: 'Certification ISO & Contrôle Réglementaire',
     summary:
       'Portail institutionnel de l’organisme certificateur EURL CAB.EX (représentant officiel en Algérie de B-Advancy Certification Ltd UK), structuré autour de la demande d’audit ISO Phase 1 & 2.',
+    context:
+      'En tant que représentant en Algérie de B-Advancy Certification Ltd (UK), EURL CAB.EX avait besoin d’une présence web reflétant la rigueur documentaire des audits ISO.',
+    problem:
+      'Traduire le sérieux réglementaire d’un organisme d’audit (fiche de renseignements EN/CR/001-00, audits Phase 1 & 2) dans une interface claire et orientée prise de rendez-vous.',
+    solution:
+      'Architecture sobre articulée autour d’un schéma visuel du processus d’audit, d’un accès direct aux normes ISO et de points de contact professionnels immédiats.',
     challenge:
-      'Traduire la rigueur documentaire d’un organisme d’audit accrédité (fiche EN/CR/001-00) dans une interface claire, crédible et orientée prise de contact.',
+      'Éviter le style plaquette générique tout en guidant rapidement les dirigeants et responsables qualité vers la demande de certification.',
+    result:
+      'Portail B2B structuré avec double appel à l’action (« Demander une certification » / « Découvrir nos normes ISO ») et mise en avant de la fiche EN/CR/001-00.',
+    metrics: [
+      { label: 'Parcours documentaire', value: 'Fiche EN/CR/001-00' },
+      { label: 'Phases modélisées', value: 'Audits Phase 1 & Phase 2' },
+      { label: 'Partenaire représenté', value: 'B-Advancy Certification UK' }
+    ],
     highlights: [
       'Architecture claire orientée conversion : accès immédiat à la demande de certification et aux normes ISO',
       'Visuel technique intégré modélisant les étapes d’audit Phase 1 & Phase 2 et la traçabilité documentaire',
@@ -180,6 +273,7 @@ export const PROJECTS = [
         id: 'cabex-hero',
         tabLabel: '01 Portail CAB.EX',
         type: 'image',
+        avif: './public/assets/images/optimized/cabex-iso-portal.avif',
         webp: './public/assets/images/optimized/cabex-iso-portal.webp',
         fallback: './public/assets/images/image%20du%20site%20web%20CABEX/Screenshot%202026-12-09%20194509.png',
         width: 1888,
@@ -192,6 +286,7 @@ export const PROJECTS = [
   },
   {
     id: 'ahf-consulting',
+    slug: 'ahf-consulting',
     category: 'corporate',
     categoryLabel: 'Site Web Corporate & Catalogue Normatif',
     status: 'delivered',
@@ -201,10 +296,23 @@ export const PROJECTS = [
     sector: 'Conseil QHSE & Accompagnement Normatif',
     summary:
       'Site vitrine multi-sections conçu pour un cabinet d’audit et de conseil QHSE en Algérie, mettant en avant les éditions ISO 2026 et un catalogue structuré de 9 référentiels industriels.',
+    context:
+      'AHF Consulting accompagne des entreprises de toutes tailles et de tous secteurs industriels dans la mise en place de systèmes de management Qualité, Hygiène, Sécurité et Environnement.',
+    problem:
+      'Présenter un vaste portefeuille normatif (9 normes sectorielles distinctes) sans alourdir le parcours ni perdre le visiteur.',
+    solution:
+      'Conception d’une interface structurée combinant bandeau d’actualité sur les éditions 2026 (ISO 9001, 14001, 19011), grille visuelle de 9 référentiels et cartes d’intervention indexées.',
     challenge:
-      'Présenter un vaste portefeuille normatif (Qualité, Environnement, SST, Agroalimentaire, Automobile, Cybersécurité, Laboratoires) sans surcharger la navigation.',
+      'Maintenir une lecture fluide entre actualités normatives, détail des standards ISO/IATF et prise de contact directe.',
+    result:
+      'Catalogue complet couvrant 9 standards industriels et 4 pôles d’intervention QHSE avec accès multilingue et lien direct vers les canaux de contact.',
+    metrics: [
+      { label: 'Normes couvertes', value: '9 référentiels ISO / IATF' },
+      { label: 'Pôles QHSE', value: '4 domaines indexés' },
+      { label: 'Actualité intégrée', value: 'Éditions ISO v2026' }
+    ],
     highlights: [
-      'Bandeau d’actualité réglementaire dédié aux éditions ISO 9001, 14001 et 19011 v2026',
+      'Bandeau d’actualité dédié aux éditions ISO 9001, 14001 et 19011 v2026',
       'Catalogue visuel de 9 normes clés (ISO 9001, 14001, 45001, 22000, IATF 16949, ISO 27001, 13485, 17020, 17025)',
       'Section interactive des 4 domaines d’intervention QHSE et sélecteur multilingue'
     ],
@@ -215,6 +323,7 @@ export const PROJECTS = [
         id: 'ahf-hero',
         tabLabel: '01 Accueil QHSE',
         type: 'image',
+        avif: './public/assets/images/optimized/ahf-qhse-hero.avif',
         webp: './public/assets/images/optimized/ahf-qhse-hero.webp',
         fallback: './public/assets/images/images%20du%20site%20web%20AHF/Screenshot%202026-12-09%20193751.png',
         width: 1886,
@@ -227,6 +336,7 @@ export const PROJECTS = [
         id: 'ahf-catalog',
         tabLabel: '02 Catalogue 9 Normes',
         type: 'image',
+        avif: './public/assets/images/optimized/ahf-iso-catalog.avif',
         webp: './public/assets/images/optimized/ahf-iso-catalog.webp',
         fallback: './public/assets/images/images%20du%20site%20web%20AHF/Screenshot%202026-12-09%20193817.png',
         width: 1605,
@@ -239,6 +349,7 @@ export const PROJECTS = [
         id: 'ahf-domains',
         tabLabel: '03 Pôles QHSE',
         type: 'image',
+        avif: './public/assets/images/optimized/ahf-qhse-domains.avif',
         webp: './public/assets/images/optimized/ahf-qhse-domains.webp',
         fallback: './public/assets/images/images%20du%20site%20web%20AHF/Screenshot%202026-12-09%20193856.png',
         width: 1217,
