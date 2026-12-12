@@ -21,8 +21,12 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
   const subDir = 'web-apps';
   const outDir = path.join(OUT_BASE, subDir);
   fs.mkdirSync(outDir, { recursive: true });
-  const heroMedia = project.media.find((m) => m.type === 'image') || project.media[0];
-  const ogImage = prefixPath(heroMedia.webp || heroMedia.poster);
+  const ogImageMap = {
+    'hrm-plus': 'https://softneer.dz/public/assets/images/og/og-hrm-plus.jpg',
+    'nexere-erp': 'https://softneer.dz/public/assets/images/og/og-nexere.jpg'
+  };
+  const ogImage = ogImageMap[project.id] || 'https://softneer.dz/public/assets/images/og/og-softneer.jpg';
+  const canonicalUrl = `https://softneer.dz/produits/${subDir}/${esc(project.slug)}.html`;
   const statusClass =
     project.status === 'production'
       ? 'status-badge--production'
@@ -125,12 +129,23 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${esc(project.title)} — Étude de Cas Softneer</title>
   <meta name="description" content="${esc(project.summary)}">
-  <link rel="canonical" href="https://softneer.dz/produits/${subDir}/${esc(project.slug)}.html">
-  <meta property="og:title" content="${esc(project.title)} — Softneer">
-  <meta property="og:description" content="${esc(project.summary)}">
+  <link rel="canonical" href="${canonicalUrl}">
+  <meta property="og:site_name" content="Softneer">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="fr_DZ">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:title" content="${esc(project.title)} — Softneer">
+  <meta property="og:description" content="${esc(project.summary)}">
   <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${esc(project.title)} — Softneer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(project.title)} — Softneer">
+  <meta name="twitter:description" content="${esc(project.summary)}">
+  <meta name="twitter:image" content="${ogImage}">
+  <meta name="twitter:image:alt" content="${esc(project.title)} — Softneer">
   <link rel="icon" type="image/png" href="../../public/assets/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

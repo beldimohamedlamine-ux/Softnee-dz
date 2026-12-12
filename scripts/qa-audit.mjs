@@ -35,13 +35,13 @@ const contents = Object.fromEntries(
   filesToScan.map((rel) => [rel, fs.readFileSync(path.join(ROOT, rel), 'utf8')])
 );
 
-// 1. Verify all ./public/assets/..., ../public/assets/..., and ../../public/assets/... file references exist and are non-empty
-const assetRegex = /(?:\.\.\/\.\.|\.\.|\.)\/public\/assets\/[A-Za-z0-9\-_.\/%]+\.(?:png|webp|avif|jpeg|jpg|svg|mp4|webm|vtt|ico)/g;
+// 1. Verify all ./public/assets/..., ../public/assets/..., ../../public/assets/..., and https://softneer.dz/public/assets/... file references exist and are non-empty
+const assetRegex = /(?:https:\/\/softneer\.dz|\.\.\/\.\.|\.\.|\.)\/public\/assets\/[A-Za-z0-9\-_.\/%]+\.(?:png|webp|avif|jpeg|jpg|svg|mp4|webm|vtt|ico)/g;
 const referencedAssets = new Set();
 for (const text of Object.values(contents)) {
   const matches = text.match(assetRegex) || [];
   for (const m of matches) {
-    referencedAssets.add(m.replace(/^(?:\.\.\/)+/, './'));
+    referencedAssets.add(m.replace(/^(?:https:\/\/softneer\.dz|(?:\.\.\/)+)/, './'));
   }
 }
 
@@ -128,7 +128,19 @@ for (const page of htmlPages) {
   }
 
   record(/<link rel="canonical"/.test(html), `[${page}] canonical link present`);
-  record(/<meta property="og:title"/.test(html), `[${page}] Open Graph tags present`);
+  record(
+    /<meta property="og:site_name"/.test(html) &&
+      /<meta property="og:type"/.test(html) &&
+      /<meta property="og:url" content="https:\/\/softneer\.dz\//.test(html) &&
+      /<meta property="og:title"/.test(html) &&
+      /<meta property="og:description"/.test(html) &&
+      /<meta property="og:image" content="https:\/\/softneer\.dz\/public\/assets\/[^"]+"/.test(html) &&
+      /<meta property="og:image:width" content="1200"/.test(html) &&
+      /<meta property="og:image:height" content="630"/.test(html) &&
+      /<meta property="og:image:alt"/.test(html) &&
+      /<meta name="twitter:card" content="summary_large_image"/.test(html),
+    `[${page}] complete Open Graph & Twitter meta tags present`
+  );
 
   if (page !== '404.html' && page !== 'mentions-legales.html' && page !== 'confidentialite.html') {
     record(/aria-current="page"/.test(html), `[${page}] active nav aria-current`);
