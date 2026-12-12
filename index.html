@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Softneer — Ingénierie Logicielle, Systèmes ERP &amp; Plateformes Web B2B</title>
-  <meta name="description" content="Softneer conçoit des applications web métier sur mesure, des systèmes ERP/SIRH (HRM+, Nexére) et des plateformes corporate B2B haute performance en Algérie.">
+  <title>Softneer — HRM+ (RH, Paie &amp; Biométrie), Nexére Big ERP &amp; Solutions Web</title>
+  <meta name="description" content="Softneer conçoit des logiciels métier souverains en Algérie : HRM+ en production (RH, paie LF 2022, biométrie ZKTeco), Nexére Big ERP (Coming Soon) et sites web B2B sur mesure.">
   <link rel="canonical" href="https://softneer.dz/">
-  <meta property="og:title" content="Softneer — Ingénierie Logicielle, Systèmes ERP &amp; Plateformes Web B2B">
-  <meta property="og:description" content="Applications web métier, SIRH HRM+ en production, ERP Nexére en R&amp;D et portails B2B haute exigence.">
+  <meta property="og:title" content="Softneer — HRM+, Nexére Big ERP &amp; Solutions Web">
+  <meta property="og:description" content="Application web HRM+ en production (RH, paie algérienne, ZKTeco), Nexére Big ERP en développement (Coming Soon) et sites web B2B sur mesure.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_DZ">
   <meta property="og:image" content="./public/assets/images/optimized/hrm-analytics-dashboard.webp">
@@ -52,14 +52,33 @@
 
       <nav class="primary-nav" aria-label="Navigation principale">
         <a href="./index.html" aria-current="page">Accueil</a>
-        <a href="./produits.html">Produits</a>
-        <a href="./realisations.html">Réalisations</a>
-        <a href="./methodologie.html">Méthodologie</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <span>Produits</span>
+            <svg class="nav-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="region" aria-label="Catégories de produits">
+            <div class="nav-submenu-wrap" data-nav-submenu>
+              <button type="button" class="nav-dropdown-item" aria-expanded="false" aria-haspopup="true">
+                <span>Web Apps</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+              <div class="nav-submenu" role="region" aria-label="Sous-pages Web Apps">
+                <a href="./produits/web-apps/hrm-plus.html" class="nav-sub-item"><span>HRM+</span><span class="nav-sub-meta">RH &amp; Paie · En prod</span></a>
+                <a href="./produits/web-apps/nexere-erp.html" class="nav-sub-item"><span>Nexére</span><span class="nav-sub-meta">Big ERP · Coming Soon</span></a>
+              </div>
+            </div>
+            <a href="./produits/sites-web.html" class="nav-dropdown-item">
+              <span>Sites Web</span>
+              <span class="nav-sub-meta">Exemples</span>
+            </a>
+          </div>
+        </div>
         <a href="./contact.html">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a href="./produits.html#hrm-plus" class="btn btn-secondary btn-sm">Démo HRM+</a>
+        <a href="./produits/web-apps/hrm-plus.html" class="btn btn-secondary btn-sm">Démo HRM+</a>
         <a href="./contact.html" class="btn btn-primary btn-sm">Démarrer un projet</a>
       </div>
 
@@ -75,47 +94,83 @@
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav class="mobile-drawer-links" aria-label="Navigation mobile">
         <a href="./index.html" aria-current="page">Accueil &amp; Services</a>
-        <a href="./produits.html">Produits (HRM+ &amp; Nexére)</a>
-        <a href="./realisations.html">Réalisations</a>
-        <a href="./methodologie.html">Méthodologie</a>
+        <details class="mobile-nav-group">
+          <summary class="mobile-nav-summary">
+            <span>Produits</span>
+            <svg class="mobile-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="mobile-nav-sublist">
+            <details class="mobile-nav-subgroup">
+              <summary>
+                <span>Web Apps</span>
+                <svg class="mobile-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="mobile-nav-sublist">
+                <a href="./produits/web-apps/hrm-plus.html">HRM+ (RH &amp; Paie)</a>
+                <a href="./produits/web-apps/nexere-erp.html">Nexére (ERP · Coming Soon)</a>
+              </div>
+            </details>
+            <a href="./produits/sites-web.html">Sites Web &amp; Exemples</a>
+          </div>
+        </details>
         <a href="./contact.html">Contact &amp; Qualification</a>
       </nav>
       <div class="mobile-drawer-actions">
-        <a href="./produits.html#hrm-plus" class="btn btn-secondary">Voir la démo HRM+</a>
+        <a href="./produits/web-apps/hrm-plus.html" class="btn btn-secondary">Voir la démo HRM+</a>
         <a href="./contact.html" class="btn btn-primary">Démarrer un projet</a>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- Hero Section + Compact Double-Bezel Left-Sliding Diapo -->
-    <section id="top" class="hero-section">
-      <div class="arch-rail">
-        <div class="container">
+    <!-- Grande Annonce #1 : HRM+ Flagship Hero -->
+    <section id="hrm-annonce" class="hero-section hero-section--video-bg">
+      <div class="hero-presentation-band">
+        <div class="hero-bg-media" aria-hidden="true">
+          <video
+            id="hero-bg-video"
+            class="hero-bg-video"
+            src="./public/assets/videos/hrm-hero-bg-720p.mp4"
+            poster="./public/assets/images/optimized/hrm-hero-bg-poster.webp"
+            width="1280"
+            height="720"
+            preload="metadata"
+            autoplay
+            muted
+            loop
+            playsinline
+            aria-hidden="true"
+            tabindex="-1"
+          ></video>
+          <div class="hero-bg-scrim"></div>
+        </div>
+
+        <div class="container hero-presentation-inner">
           <div class="hero-editorial">
             <div class="hero-pill-meta">
-              <span class="hero-pill-tag">SOFTNEER</span>
-              <span>Produits édités (HRM+ &amp; Nexére) · Ingénierie Web B2B</span>
+              <span class="hero-pill-tag">EN PRODUCTION · HRM+</span>
+              <span>Gestion RH · Paie Algérienne LF 2022 · Biométrie ZKTeco</span>
             </div>
-            <h1 class="hero-title">Applications web métier, ERP sur mesure et plateformes B2B de haute précision.</h1>
-            <p class="hero-lead">
-              Nous concevons des logiciels opérationnels construits autour de vos flux réels : gestion RH et pointage biométrique (Loi 90-11 &amp; CNAS), ERP modulaire en DZD, simulateurs techniques et sites corporate orientés conversion.
-            </p>
-            <div class="hero-cta-row">
-              <a href="./contact.html" class="btn btn-primary">
-                Qualifier mon projet
+            <h1 class="hero-title">HRM+ : la plateforme RH, paie algérienne et biométrie prête pour l’exploitation.</h1>
+          <div class="hero-cta-row">
+              <a href="./contact.html?solution=erp&amp;note=Demande%20de%20d%C3%A9monstration%20HRM%2B" class="btn btn-ivory">
+                Réserver une démo HRM+
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
               </a>
-              <a href="./realisations.html" class="btn btn-secondary">Explorer les 5 réalisations</a>
+              <a href="./produits/web-apps/hrm-plus.html" class="btn btn-ghost-dark">Explorer la fiche HRM+ →</a>
             </div>
           </div>
+        </div>
+      </div>
 
-          <!-- Hero Compact Double-Bezel Left-Sliding Diapo -->
-          <div class="hero-diapo-shell" id="hero-diapo-shell" aria-roledescription="carousel" aria-label="Diaporama des plateformes Softneer">
-            <div class="diapo-bezel">
+      <div class="arch-rail">
+        <div class="container hero-diapo-stage">
+          <!-- Hero Compact Double-Bezel Left-Sliding Diapo (100% HRM+) -->
+          <div class="hero-diapo-shell" id="hero-diapo-shell" aria-roledescription="carousel" aria-label="Démonstration de l’application HRM+">
+            <div class="diapo-bezel" data-tilt-3d="subtle">
               <div class="app-window">
                 <div class="app-window-bar">
                   <span class="frame-dots" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -123,32 +178,27 @@
                     <div class="hero-title-track" id="hero-title-track">
                       <div class="hero-title-item">
                         <span class="hero-title-index">01</span>
-                        <span class="hero-title-name">HRM+ · Conformité &amp; Paie</span>
+                        <span class="hero-title-name">HRM+ · Workflows N+1 &amp; Présences</span>
                         <span class="hero-title-domain">— hrm-plus.softneer.dz</span>
                       </div>
                       <div class="hero-title-item">
                         <span class="hero-title-index">02</span>
-                        <span class="hero-title-name">Nexére · Suite ERP Modulaire</span>
-                        <span class="hero-title-domain">— app.nexere.dz</span>
+                        <span class="hero-title-name">HRM+ · Registres Art. 156 SHA-256</span>
+                        <span class="hero-title-domain">— Loi 90-11 &amp; Loi 15-04</span>
                       </div>
                       <div class="hero-title-item">
                         <span class="hero-title-index">03</span>
-                        <span class="hero-title-name">PMQ · Simulateur Thermique</span>
-                        <span class="hero-title-domain">— pmq-services.dz</span>
+                        <span class="hero-title-name">HRM+ · Dashboard &amp; Analytique RH</span>
+                        <span class="hero-title-domain">— Exports .pptx &amp; Excel</span>
                       </div>
                       <div class="hero-title-item">
                         <span class="hero-title-index">04</span>
-                        <span class="hero-title-name">CAB.EX · Certification ISO</span>
-                        <span class="hero-title-domain">— cabex.dz</span>
-                      </div>
-                      <div class="hero-title-item">
-                        <span class="hero-title-index">05</span>
-                        <span class="hero-title-name">AHF Consulting · Conseil QHSE</span>
-                        <span class="hero-title-domain">— ahf-consulting.dz</span>
+                        <span class="hero-title-name">HRM+ · Portail &amp; Paie LF 2022</span>
+                        <span class="hero-title-domain">— ZKTeco · DAC/DAS · G50</span>
                       </div>
                     </div>
                   </div>
-                  <span class="status-badge status-badge--production" id="hero-diapo-badge">En production</span>
+                  <span class="status-badge status-badge--production depth-layer" id="hero-diapo-badge">En production</span>
                 </div>
 
                 <div class="frame-viewport" id="hero-diapo-viewport">
@@ -169,54 +219,41 @@
                       ></video>
                     </div>
                     <div class="hero-slide">
+                      <video
+                        src="./public/assets/videos/hrm-compliance-sha256-720p.mp4"
+                        poster="./public/assets/images/optimized/hrm-poster-sha256.webp"
+                        width="1280"
+                        height="720"
+                        preload="metadata"
+                        muted
+                        loop
+                        playsinline
+                        aria-label="Vidéo focus sur le scellé SHA-256, l’horodatage UTC et les alertes CNAS de HRM+"
+                      ></video>
+                    </div>
+                    <div class="hero-slide">
                       <picture>
-                        <source srcset="./public/assets/images/optimized/nexere-erp-dashboard.avif" type="image/avif">
-                        <source srcset="./public/assets/images/optimized/nexere-erp-dashboard.webp" type="image/webp">
+                        <source srcset="./public/assets/images/optimized/hrm-analytics-dashboard.avif" type="image/avif">
+                        <source srcset="./public/assets/images/optimized/hrm-analytics-dashboard.webp" type="image/webp">
                         <img
-                          src="./public/assets/images/images%20de%20la%20web%20app%20Nex%C3%A9re/Screenshot%202026-12-09%20201318.png"
-                          alt="Console centrale de l’ERP Nexére en cours de développement : KPIs en DZD, gestion des stocks, RH et qualité"
+                          src="./public/assets/images/images%20de%20la%20web%20app%20HRM%2B/Screenshot%202026-12-09%20194256.png"
+                          alt="Tableau de bord analytique HRM+ présentant les effectifs et courbes RH sur 12 mois"
                           width="1906"
                           height="1066"
-                          fetchpriority="high"
+                          decoding="async"
                         >
                       </picture>
                     </div>
                     <div class="hero-slide">
                       <picture>
-                        <source srcset="./public/assets/images/optimized/pmq-thermal-simulator.avif" type="image/avif">
-                        <source srcset="./public/assets/images/optimized/pmq-thermal-simulator.webp" type="image/webp">
+                        <source srcset="./public/assets/images/optimized/hrm-modular-portal.avif" type="image/avif">
+                        <source srcset="./public/assets/images/optimized/hrm-modular-portal.webp" type="image/webp">
                         <img
-                          src="./public/assets/images/images%20du%20site%20web%20PMQ/Screenshot%202026-12-09%20194038.png"
-                          alt="Simulateur interactif de cartographie thermique sur le site web PMQ Services"
-                          width="1182"
-                          height="709"
-                          loading="lazy"
-                        >
-                      </picture>
-                    </div>
-                    <div class="hero-slide">
-                      <picture>
-                        <source srcset="./public/assets/images/optimized/cabex-iso-portal.avif" type="image/avif">
-                        <source srcset="./public/assets/images/optimized/cabex-iso-portal.webp" type="image/webp">
-                        <img
-                          src="./public/assets/images/image%20du%20site%20web%20CABEX/Screenshot%202026-12-09%20194509.png"
-                          alt="Portail de certification ISO de EURL CAB.EX Certification Algeria"
-                          width="1888"
-                          height="816"
-                          loading="lazy"
-                        >
-                      </picture>
-                    </div>
-                    <div class="hero-slide">
-                      <picture>
-                        <source srcset="./public/assets/images/optimized/ahf-qhse-hero.avif" type="image/avif">
-                        <source srcset="./public/assets/images/optimized/ahf-qhse-hero.webp" type="image/webp">
-                        <img
-                          src="./public/assets/images/images%20du%20site%20web%20AHF/Screenshot%202026-12-09%20193751.png"
-                          alt="Site web corporate AHF Consulting dédié au conseil, audit et certification QHSE"
-                          width="1886"
-                          height="812"
-                          loading="lazy"
+                          src="./public/assets/images/images%20de%20la%20web%20app%20HRM%2B/Screenshot%202026-12-09%20194230.png"
+                          alt="Portail d’accès unifié de HRM+ présentant les modules connectés autour du noyau RH et Paie"
+                          width="1774"
+                          height="947"
+                          decoding="async"
                         >
                       </picture>
                     </div>
@@ -239,19 +276,16 @@
               </div>
 
               <div class="diapo-dots-track" role="tablist" aria-label="Sélection directe de diapositive">
-                <button type="button" class="diapo-dot is-active" role="tab" aria-selected="true" aria-label="Diapo 01 : HRM+" data-hero-dot="0">
+                <button type="button" class="diapo-dot is-active" role="tab" aria-selected="true" aria-label="Diapo 01 : Workflows HRM+" data-hero-dot="0">
                   <span class="diapo-dot-pill"><span class="diapo-dot-fill"></span></span>
                 </button>
-                <button type="button" class="diapo-dot" role="tab" aria-selected="false" aria-label="Diapo 02 : Nexére" data-hero-dot="1">
+                <button type="button" class="diapo-dot" role="tab" aria-selected="false" aria-label="Diapo 02 : Registre Art. 156" data-hero-dot="1">
                   <span class="diapo-dot-pill"><span class="diapo-dot-fill"></span></span>
                 </button>
-                <button type="button" class="diapo-dot" role="tab" aria-selected="false" aria-label="Diapo 03 : PMQ Services" data-hero-dot="2">
+                <button type="button" class="diapo-dot" role="tab" aria-selected="false" aria-label="Diapo 03 : Analytics RH" data-hero-dot="2">
                   <span class="diapo-dot-pill"><span class="diapo-dot-fill"></span></span>
                 </button>
-                <button type="button" class="diapo-dot" role="tab" aria-selected="false" aria-label="Diapo 04 : CAB.EX" data-hero-dot="3">
-                  <span class="diapo-dot-pill"><span class="diapo-dot-fill"></span></span>
-                </button>
-                <button type="button" class="diapo-dot" role="tab" aria-selected="false" aria-label="Diapo 05 : AHF Consulting" data-hero-dot="4">
+                <button type="button" class="diapo-dot" role="tab" aria-selected="false" aria-label="Diapo 04 : Portail &amp; Paie" data-hero-dot="3">
                   <span class="diapo-dot-pill"><span class="diapo-dot-fill"></span></span>
                 </button>
               </div>
@@ -270,44 +304,54 @@
 
     <div class="grid-divider"><div class="grid-divider-rail"><span class="crosshair crosshair--left" aria-hidden="true"></span><span class="crosshair crosshair--right" aria-hidden="true"></span></div></div>
 
-    <!-- 5-Tile Systems Matrix (Deep-links to Case-Study Pages) -->
-    <section class="systems-strip" aria-label="Systèmes documentés">
+    <!-- HRM+ 6 Core Modules Summary Strip -->
+    <section id="hrm-modules" class="systems-strip" aria-label="Modules clés de l’application HRM+">
       <div class="arch-rail">
         <div class="container">
           <div class="systems-strip-head">
             <p class="two-tone">
-              <strong>2 produits édités en interne &amp; 3 plateformes clients déployées.</strong>
-              Sélectionnez un système pour ouvrir son étude de cas détaillée.
+              <strong>HRM+ en 6 modules connectés.</strong>
+              De la pointeuse ZKTeco jusqu’à la paie LF 2022, aux déclarations CNAS/DGI et aux documents signés Loi 15-04.
             </p>
-            <a href="./realisations.html" class="inline-action-link" style="min-height:auto;">Toutes les réalisations →</a>
+            <a href="./produits/web-apps/hrm-plus.html" class="inline-action-link" style="min-height:auto;">Détail complet HRM+ →</a>
           </div>
 
-          <div class="systems-tile-grid">
-            <a href="./realisations/hrm-plus.html" class="system-tile">
-              <span class="mono-tag" style="color:var(--color-eyebrow);">01 · PRODUIT SIRH</span>
-              <strong style="font-size:0.9375rem;color:var(--text-heading);">HRM+ Platform</strong>
-              <span class="status-badge status-badge--production" style="align-self:flex-start;">En production</span>
-            </a>
-            <a href="./realisations/nexere-erp.html" class="system-tile">
-              <span class="mono-tag" style="color:var(--color-eyebrow);">02 · PRODUIT ERP</span>
-              <strong style="font-size:0.9375rem;color:var(--text-heading);">Nexére ERP</strong>
-              <span class="status-badge status-badge--development" style="align-self:flex-start;">En développement</span>
-            </a>
-            <a href="./realisations/pmq-services.html" class="system-tile">
-              <span class="mono-tag" style="color:var(--color-eyebrow);">03 · SERVICE CLIENT</span>
-              <strong style="font-size:0.9375rem;color:var(--text-heading);">PMQ Services</strong>
-              <span class="status-badge status-badge--delivered" style="align-self:flex-start;">FR / EN / AR</span>
-            </a>
-            <a href="./realisations/cabex-certification.html" class="system-tile">
-              <span class="mono-tag" style="color:var(--color-eyebrow);">04 · SERVICE CLIENT</span>
-              <strong style="font-size:0.9375rem;color:var(--text-heading);">CAB.EX Algeria</strong>
-              <span class="status-badge status-badge--delivered" style="align-self:flex-start;">Déployé</span>
-            </a>
-            <a href="./realisations/ahf-consulting.html" class="system-tile">
-              <span class="mono-tag" style="color:var(--color-eyebrow);">05 · SERVICE CLIENT</span>
-              <strong style="font-size:0.9375rem;color:var(--text-heading);">AHF Consulting</strong>
-              <span class="status-badge status-badge--delivered" style="align-self:flex-start;">9 Normes ISO</span>
-            </a>
+          <div class="hrm-modules-grid">
+            <article class="hrm-module-card">
+              <span class="mono-tag" style="color:var(--color-eyebrow);font-size:0.7rem;">01 · DASHBOARD</span>
+              <h2 class="hrm-module-title">Analytique RH &amp; Alertes Proactives</h2>
+              <p class="hrm-module-desc">KPIs effectifs/congés temps réel, compte à rebours CNAS 10 jours (Loi 83-14), alertes période d’essai (15j) et exports PowerPoint (.pptx) 16:9 &amp; Excel.</p>
+            </article>
+            <article class="hrm-module-card">
+              <span class="mono-tag" style="color:var(--color-eyebrow);font-size:0.7rem;">02 · WORKFORCE</span>
+              <h2 class="hrm-module-title">Effectifs, Organigramme &amp; Registres</h2>
+              <p class="hrm-module-desc">Dossiers CDI/CDD (NSS, NIN, RIB/CCP), organigramme interactif multi-niveaux et registres légaux PDF scellés SHA-256 + QR Code.</p>
+            </article>
+            <article class="hrm-module-card">
+              <span class="mono-tag" style="color:var(--color-eyebrow);font-size:0.7rem;">03 · OPERATIONS</span>
+              <h2 class="hrm-module-title">Hub Demandes, Présences &amp; Intérim</h2>
+              <p class="hrm-module-desc">Validation dématérialisée jusqu’à 85 % plus rapide, délégation intérimaire bornée, notes avec accusés de lecture et plafonds 8h/sem (Art. 31).</p>
+            </article>
+            <article class="hrm-module-card">
+              <span class="mono-tag" style="color:var(--color-eyebrow);font-size:0.7rem;">04 · PAYROLL</span>
+              <h2 class="hrm-module-title">Paie LF 2022 &amp; Déclarations Sociales</h2>
+              <p class="hrm-module-desc">Moteur PC Paie DLG &amp; IRG progressif (Grand Sud 50 %, ≤ 30 000 DA), rotations 3x8, prêts 60 mois, CNAS DAC/DAS, DGI G50/G29 et virements CCP.</p>
+            </article>
+            <article class="hrm-module-card">
+              <span class="mono-tag" style="color:var(--color-eyebrow);font-size:0.7rem;">05 · HR STUDIO</span>
+              <h2 class="hrm-module-title">Modèles Word .docx &amp; Signature Loi 15-04</h2>
+              <p class="hrm-module-desc">Édition instantanée d’attestations et contrats depuis vos modèles .docx avec signature, cachet électronique, horodatage UTC et empreinte SHA-256.</p>
+            </article>
+            <article class="hrm-module-card">
+              <span class="mono-tag" style="color:var(--color-eyebrow);font-size:0.7rem;">06 · ADMINISTRATION</span>
+              <h2 class="hrm-module-title">Biométrie ZKTeco, RBAC &amp; Souveraineté</h2>
+              <p class="hrm-module-desc">Collecte directe ZK Devices/Logs, permissions granulaires RBAC, 10 thèmes d’interface, recherche FR/EN et base PostgreSQL hébergée en Algérie.</p>
+            </article>
+          </div>
+
+          <div class="hrm-facts-rail">
+            <span class="mono-tag" style="color:var(--text-primary);">Stack : Python (Flask) · PostgreSQL · Bootstrap 5.3</span>
+            <span class="mono-tag" style="color:var(--text-muted);">Conformité : Loi 90-11 · Loi 83-14 · LF 2022 · Loi 18-07 · Loi 15-04</span>
           </div>
         </div>
       </div>
@@ -373,7 +417,7 @@
               <div class="bento-well" aria-hidden="true">
                 <div class="micro-stack">
                   <div class="micro-row">
-                    <span class="micro-label">SIRH, Paie &amp; CNAS G29</span>
+                    <span class="micro-label">RH, Paie LF 2022 &amp; ZKTeco</span>
                     <span class="micro-pill">HRM+</span>
                   </div>
                   <div class="micro-row">
@@ -391,10 +435,10 @@
                   <h3 class="bento-title">02 · Systèmes ERP &amp; Gestion Intégrée</h3>
                 </div>
                 <p class="bento-desc">
-                  SIRH pensé pour la Loi 90-11, pointage biométrique, gestion des stocks, facturation en DZD, assurance qualité et suivi GMAO unifiés.
+                  Plateformes RH et Paie (Loi 90-11 &amp; PC Paie DLG), biométrie ZKTeco, stocks, facturation en DZD, assurance qualité et suivi GMAO unifiés.
                 </p>
                 <button type="button" class="inline-action-link" data-select-solution="erp" style="background:none;border:0;padding:0;align-self:flex-start;">
-                  Qualifier un projet ERP / SIRH →
+                  Qualifier un projet ERP / RH →
                 </button>
               </div>
             </article>
@@ -467,8 +511,8 @@
       </div>
     </section>
 
-    <!-- Surgical Dark Teaser Band for HRM+ & Nexére -->
-    <section class="section-block dark-band softneer-node-motif" aria-label="Aperçu des produits propriétaires Softneer">
+    <!-- Grande Annonce #2 : Nexére Big ERP (Coming Soon) + Vue Éclatée 2.5D -->
+    <section id="nexere-coming-soon" class="section-block dark-band softneer-node-motif" aria-label="Annonce Nexére Big ERP Coming Soon">
       <svg class="softneer-motif-svg" viewBox="0 0 240 240" fill="none" aria-hidden="true">
         <circle cx="70" cy="60" r="6" stroke="#1DC3D9" stroke-width="1.5"/>
         <circle cx="165" cy="45" r="5" stroke="#1DC3D9" stroke-width="1.5"/>
@@ -480,43 +524,177 @@
       </svg>
       <div class="arch-rail">
         <div class="container">
-          <div class="teaser-grid">
+          <div class="nexere-launch-grid">
             <div style="display:flex;flex-direction:column;gap:16px;">
-              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;">
-                <span class="status-badge status-badge--production">En production</span>
-                <span class="mono-tag" style="color:var(--color-signal-dark);">Produit Édité · HRM+</span>
+              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;">
+                <span class="nexere-emblem-box">
+                  <img src="./public/assets/images/optimized/nexere-logo.png" alt="Logo Nexére ERP" width="185" height="140">
+                </span>
+                <span class="nexere-coming-badge">
+                  <span class="nexere-coming-dot" aria-hidden="true"></span>
+                  Coming Soon · Big ERP en développement
+                </span>
               </div>
-              <h2 class="section-title">HRM+ : pilotage RH, pointage biométrique et aide à la conformité sociale.</h2>
+
+              <h2 class="section-title">Nexére : le nouvel ERP modulaire unifié pensé pour l’industrie et les PME.</h2>
               <p class="two-tone">
-                <strong>Conçu pour accompagner les audits Loi 90-11 et CNAS :</strong>
-                centralisation des effectifs, circuit de validation N+1 → RH, paie automatisée et exports Art. 156 dotés d’un scellé SHA-256, d’un horodatage UTC et d’un QR Code.
+                <strong>Conçu pour remplacer les fichiers éparpillés et outils cloisonnés :</strong>
+                pilotage financier natif en dinar algérien (DZD), inventaire temps réel, achats/ventes, assurance qualité, RH et maintenance GMAO dans une console centrale haute vélocité.
               </p>
+
+              <div class="nexere-roadmap">
+                <div class="nexere-milestone">
+                  <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">01 · VALIDÉ</span>
+                  <strong style="font-size:0.84375rem;color:var(--white);">Noyau &amp; Schéma DZD</strong>
+                </div>
+                <div class="nexere-milestone is-active">
+                  <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">02 · EN COURS</span>
+                  <strong style="font-size:0.84375rem;color:var(--white);">Console &amp; Modules Métiers</strong>
+                </div>
+                <div class="nexere-milestone">
+                  <span class="mono-tag" style="color:var(--text-on-dark-muted);font-size:0.65rem;">03 · À VENIR</span>
+                  <strong style="font-size:0.84375rem;color:var(--white);">Lancement &amp; Bêta Privée</strong>
+                </div>
+              </div>
+
               <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:4px;">
-                <a href="./produits.html#hrm-plus" class="btn btn-ivory">Explorer HRM+ &amp; Nexére →</a>
-                <a href="./contact.html?solution=erp" class="btn btn-ghost-dark">Demander une démo</a>
+                <a href="./contact.html?solution=erp&amp;note=Demande%20de%20notification%20au%20lancement%20de%20Nex%C3%A9re%20ERP%20(Coming%20Soon)" class="btn btn-ivory">
+                  Être prévenu au lancement Nexére →
+                </a>
+                <a href="./produits/web-apps/nexere-erp.html" class="btn btn-ghost-dark">
+                  Fiche Nexére ERP
+                </a>
               </div>
             </div>
 
             <div>
-              <div class="diapo-bezel--dark">
+              <div class="diapo-bezel--dark" data-tilt-3d="subtle">
                 <div class="app-window">
                   <div class="app-window-bar">
                     <span class="frame-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                    <span class="frame-address">hrm-plus.softneer.dz/dashboard/analytics</span>
+                    <span class="frame-address">app.nexere.dz — Présentation Nexére ERP</span>
+                    <button type="button" class="ctrl-btn" data-open-project="nexere-erp" data-open-media="nexere-presentation-banner" style="font-size:0.75rem;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);color:#fff;">
+                      Agrandir
+                    </button>
                   </div>
                   <div class="frame-viewport">
                     <picture>
-                      <source srcset="./public/assets/images/optimized/hrm-analytics-dashboard.avif" type="image/avif">
-                      <source srcset="./public/assets/images/optimized/hrm-analytics-dashboard.webp" type="image/webp">
+                      <source srcset="./public/assets/images/optimized/nexere-presentation-hero.webp" type="image/webp">
                       <img
-                        src="./public/assets/images/images%20de%20la%20web%20app%20HRM%2B/Screenshot%202026-12-09%20194256.png"
-                        alt="Tableau de bord HRM+ affichant les effectifs actifs, la courbe d’embauche sur 12 mois et l’allocation par département"
-                        width="1906"
-                        height="1066"
-                        loading="lazy"
+                        src="./public/assets/images/optimized/nexere-presentation-hero.jpg"
+                        alt="Visuel de présentation Nexére Big ERP : One ERP, Every department — Qualité, RH, Inventaire, Achats/Ventes et Maintenance"
+                        width="1920"
+                        height="1080"
+                        decoding="async"
                       >
                     </picture>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7 Pôles ERP Nexére -->
+          <div class="nexere-poles-grid" aria-label="Les 7 pôles de Nexére ERP">
+            <div class="nexere-pole-cell">
+              <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">01</span>
+              <strong>KPIs &amp; Finance DZD</strong>
+            </div>
+            <div class="nexere-pole-cell">
+              <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">02</span>
+              <strong>Inventaire &amp; Alertes</strong>
+            </div>
+            <div class="nexere-pole-cell">
+              <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">03</span>
+              <strong>Ventes &amp; Achats</strong>
+            </div>
+            <div class="nexere-pole-cell">
+              <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">04</span>
+              <strong>Assurance Qualité</strong>
+            </div>
+            <div class="nexere-pole-cell">
+              <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">05</span>
+              <strong>Maintenance GMAO</strong>
+            </div>
+            <div class="nexere-pole-cell">
+              <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">06</span>
+              <strong>Gestion RH</strong>
+            </div>
+            <div class="nexere-pole-cell">
+              <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">07</span>
+              <strong>Rapports Consolidés</strong>
+            </div>
+          </div>
+
+          <!-- 2.5D Isometric Architectural Layers Explorer -->
+          <div id="iso-architecture" class="iso-arch-block reveal">
+            <div class="iso-arch-header">
+              <div>
+                <span class="mono-tag" style="color:var(--color-signal-dark);">Architecture Logicielle · Vue Éclatée 2.5D</span>
+                <h3 style="font-size:clamp(1.25rem,2.2vw,1.625rem);color:var(--white);font-weight:600;margin-top:6px;">
+                  Quatre couches modulaires reliées du matériel jusqu’aux tableaux de bord.
+                </h3>
+              </div>
+              <span class="mono-tag" style="color:var(--text-on-dark-muted);">Survolez ou cliquez une couche (L01 → L04)</span>
+            </div>
+
+            <div class="iso-arch-grid">
+              <div class="iso-layer-list" role="tablist" aria-label="Couches architecturales Softneer">
+                <button type="button" class="iso-layer-btn" role="tab" aria-selected="false" tabindex="-1" data-iso-trigger="0">
+                  <div class="iso-layer-head">
+                    <span class="iso-layer-title">L01 · PostgreSQL Souverain &amp; RBAC</span>
+                    <span class="mono-tag" style="color:var(--color-signal-dark);">Socle</span>
+                  </div>
+                  <p class="iso-layer-desc">Base relationnelle hébergée en Algérie (Loi 15-04 Art. 5), permissions granulaires par rôle et sauvegardes automatisées.</p>
+                </button>
+
+                <button type="button" class="iso-layer-btn" role="tab" aria-selected="false" tabindex="-1" data-iso-trigger="1">
+                  <div class="iso-layer-head">
+                    <span class="iso-layer-title">L02 · Biométrie ZKTeco &amp; APIs REST</span>
+                    <span class="mono-tag" style="color:var(--color-signal-dark);">Flux Temps Réel</span>
+                  </div>
+                  <p class="iso-layer-desc">Synchronisation directe ZK Devices / ZK Logs, reprise Excel/PC Paie et connecteurs temps réel.</p>
+                </button>
+
+                <button type="button" class="iso-layer-btn is-active" role="tab" aria-selected="true" tabindex="0" data-iso-trigger="2">
+                  <div class="iso-layer-head">
+                    <span class="iso-layer-title">L03 · Paie LF 2022, Workflows &amp; SHA-256</span>
+                    <span class="mono-tag" style="color:var(--color-signal-dark);">Conformité</span>
+                  </div>
+                  <p class="iso-layer-desc">Calcul IRG/CNAS, délégation intérimaire, exports DAC/DAS/G50/G29 et documents signés horodatés UTC + QR Code.</p>
+                </button>
+
+                <button type="button" class="iso-layer-btn" role="tab" aria-selected="false" tabindex="-1" data-iso-trigger="3">
+                  <div class="iso-layer-head">
+                    <span class="iso-layer-title">L04 · Consoles HRM+ &amp; Nexére Big ERP</span>
+                    <span class="mono-tag" style="color:var(--color-signal-dark);">Interfaces UI</span>
+                  </div>
+                  <p class="iso-layer-desc">Tableaux de bord 10 thèmes, exports PowerPoint (.pptx) 16:9 et pilotage multi-départements en DZD.</p>
+                </button>
+              </div>
+
+              <div class="iso-stage" aria-label="Représentation isométrique interactive des couches logicielles">
+                <div class="iso-stack">
+                  <button type="button" class="iso-plate" data-iso-plate="0" aria-label="Inspecter couche L01 : PostgreSQL et RBAC">
+                    <span class="iso-plate-code">L01 · SOCLE</span>
+                    <span class="iso-plate-name">PostgreSQL · Flask · RBAC</span>
+                    <span class="iso-plate-tag">Hébergement souverain DZ</span>
+                  </button>
+                  <button type="button" class="iso-plate" data-iso-plate="1" aria-label="Inspecter couche L02 : ZKTeco et API">
+                    <span class="iso-plate-code">L02 · BIOMÉTRIE</span>
+                    <span class="iso-plate-name">ZKTeco · APIs · PC Paie</span>
+                    <span class="iso-plate-tag">ZK Devices &amp; ZK Logs</span>
+                  </button>
+                  <button type="button" class="iso-plate is-active" data-iso-plate="2" aria-label="Inspecter couche L03 : Paie LF 2022 et SHA-256">
+                    <span class="iso-plate-code">L03 · MOTEUR MÉTIER</span>
+                    <span class="iso-plate-name">LF 2022 · DAC/DAS · Art. 156</span>
+                    <span class="iso-plate-tag">SHA-256 · UTC · Loi 15-04</span>
+                  </button>
+                  <button type="button" class="iso-plate is-lifted" data-iso-plate="3" aria-label="Inspecter couche L04 : Portails HRM+ et Nexére">
+                    <span class="iso-plate-code">L04 · APPLICATIONS</span>
+                    <span class="iso-plate-name">HRM+ · Nexére Big ERP</span>
+                    <span class="iso-plate-tag">Exports .pptx &amp; KPIs DZD</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -536,7 +714,7 @@
               <h2 class="section-title" style="margin-bottom:14px;">Conception directe par l’architecte logiciel, sans intermédiaire.</h2>
               <p class="two-tone" style="margin-bottom:18px;">
                 <strong>Softneer est dirigé par BELDI Mohamed Lamine,</strong>
-                ingénieur Full-Stack et architecte systèmes basé en Algérie, spécialisé dans les SIRH industriels, l’intégration de terminaux biométriques et les plateformes B2B à forte contrainte réglementaire.
+                ingénieur Full-Stack et architecte systèmes basé en Algérie, spécialisé dans les logiciels RH/Paie industriels, l’intégration biométrique ZKTeco, les architectures ERP et les plateformes B2B à forte contrainte réglementaire.
               </p>
               <div class="arch-card">
                 <div style="display:flex;align-items:center;gap:14px;">
@@ -550,7 +728,6 @@
                   Chaque projet est cadré, architecturé et livré avec un interlocuteur unique responsable du code, des données et de la mise en exploitation.
                 </p>
                 <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                  <a href="./methodologie.html" class="btn btn-secondary btn-sm">Voir la méthodologie</a>
                   <a href="./contact.html" class="btn btn-primary btn-sm">Prendre contact</a>
                 </div>
               </div>
@@ -606,7 +783,7 @@
             </span>
           </a>
           <p style="font-size:0.875rem;color:var(--text-on-dark-muted);max-width:34ch;line-height:1.6;">
-            Architecture et développement d’applications web métier, systèmes ERP/SIRH et plateformes corporate B2B.
+            Architecture et développement d’applications web métier, logiciels RH/Paie, ERP et plateformes corporate B2B.
           </p>
         </div>
 
@@ -614,19 +791,16 @@
           <h3 class="footer-heading">Pages</h3>
           <ul class="footer-links">
             <li><a href="./index.html">Accueil &amp; Services</a></li>
-            <li><a href="./produits.html">Produits (HRM+ &amp; Nexére)</a></li>
-            <li><a href="./realisations.html">Réalisations</a></li>
-            <li><a href="./methodologie.html">Méthodologie</a></li>
             <li><a href="./contact.html">Contact &amp; Qualification</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-heading">Études de Cas &amp; Légal</h3>
+          <h3 class="footer-heading">Produits &amp; Légal</h3>
           <ul class="footer-links">
-            <li><a href="./realisations/hrm-plus.html">HRM+ (SIRH en production)</a></li>
-            <li><a href="./realisations/nexere-erp.html">Nexére (ERP en développement)</a></li>
-            <li><a href="./realisations/pmq-services.html">PMQ Services (Métrologie)</a></li>
+            <li><a href="./produits/web-apps/hrm-plus.html">HRM+ (RH, Paie &amp; Biométrie)</a></li>
+            <li><a href="./produits/web-apps/nexere-erp.html">Nexére (Big ERP · Coming Soon)</a></li>
+            <li><a href="./produits/sites-web.html">Sites Web &amp; Exemples</a></li>
             <li><a href="./mentions-legales.html">Mentions légales</a></li>
             <li><a href="./confidentialite.html">Politique de confidentialité</a></li>
           </ul>

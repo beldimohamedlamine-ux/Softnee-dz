@@ -35,14 +35,33 @@
 
       <nav class="primary-nav" aria-label="Navigation principale">
         <a href="./index.html">Accueil</a>
-        <a href="./produits.html">Produits</a>
-        <a href="./realisations.html">Réalisations</a>
-        <a href="./methodologie.html">Méthodologie</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <span>Produits</span>
+            <svg class="nav-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="region" aria-label="Catégories de produits">
+            <div class="nav-submenu-wrap" data-nav-submenu>
+              <button type="button" class="nav-dropdown-item" aria-expanded="false" aria-haspopup="true">
+                <span>Web Apps</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+              <div class="nav-submenu" role="region" aria-label="Sous-pages Web Apps">
+                <a href="./produits/web-apps/hrm-plus.html" class="nav-sub-item"><span>HRM+</span><span class="nav-sub-meta">RH &amp; Paie · En prod</span></a>
+                <a href="./produits/web-apps/nexere-erp.html" class="nav-sub-item"><span>Nexére</span><span class="nav-sub-meta">Big ERP · Coming Soon</span></a>
+              </div>
+            </div>
+            <a href="./produits/sites-web.html" class="nav-dropdown-item">
+              <span>Sites Web</span>
+              <span class="nav-sub-meta">Exemples</span>
+            </a>
+          </div>
+        </div>
         <a href="./contact.html">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a href="./produits.html#hrm-plus" class="btn btn-secondary btn-sm">Démo HRM+</a>
+        <a href="./produits/web-apps/hrm-plus.html" class="btn btn-secondary btn-sm">Démo HRM+</a>
         <a href="./contact.html" class="btn btn-primary btn-sm">Démarrer un projet</a>
       </div>
 
@@ -58,13 +77,29 @@
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav class="mobile-drawer-links" aria-label="Navigation mobile">
         <a href="./index.html">Accueil &amp; Services</a>
-        <a href="./produits.html">Produits (HRM+ &amp; Nexére)</a>
-        <a href="./realisations.html">Réalisations</a>
-        <a href="./methodologie.html">Méthodologie</a>
+        <details class="mobile-nav-group">
+          <summary class="mobile-nav-summary">
+            <span>Produits</span>
+            <svg class="mobile-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="mobile-nav-sublist">
+            <details class="mobile-nav-subgroup">
+              <summary>
+                <span>Web Apps</span>
+                <svg class="mobile-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="mobile-nav-sublist">
+                <a href="./produits/web-apps/hrm-plus.html">HRM+ (RH &amp; Paie)</a>
+                <a href="./produits/web-apps/nexere-erp.html">Nexére (ERP · Coming Soon)</a>
+              </div>
+            </details>
+            <a href="./produits/sites-web.html">Sites Web &amp; Exemples</a>
+          </div>
+        </details>
         <a href="./contact.html">Contact &amp; Qualification</a>
       </nav>
       <div class="mobile-drawer-actions">
-        <a href="./produits.html#hrm-plus" class="btn btn-secondary">Voir la démo HRM+</a>
+        <a href="./produits/web-apps/hrm-plus.html" class="btn btn-secondary">Voir la démo HRM+</a>
         <a href="./contact.html" class="btn btn-primary">Démarrer un projet</a>
       </div>
     </div>
@@ -141,7 +176,7 @@
             </span>
           </a>
           <p style="font-size:0.875rem;color:var(--text-on-dark-muted);max-width:34ch;line-height:1.6;">
-            Architecture et développement d’applications web métier, systèmes ERP/SIRH et plateformes corporate B2B.
+            Architecture et développement d’applications web métier, logiciels RH/Paie, ERP et plateformes corporate B2B.
           </p>
         </div>
 
@@ -149,19 +184,16 @@
           <h3 class="footer-heading">Pages</h3>
           <ul class="footer-links">
             <li><a href="./index.html">Accueil &amp; Services</a></li>
-            <li><a href="./produits.html">Produits (HRM+ &amp; Nexére)</a></li>
-            <li><a href="./realisations.html">Réalisations</a></li>
-            <li><a href="./methodologie.html">Méthodologie</a></li>
             <li><a href="./contact.html">Contact &amp; Qualification</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-heading">Études de Cas &amp; Légal</h3>
+          <h3 class="footer-heading">Produits &amp; Légal</h3>
           <ul class="footer-links">
-            <li><a href="./realisations/hrm-plus.html">HRM+ (SIRH en production)</a></li>
-            <li><a href="./realisations/nexere-erp.html">Nexére (ERP en développement)</a></li>
-            <li><a href="./realisations/pmq-services.html">PMQ Services (Métrologie)</a></li>
+            <li><a href="./produits/web-apps/hrm-plus.html">HRM+ (RH, Paie &amp; Biométrie)</a></li>
+            <li><a href="./produits/web-apps/nexere-erp.html">Nexére (Big ERP · Coming Soon)</a></li>
+            <li><a href="./produits/sites-web.html">Sites Web &amp; Exemples</a></li>
             <li><a href="./mentions-legales.html">Mentions légales</a></li>
             <li><a href="./confidentialite.html">Politique de confidentialité</a></li>
           </ul>

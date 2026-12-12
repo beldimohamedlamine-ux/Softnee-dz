@@ -12,18 +12,13 @@ function record(ok, label, detail = '') {
 
 const htmlPages = [
   'index.html',
-  'produits.html',
-  'realisations.html',
-  'methodologie.html',
   'contact.html',
   'mentions-legales.html',
   'confidentialite.html',
   '404.html',
-  'realisations/hrm-plus.html',
-  'realisations/nexere-erp.html',
-  'realisations/pmq-services.html',
-  'realisations/cabex-certification.html',
-  'realisations/ahf-consulting.html'
+  'produits/sites-web.html',
+  'produits/web-apps/hrm-plus.html',
+  'produits/web-apps/nexere-erp.html'
 ];
 
 const filesToScan = [
@@ -40,13 +35,13 @@ const contents = Object.fromEntries(
   filesToScan.map((rel) => [rel, fs.readFileSync(path.join(ROOT, rel), 'utf8')])
 );
 
-// 1. Verify all ./public/assets/... and ../public/assets/... file references exist and are non-empty
-const assetRegex = /(?:\.\.|\.)\/public\/assets\/[A-Za-z0-9\-_.\/%]+\.(?:png|webp|avif|jpeg|jpg|svg|mp4|webm|vtt|ico)/g;
+// 1. Verify all ./public/assets/..., ../public/assets/..., and ../../public/assets/... file references exist and are non-empty
+const assetRegex = /(?:\.\.\/\.\.|\.\.|\.)\/public\/assets\/[A-Za-z0-9\-_.\/%]+\.(?:png|webp|avif|jpeg|jpg|svg|mp4|webm|vtt|ico)/g;
 const referencedAssets = new Set();
 for (const text of Object.values(contents)) {
   const matches = text.match(assetRegex) || [];
   for (const m of matches) {
-    referencedAssets.add(m.replace(/^\.\.\//, './'));
+    referencedAssets.add(m.replace(/^(?:\.\.\/)+/, './'));
   }
 }
 
@@ -67,7 +62,7 @@ const idsByPage = Object.fromEntries(
 
 for (const page of htmlPages) {
   const html = contents[page];
-  const pageDir = path.dirname(page);
+  const pageDir = path.posix.dirname(page);
   const hrefs = [...html.matchAll(/\shref="([^"]+)"/g)].map((m) => m[1]);
 
   for (const href of hrefs) {
@@ -100,6 +95,7 @@ const forbiddenPatterns = [
   /example\.com/i,
   /555-01/i,
   /CERTIFIED RECORD/i,
+  /\bSIRH\b/i,
   /[\u{1F300}-\u{1FAFF}]/u
 ];
 

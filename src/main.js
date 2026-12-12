@@ -1,4 +1,4 @@
-import { PROJECTS, SOLUTIONS_MAP } from './data/projects.js';
+import { PROJECTS } from './data/projects.js';
 
 document.documentElement.classList.add('js-ready');
 
@@ -123,6 +123,192 @@ if (menuToggle && mobileDrawer) {
 }
 
 /* --------------------------------------------------------------------------
+   1b. Desktop Nested Dropdown Navigation (Produits -> Web Apps / Sites Web)
+   -------------------------------------------------------------------------- */
+document.querySelectorAll('[data-nav-dropdown]').forEach((dropdown) => {
+  const trigger = dropdown.querySelector('.nav-dropdown-trigger');
+  const submenuWraps = dropdown.querySelectorAll('[data-nav-submenu]');
+
+  const syncExpanded = (open) => {
+    trigger?.setAttribute('aria-expanded', String(open));
+  };
+
+  dropdown.addEventListener('mouseenter', () => {
+    dropdown.removeAttribute('data-dismissed');
+    syncExpanded(true);
+  });
+
+  dropdown.addEventListener('mouseleave', () => {
+    dropdown.removeAttribute('data-dismissed');
+    dropdown.removeAttribute('data-open');
+    syncExpanded(false);
+    submenuWraps.forEach((wrap) => {
+      wrap.removeAttribute('data-open');
+      wrap.querySelector('.nav-dropdown-item')?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  dropdown.addEventListener('focusin', () => {
+    dropdown.removeAttribute('data-dismissed');
+    syncExpanded(true);
+  });
+
+  dropdown.addEventListener('focusout', () => {
+    requestAnimationFrame(() => {
+      if (!dropdown.contains(document.activeElement)) {
+        dropdown.removeAttribute('data-open');
+        syncExpanded(false);
+        submenuWraps.forEach((wrap) => {
+          wrap.removeAttribute('data-open');
+          wrap.querySelector('.nav-dropdown-item')?.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+  });
+
+  trigger?.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const isCurrentlyOpen = dropdown.getAttribute('data-open') === 'true';
+    dropdown.removeAttribute('data-dismissed');
+    if (isCurrentlyOpen) {
+      dropdown.removeAttribute('data-open');
+      syncExpanded(false);
+      submenuWraps.forEach((wrap) => {
+        wrap.removeAttribute('data-open');
+        wrap.querySelector('.nav-dropdown-item')?.setAttribute('aria-expanded', 'false');
+      });
+    } else {
+      dropdown.setAttribute('data-open', 'true');
+      syncExpanded(true);
+    }
+  });
+
+  submenuWraps.forEach((wrap) => {
+    const subTrigger = wrap.querySelector('.nav-dropdown-item');
+    wrap.addEventListener('mouseenter', () => subTrigger?.setAttribute('aria-expanded', 'true'));
+    wrap.addEventListener('mouseleave', () => subTrigger?.setAttribute('aria-expanded', 'false'));
+    wrap.addEventListener('focusin', () => subTrigger?.setAttribute('aria-expanded', 'true'));
+    wrap.addEventListener('focusout', () => {
+      requestAnimationFrame(() => {
+        if (!wrap.contains(document.activeElement)) {
+          subTrigger?.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    subTrigger?.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const willOpen = wrap.getAttribute('data-open') !== 'true';
+      submenuWraps.forEach((other) => {
+        if (other !== wrap) {
+          other.removeAttribute('data-open');
+          other.querySelector('.nav-dropdown-item')?.setAttribute('aria-expanded', 'false');
+        }
+      });
+      dropdown.setAttribute('data-open', 'true');
+      dropdown.removeAttribute('data-dismissed');
+      syncExpanded(true);
+      if (willOpen) {
+        wrap.setAttribute('data-open', 'true');
+        subTrigger.setAttribute('aria-expanded', 'true');
+      } else {
+        wrap.removeAttribute('data-open');
+        subTrigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!dropdown.contains(event.target)) {
+      dropdown.removeAttribute('data-open');
+      syncExpanded(false);
+      submenuWraps.forEach((wrap) => {
+        wrap.removeAttribute('data-open');
+        wrap.querySelector('.nav-dropdown-item')?.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const activeInside = dropdown.contains(document.activeElement);
+    const isHovered = dropdown.matches(':hover') || dropdown.getAttribute('data-open') === 'true';
+    if (activeInside || isHovered) {
+      dropdown.setAttribute('data-dismissed', 'true');
+      dropdown.removeAttribute('data-open');
+      syncExpanded(false);
+      submenuWraps.forEach((wrap) => {
+        wrap.removeAttribute('data-open');
+        wrap.querySelector('.nav-dropdown-item')?.setAttribute('aria-expanded', 'false');
+      });
+      if (activeInside) trigger?.focus();
+    }
+  });
+});
+
+/* --------------------------------------------------------------------------
+   1c. Architectural CSS 3D Tilt Controller ([data-tilt-3d])
+   -------------------------------------------------------------------------- */
+const canTilt3D = !prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+if (canTilt3D) {
+  document.querySelectorAll('[data-tilt-3d]').forEach((el) => {
+    const mode = el.getAttribute('data-tilt-3d');
+    const maxTilt = mode === 'subtle' ? 2.2 : 4;
+    let rafId = null;
+
+    el.addEventListener('pointerenter', () => {
+      el.classList.add('is-tilting');
+    });
+
+    el.addEventListener('pointermove', (event) => {
+      if (event.target?.tagName === 'VIDEO') {
+        el.style.setProperty('--rx', '0deg');
+        el.style.setProperty('--ry', '0deg');
+        return;
+      }
+
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const px = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+      const py = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+
+      const rx = ((0.5 - py) * 2 * maxTilt).toFixed(2);
+      const ry = ((px - 0.5) * 2 * maxTilt).toFixed(2);
+      const mx = (px * 100).toFixed(1);
+      const my = (py * 100).toFixed(1);
+
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        el.style.setProperty('--rx', `${rx}deg`);
+        el.style.setProperty('--ry', `${ry}deg`);
+        el.style.setProperty('--mx', `${mx}%`);
+        el.style.setProperty('--my', `${my}%`);
+      });
+    });
+
+    el.addEventListener('pointerleave', () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      el.classList.remove('is-tilting');
+      el.style.setProperty('--rx', '0deg');
+      el.style.setProperty('--ry', '0deg');
+      el.style.setProperty('--mx', '50%');
+      el.style.setProperty('--my', '50%');
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   1d. Hero Presentation Background Video (Continuous Loop)
+   -------------------------------------------------------------------------- */
+const heroBgVideo = document.getElementById('hero-bg-video');
+if (heroBgVideo) {
+  heroBgVideo.play().catch(() => {});
+}
+
+/* --------------------------------------------------------------------------
    2. Scroll Reveal (Shared across all pages)
    -------------------------------------------------------------------------- */
 const revealEls = document.querySelectorAll('.reveal');
@@ -144,14 +330,13 @@ if (prefersReducedMotion || !('IntersectionObserver' in window)) {
 }
 
 /* --------------------------------------------------------------------------
-   3. Hero Compact Left-Sliding Diapo with Touch Swipe (index.html)
+   3. Hero Compact Left-Sliding Diapo with Touch Swipe (index.html — HRM+)
    -------------------------------------------------------------------------- */
 const HERO_SLIDE_META = [
   { badgeClass: 'status-badge--production', badgeLabel: 'En production' },
-  { badgeClass: 'status-badge--development', badgeLabel: 'En développement' },
-  { badgeClass: 'status-badge--delivered', badgeLabel: 'Déployé' },
-  { badgeClass: 'status-badge--delivered', badgeLabel: 'Déployé' },
-  { badgeClass: 'status-badge--delivered', badgeLabel: 'Déployé' }
+  { badgeClass: 'status-badge--production', badgeLabel: 'Loi 90-11 & 15-04' },
+  { badgeClass: 'status-badge--production', badgeLabel: 'Exports .pptx & Excel' },
+  { badgeClass: 'status-badge--production', badgeLabel: 'ZKTeco · LF 2022' }
 ];
 
 const heroSliderTrack = document.getElementById('hero-slider-track');
@@ -187,7 +372,7 @@ function updateHeroDotProgress(percent) {
 function syncHeroMetaAndDots() {
   const meta = HERO_SLIDE_META[heroIndex];
   if (heroBadgeEl && meta) {
-    heroBadgeEl.className = `status-badge ${meta.badgeClass}`;
+    heroBadgeEl.className = `status-badge ${meta.badgeClass} depth-layer`;
     heroBadgeEl.textContent = meta.badgeLabel;
   }
   heroDots.forEach((dot, i) => {
@@ -195,12 +380,16 @@ function syncHeroMetaAndDots() {
     dot.classList.toggle('is-active', active);
     dot.setAttribute('aria-selected', String(active));
   });
-  if (heroDemoVideo) {
-    if (heroIndex === 0 && !prefersReducedMotion) {
-      heroDemoVideo.play().catch(() => {});
-    } else {
-      heroDemoVideo.pause();
-    }
+  if (heroSliderTrack) {
+    Array.from(heroSliderTrack.children).forEach((slide, idx) => {
+      const vid = slide.querySelector('video');
+      if (!vid) return;
+      if (idx === heroIndex && !prefersReducedMotion && !slide.hasAttribute('aria-hidden')) {
+        vid.play().catch(() => {});
+      } else {
+        vid.pause();
+      }
+    });
   }
 }
 
@@ -427,7 +616,7 @@ function openHrmFullAudio(triggerEl) {
         width: 1920,
         height: 1080,
         withAudio: true,
-        alt: 'Vidéo complète de présentation de l’application SIRH HRM+'
+        alt: 'Vidéo complète de présentation de l’application HRM+'
       }
     ],
     0,
@@ -540,6 +729,79 @@ document.getElementById('nexere-open-lightbox-btn')?.addEventListener('click', (
 });
 
 /* --------------------------------------------------------------------------
+   5b. 2.5D Isometric Architectural Layers Explorer (#iso-architecture)
+   -------------------------------------------------------------------------- */
+const isoSection = document.getElementById('iso-architecture');
+if (isoSection) {
+  const triggers = Array.from(isoSection.querySelectorAll('[data-iso-trigger]'));
+  const plates = Array.from(isoSection.querySelectorAll('[data-iso-plate]'));
+  const isoStack = isoSection.querySelector('.iso-stack');
+  const isoStage = isoSection.querySelector('.iso-stage');
+
+  const activateLayer = (activeIdx) => {
+    triggers.forEach((btn, idx) => {
+      const isSelected = idx === activeIdx;
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-selected', String(isSelected));
+      btn.tabIndex = isSelected ? 0 : -1;
+    });
+
+    plates.forEach((plate, idx) => {
+      const isSelected = idx === activeIdx;
+      const isLifted = idx > activeIdx;
+      const baseZ = idx * 46 - 68;
+      const z = baseZ + (isLifted ? 44 : 0) + (isSelected ? 12 : 0);
+      plate.style.setProperty('--z', `${z}px`);
+      plate.classList.toggle('is-active', isSelected);
+      plate.classList.toggle('is-lifted', isLifted);
+    });
+  };
+
+  bindTablistRovingFocus(triggers, (btn) => {
+    const idx = Number.parseInt(btn.dataset.isoTrigger || '0', 10);
+    if (!Number.isNaN(idx)) activateLayer(idx);
+  });
+
+  triggers.forEach((btn) => {
+    btn.addEventListener('pointerenter', () => {
+      const idx = Number.parseInt(btn.dataset.isoTrigger || '0', 10);
+      if (!Number.isNaN(idx)) activateLayer(idx);
+    });
+  });
+
+  plates.forEach((plate) => {
+    const selectFromPlate = () => {
+      const idx = Number.parseInt(plate.dataset.isoPlate || '0', 10);
+      if (!Number.isNaN(idx)) activateLayer(idx);
+    };
+    plate.addEventListener('click', selectFromPlate);
+    plate.addEventListener('pointerenter', selectFromPlate);
+  });
+
+  if (canTilt3D && isoStage && isoStack) {
+    let isoRaf = null;
+    isoStage.addEventListener('pointermove', (event) => {
+      const rect = isoStage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const px = (event.clientX - rect.left) / rect.width - 0.5;
+      const py = (event.clientY - rect.top) / rect.height - 0.5;
+      if (isoRaf) cancelAnimationFrame(isoRaf);
+      isoRaf = requestAnimationFrame(() => {
+        isoStack.style.setProperty('--iso-rx', `${(-py * 6).toFixed(2)}deg`);
+        isoStack.style.setProperty('--iso-rz', `${(px * 6).toFixed(2)}deg`);
+      });
+    });
+    isoStage.addEventListener('pointerleave', () => {
+      if (isoRaf) cancelAnimationFrame(isoRaf);
+      isoStack.style.setProperty('--iso-rx', '0deg');
+      isoStack.style.setProperty('--iso-rz', '0deg');
+    });
+  }
+
+  activateLayer(2);
+}
+
+/* --------------------------------------------------------------------------
    6. Réalisations & Case-Study Pages — Cards + Pure Media Popup
    -------------------------------------------------------------------------- */
 const cardsGrid = document.getElementById('showcase-cards-grid');
@@ -617,7 +879,7 @@ if (cardsGrid) {
           <button type="button" class="project-card-demo-link" data-card-demo-trigger>
             Aperçu rapide
           </button>
-          <a href="./realisations/${project.slug}.html" class="inline-action-link" style="font-size:0.8125rem;">
+          <a href="./produits/${project.category === 'erp' ? 'web-apps' : 'sites-web'}/${project.slug}.html" class="inline-action-link" style="font-size:0.8125rem;">
             Étude de cas complète →
           </a>
         </div>
@@ -671,6 +933,111 @@ if (cardsGrid) {
 }
 
 /* --------------------------------------------------------------------------
+   6b. Case-Study Horizontal Media Carousel ([data-case-carousel])
+   -------------------------------------------------------------------------- */
+document.querySelectorAll('[data-case-carousel]').forEach((carousel) => {
+  const track = carousel.querySelector('.case-carousel-track');
+  const slides = Array.from(carousel.querySelectorAll('.case-carousel-slide'));
+  if (!track || slides.length <= 1) return;
+
+  const prevBtn = carousel.querySelector('[data-carousel-prev]');
+  const nextBtn = carousel.querySelector('[data-carousel-next]');
+  const counterEl = carousel.querySelector('[data-carousel-counter]');
+  const labelEl = carousel.querySelector('[data-carousel-label]');
+  const captionEl = carousel.querySelector('[data-carousel-caption]');
+  const pills = Array.from(carousel.querySelectorAll('[data-carousel-goto]'));
+
+  let activeIdx = 0;
+  let touchStartX = null;
+
+  const formatNum = (n) => String(n).padStart(2, '0');
+
+  const updateSlideClasses = (current) => {
+    slides.forEach((slide, idx) => {
+      slide.classList.toggle('is-active-slide', idx === current);
+      slide.classList.toggle('is-prev-slide', idx < current);
+      slide.classList.toggle('is-next-slide', idx > current);
+    });
+  };
+
+  updateSlideClasses(0);
+
+  const goToSlide = (nextIdx) => {
+    activeIdx = ((nextIdx % slides.length) + slides.length) % slides.length;
+
+    slides.forEach((slide, idx) => {
+      if (idx !== activeIdx) {
+        slide.querySelector('video')?.pause();
+      }
+    });
+
+    track.style.transform = `translateX(-${activeIdx * 100}%)`;
+    updateSlideClasses(activeIdx);
+
+    if (counterEl) {
+      counterEl.textContent = `${formatNum(activeIdx + 1)} / ${formatNum(slides.length)}`;
+    }
+
+    const activeSlide = slides[activeIdx];
+    if (labelEl && activeSlide?.dataset.slideLabel) {
+      labelEl.textContent = activeSlide.dataset.slideLabel;
+    }
+    if (captionEl && activeSlide?.dataset.slideCaption) {
+      captionEl.textContent = activeSlide.dataset.slideCaption;
+    }
+
+    pills.forEach((pill, idx) => {
+      const selected = idx === activeIdx;
+      pill.classList.toggle('is-active', selected);
+      pill.setAttribute('aria-selected', String(selected));
+    });
+  };
+
+  prevBtn?.addEventListener('click', () => goToSlide(activeIdx - 1));
+  nextBtn?.addEventListener('click', () => goToSlide(activeIdx + 1));
+
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const idx = Number.parseInt(pill.dataset.carouselGoto || '0', 10);
+      if (!Number.isNaN(idx)) goToSlide(idx);
+    });
+  });
+
+  carousel.addEventListener('keydown', (event) => {
+    if (event.target?.tagName === 'VIDEO') return;
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      goToSlide(activeIdx - 1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      goToSlide(activeIdx + 1);
+    }
+  });
+
+  carousel.addEventListener(
+    'touchstart',
+    (event) => {
+      touchStartX = event.changedTouches[0]?.clientX ?? null;
+    },
+    { passive: true }
+  );
+
+  carousel.addEventListener(
+    'touchend',
+    (event) => {
+      if (touchStartX === null) return;
+      const endX = event.changedTouches[0]?.clientX ?? touchStartX;
+      const dx = endX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 40) {
+        goToSlide(dx < 0 ? activeIdx + 1 : activeIdx - 1);
+      }
+    },
+    { passive: true }
+  );
+});
+
+/* --------------------------------------------------------------------------
    7. Cross-Page Navigation Handlers ([data-select-solution])
    -------------------------------------------------------------------------- */
 const qualificationForm = document.getElementById('qualification-form');
@@ -684,10 +1051,8 @@ document.addEventListener('click', (event) => {
   const prefillNote = trigger.getAttribute('data-prefill-note');
 
   if (qualificationForm) {
-    const radio = document.querySelector(`input[name="solutionType"][value="${solutionKey}"]`);
-    if (radio) radio.checked = true;
     if (prefillNote && descriptionField && !descriptionField.value.trim()) {
-      descriptionField.value = `${prefillNote}\n\nContexte et besoins principaux : `;
+      descriptionField.value = prefillNote;
     }
     document.getElementById('qualification')?.scrollIntoView({
       behavior: prefersReducedMotion ? 'auto' : 'smooth'
@@ -724,27 +1089,20 @@ document.querySelectorAll('.copy-btn').forEach((btn) => {
 });
 
 /* --------------------------------------------------------------------------
-   9. Contact Page — Pre-fill, Validation, POST /api/leads & Brief Actions
+   9. Contact Page — Pre-fill, Validation & POST /api/leads
    -------------------------------------------------------------------------- */
 const briefResult = document.getElementById('brief-result');
-const briefPreview = document.getElementById('brief-preview');
 const briefWhatsappLink = document.getElementById('brief-whatsapp-link');
 const briefMailtoLink = document.getElementById('brief-mailto-link');
-const briefCopyBtn = document.getElementById('brief-copy-btn');
 const leadApiStatus = document.getElementById('lead-api-status');
 const submitBtn = document.getElementById('qualification-submit');
 
 if (qualificationForm) {
   const params = new URLSearchParams(window.location.search);
-  const reqSol = params.get('solution');
   const reqNote = params.get('note');
 
-  if (reqSol) {
-    const radio = qualificationForm.querySelector(`input[name="solutionType"][value="${reqSol}"]`);
-    if (radio) radio.checked = true;
-  }
   if (reqNote && descriptionField && !descriptionField.value.trim()) {
-    descriptionField.value = `${reqNote}\n\nContexte et besoins principaux : `;
+    descriptionField.value = reqNote;
   }
 
   const nameInput = document.getElementById('client-name');
@@ -801,8 +1159,8 @@ if (qualificationForm) {
       setError(phoneInput, 'err-phone', '');
     }
 
-    if (!descInput.value.trim() || descInput.value.trim().length < 15) {
-      setError(descInput, 'err-description', 'Décrivez votre besoin en au moins 15 caractères.');
+    if (!descInput.value.trim() || descInput.value.trim().length < 5) {
+      setError(descInput, 'err-description', 'Veuillez saisir votre message (5 caractères minimum).');
       firstInvalid = firstInvalid || descInput;
     } else {
       setError(descInput, 'err-description', '');
@@ -813,38 +1171,29 @@ if (qualificationForm) {
       return;
     }
 
-    const solutionKey = qualificationForm.querySelector('input[name="solutionType"]:checked')?.value || 'erp';
-    const solutionLabel = SOLUTIONS_MAP[solutionKey] || solutionKey;
-    const budget = qualificationForm.querySelector('input[name="budget"]:checked')?.value || 'Non précisé';
-    const timeline = qualificationForm.querySelector('input[name="timeline"]:checked')?.value || 'Non précisé';
-    const company = companyInput.value.trim() || 'Non précisée';
+    const clientName = nameInput.value.trim();
+    const company = companyInput.value.trim();
+    const messageText = descInput.value.trim();
 
-    const compiledBrief = [
-      '=== DEMANDE DE QUALIFICATION PROJET — SOFTNEER ===',
-      `Solution     : ${solutionLabel}`,
-      `Budget       : ${budget}`,
-      `Délai        : ${timeline}`,
-      `Contact      : ${nameInput.value.trim()} (${company})`,
-      `Email        : ${emailVal}`,
-      `Téléphone    : ${phoneVal}`,
-      '--------------------------------------------------',
-      'Description du besoin :',
-      descInput.value.trim()
+    const fallbackText = [
+      `Nom : ${clientName}${company ? ` (${company})` : ''}`,
+      `Email : ${emailVal}`,
+      `Téléphone : ${phoneVal}`,
+      '',
+      messageText
     ].join('\n');
 
-    briefPreview.textContent = compiledBrief;
-    briefResult.hidden = false;
-
-    const encodedText = encodeURIComponent(compiledBrief);
-    const subject = encodeURIComponent(`[Softneer] Qualification Projet — ${solutionLabel}`);
-    briefWhatsappLink.href = `https://wa.me/213777481928?text=${encodedText}`;
-    briefMailtoLink.href = `mailto:beldimohamedlamine@gmail.com?subject=${subject}&body=${encodedText}`;
+    const encodedText = encodeURIComponent(fallbackText);
+    const subject = encodeURIComponent(`[Softneer] Message de ${clientName}`);
+    if (briefWhatsappLink) briefWhatsappLink.href = `https://wa.me/213777481928?text=${encodedText}`;
+    if (briefMailtoLink) briefMailtoLink.href = `mailto:beldimohamedlamine@gmail.com?subject=${subject}&body=${encodedText}`;
 
     if (submitBtn) submitBtn.disabled = true;
+    briefResult.hidden = false;
     if (leadApiStatus) {
       leadApiStatus.hidden = false;
       leadApiStatus.className = 'lead-api-status';
-      leadApiStatus.textContent = 'Enregistrement de votre demande en cours...';
+      leadApiStatus.textContent = 'Envoi du message en cours...';
     }
 
     try {
@@ -852,45 +1201,29 @@ if (qualificationForm) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          solutionType: solutionKey,
-          budget,
-          timeline,
-          name: nameInput.value.trim(),
-          company: companyInput.value.trim(),
+          name: clientName,
+          company,
           email: emailVal,
           phone: phoneVal,
-          description: descInput.value.trim(),
+          description: messageText,
           website_url: honeypotInput?.value || ''
         })
       });
       const data = await resp.json();
       if (resp.ok && data.ok) {
         leadApiStatus.className = 'lead-api-status lead-api-status--ok';
-        leadApiStatus.textContent = `Demande enregistrée (référence ${data.id}). Vous pouvez aussi l’envoyer directement via WhatsApp ou Email ci-dessous.`;
+        leadApiStatus.textContent = `Votre message a bien été enregistré (réf. ${data.id}). Nous vous répondrons rapidement.`;
+        qualificationForm.reset();
       } else {
         throw new Error(data.error || 'Erreur serveur');
       }
     } catch {
       leadApiStatus.className = 'lead-api-status lead-api-status--warn';
-      leadApiStatus.textContent = 'Serveur de capture indisponible en mode fichier statique : utilisez les boutons WhatsApp, Email ou Copier ci-dessous.';
+      leadApiStatus.textContent = 'Mode statique détecté : envoyez directement votre message via WhatsApp ou Email ci-dessous.';
     } finally {
       if (submitBtn) submitBtn.disabled = false;
     }
 
     briefResult.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
-  });
-
-  briefCopyBtn?.addEventListener('click', async () => {
-    const text = briefPreview.textContent || '';
-    const original = briefCopyBtn.textContent;
-    try {
-      await navigator.clipboard.writeText(text);
-      briefCopyBtn.textContent = 'Brief copié';
-    } catch {
-      briefCopyBtn.textContent = 'Copie manuelle requise';
-    }
-    setTimeout(() => {
-      briefCopyBtn.textContent = original;
-    }, 2000);
   });
 }

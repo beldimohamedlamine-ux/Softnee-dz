@@ -4,7 +4,7 @@
  */
 
 export const SOLUTIONS_MAP = {
-  erp: 'ERP / SIRH (HRM+, Nexére, Sur mesure)',
+  erp: 'ERP & Gestion RH / Paie (HRM+, Nexére, Sur mesure)',
   webapp: 'Application Web Métier',
   corporate: 'Site Web Corporate & Outil B2B',
   automation: 'Automatisation & Intégration API',
@@ -16,35 +16,67 @@ export const PROJECTS = [
     id: 'hrm-plus',
     slug: 'hrm-plus',
     category: 'erp',
-    categoryLabel: 'Produit Propriétaire · SIRH & Conformité',
+    categoryLabel: 'Application Web · Gestion RH, Paie & Biométrie',
     status: 'production',
     statusLabel: 'En production',
-    title: 'HRM+ — SIRH Industriel & Accompagnement Conformité',
+    title: 'HRM+ — Plateforme RH, Paie Algérienne & Biométrie ZKTeco',
     client: 'Produit Softneer',
     sector: 'Industrie, Pharmaceutique & Entreprises multi-sites',
     summary:
-      'Plateforme de gestion des ressources humaines conçue autour du droit du travail algérien : pointage biométrique, paie automatisée, workflows d’approbation N+1/RH et registres avec scellé d’intégrité SHA-256.',
+      'Application web d’entreprise développée avec Python (Flask), PostgreSQL (SQLAlchemy) et Bootstrap 5.3 : gestion du personnel, pointage biométrique ZKTeco, paie conforme (PC Paie DLG & LF 2022), déclarations CNAS/DGI et documents scellés SHA-256.',
     context:
-      'Les entreprises industrielles et multi-sites gèrent des effectifs soumis aux contrôles de l’Inspection du Travail et de la CNAS sur plusieurs équipes, avec des terminaux biométriques hétérogènes et des feuilles de suivi dispersées.',
+      'Les entreprises industrielles et multi-sites gèrent des effectifs soumis aux contrôles de l’Inspection du Travail et de la CNAS sur plusieurs équipes et rotations (dont 3x8), avec des pointeuses ZKTeco hétérogènes et des dossiers dispersés.',
     problem:
-      'Éliminer les ressaisies manuelles entre pointeuses, congés et paie, tout en facilitant la préparation des registres prévus par la Loi 90-11 (Art. 154 & 156) et des déclarations CNAS G29 / 301 bis.',
+      'Éliminer les ressaisies manuelles et fuites salariales entre pointeuses biométriques, demandes d’absence et paie, tout en garantissant la préparation rapide des registres Loi 90-11 et des déclarations CNAS DAC/DAS et DGI G50/G29.',
     solution:
-      'Déploiement d’une architecture SIRH centralisée à 8 modules reliant la collecte biométrique, un circuit de validation N+1 → RH, le calcul de paie et un module d’export de registres doté d’un identifiant UUID, d’un horodatage UTC, d’un QR Code et d’une empreinte cryptographique SHA-256.',
+      'Déploiement d’une architecture souveraine en Python (Flask) et PostgreSQL hébergée en Algérie (Loi 15-04 Art. 5 & Loi 18-07) reliant biométrie ZKTeco, hub de demandes avec délégation intérimaire, moteur de paie LF 2022, studio Word (.docx) et scellement SHA-256.',
     challenge:
-      'Fiabiliser la traçabilité interne des mouvements du personnel et réduire le temps de préparation des dossiers lors des contrôles sociaux.',
+      'Fiabiliser la traçabilité interne de bout en bout (pointage → présence → paie → déclarations) et accélérer les validations hiérarchiques sans goulot d’étranglement.',
     result:
-      'Centralisation de l’ensemble du cycle RH (recrutement ATS jusqu’à la paie et aux prêts) avec suivi automatisé des échéances d’affiliation CNAS et des fins de période d’essai.',
+      'Traitement des demandes jusqu’à 85 % plus rapide grâce aux workflows dématérialisés et à la délégation intérimaire, paie vérifiée au dinar près et export immédiat des présentations PowerPoint (.pptx), Excel et déclarations sociales/fiscales.',
     metrics: [
-      { label: 'Modules intégrés', value: '8 modules connectés' },
-      { label: 'Intégrité des exports', value: 'SHA-256 · UTC · QR Code' },
-      { label: 'Référentiels pris en charge', value: 'Loi 90-11 & CNAS G29' }
+      { label: 'Stack & Souveraineté', value: 'Python Flask · PostgreSQL · Algérie' },
+      { label: 'Accélération RH', value: 'Jusqu’à 85 % plus rapide' },
+      { label: 'Paie & Déclarations', value: 'LF 2022 · DAC/DAS · G50/G29' }
     ],
     highlights: [
-      'Registres Art. 154 & 156 générés en 1 clic avec scellé d’intégrité (SHA-256, horodatage UTC, QR Code) — conçu pour aider à la conformité Loi 90-11 & Loi 15-04',
-      'Préparation des déclarations CNAS G29 / 301 bis, alertes automatisées d’affiliation et suivi des périodes d’essai',
-      'Circuits de validation hiérarchique N+1 → RH, paie automatisée, prêts, congés, ATS et portail employé'
+      'Moteur de paie algérien (standard PC Paie DLG & LF 2022 : IRG progressif, exonération ≤ 30 000 DA, abattement Grand Sud 50 %, CNAS 9 % / 26 %) + exports CNAS DAC/DAS, DGI G50/G29, virements CCP/bancaires et Centralisateur SCF',
+      'Intégration biométrique ZKTeco (ZK Devices & ZK Logs), rotations 3x8, respect Loi 90-11 Art. 31 (8 h/sem, 35 h/mois), alertes CNAS 10 jours (Loi 83-14) et fin de période d’essai (15 jours avant terme)',
+      'Studio de documents Word (.docx) avec signature & cachet électronique (Loi 15-04, SHA-256, UTC, QR Code), délégation intérimaire, exports PowerPoint (.pptx) 16:9, RBAC et 10 thèmes d’interface'
     ],
-    techTags: ['SIRH', 'Loi 90-11', 'CNAS G29', 'Biométrie', 'SHA-256'],
+    modules: [
+      {
+        code: '01 · DASHBOARD',
+        title: 'Tableau de Bord & Analytique RH',
+        desc: 'KPIs effectifs/congés temps réel, alertes CNAS 10j et périodes d’essai (15j), exports Excel et PowerPoint (.pptx) 16:9.'
+      },
+      {
+        code: '02 · WORKFORCE',
+        title: 'Effectifs, Organigramme & Registres',
+        desc: 'Dossiers CDI/CDD (NSS, NIN, RIB/CCP), organigramme interactif N+1/N-1 et registres légaux PDF scellés SHA-256 + QR Code.'
+      },
+      {
+        code: '03 · OPERATIONS',
+        title: 'Hub Demandes, Présences & Intérim',
+        desc: 'Validation multi-niveaux jusqu’à 85 % plus rapide, délégation intérimaire bornée, notes RH avec accusés de lecture et plafonds 8h/sem.'
+      },
+      {
+        code: '04 · PAYROLL',
+        title: 'Paie LF 2022 & Déclarations Légales',
+        desc: 'Calcul PC Paie DLG / IRG progressif, prêts jusqu’à 60 mensualités, rotations 3x8, DAC/DAS, G50/G29 et virements bancaires/CCP.'
+      },
+      {
+        code: '05 · HR STUDIO',
+        title: 'Documents .docx & Signature Loi 15-04',
+        desc: 'Import de modèles Word (.docx) auto-remplis, signature et cachet électroniques certifiés avec horodatage UTC, SHA-256 et QR Code.'
+      },
+      {
+        code: '06 · ADMIN & BIO',
+        title: 'Biométrie ZKTeco, RBAC & Sécurité',
+        desc: 'Collecte directe ZK Devices/Logs, permissions granulaires RBAC, recherche FR/EN, 10 thèmes et souveraineté PostgreSQL en Algérie.'
+      }
+    ],
+    techTags: ['Python Flask', 'PostgreSQL', 'ZKTeco', 'Paie LF 2022', 'SHA-256', 'Loi 90-11 & 15-04'],
     solutionTarget: 'erp',
     media: [
       {
@@ -115,8 +147,8 @@ export const PROJECTS = [
         width: 1774,
         height: 947,
         urlLabel: 'hrm-plus.softneer.dz/portal',
-        caption: 'Architecture unifiée à 8 modules : Paie automatisée, Temps & Pointage, Congés, Prêts, ATS, G29/301 bis et Portail Employé.',
-        alt: 'Portail d’accès unifié de HRM+ présentant les 8 modules connectés autour du noyau SIRH'
+        caption: 'Architecture unifiée reliant Dashboard, Effectifs, Hub Demandes, Paie LF 2022, Studio Documents et Biométrie ZKTeco.',
+        alt: 'Portail d’accès unifié de HRM+ présentant les modules connectés autour du noyau RH et Paie'
       }
     ]
   },
@@ -124,10 +156,10 @@ export const PROJECTS = [
     id: 'nexere-erp',
     slug: 'nexere-erp',
     category: 'erp',
-    categoryLabel: 'Produit R&D · Suite ERP Modulaire',
+    categoryLabel: 'Big ERP · En développement (Coming Soon)',
     status: 'development',
-    statusLabel: 'En développement',
-    title: 'Nexére — ERP Modulaire PME & Industrie',
+    statusLabel: 'Coming Soon',
+    title: 'Nexére — Big ERP Modulaire PME & Industrie',
     client: 'R&D Softneer',
     sector: 'Distribution, Industrie & Services Techniques',
     summary:
@@ -157,8 +189,33 @@ export const PROJECTS = [
     brandBadge: './public/assets/images/optimized/nexere-logo.png',
     media: [
       {
+        id: 'nexere-presentation-video',
+        tabLabel: '01 Présentation Vidéo (0:20)',
+        type: 'video',
+        src: './public/assets/videos/nexere-presentation.mp4',
+        poster: './public/assets/images/optimized/nexere-presentation-hero.webp',
+        width: 1920,
+        height: 1080,
+        withAudio: true,
+        urlLabel: 'app.nexere.dz/presentation',
+        caption: 'Présentation vidéo officielle de Nexére Big ERP (20 secondes, Full HD) : une seule plateforme unifiée pour la qualité, les RH, les stocks, les ventes/achats et la maintenance GMAO.',
+        alt: 'Vidéo de présentation de la suite Nexére Big ERP présentant les modules Qualité, RH, Inventaire, Achats/Ventes et Maintenance'
+      },
+      {
+        id: 'nexere-presentation-banner',
+        tabLabel: '02 Vue Unifiée ERP',
+        type: 'image',
+        webp: './public/assets/images/optimized/nexere-presentation-hero.webp',
+        fallback: './public/assets/images/optimized/nexere-presentation-hero.jpg',
+        width: 1920,
+        height: 1080,
+        urlLabel: 'app.nexere.dz/overview',
+        caption: 'Nexére — One ERP. Every department : convergence des pôles Qualité, RH, Inventaire, Achats/Ventes et Maintenance GMAO.',
+        alt: 'Visuel de présentation Nexére Big ERP : One ERP, Every department — Qualité, RH, Inventaire, Achats/Ventes et Maintenance'
+      },
+      {
         id: 'nexere-dashboard',
-        tabLabel: '01 Console ERP',
+        tabLabel: '03 Console ERP',
         type: 'image',
         avif: './public/assets/images/optimized/nexere-erp-dashboard.avif',
         webp: './public/assets/images/optimized/nexere-erp-dashboard.webp',

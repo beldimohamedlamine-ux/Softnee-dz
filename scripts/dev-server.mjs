@@ -103,11 +103,11 @@ function handleLeadsPost(req, res) {
     const email = String(body.email || '').trim();
     const phone = String(body.phone || '').trim();
     const description = String(body.description || '').trim();
-    const solutionType = String(body.solutionType || 'erp').trim();
+    const solutionType = String(body.solutionType || '').trim();
     const budget = String(body.budget || '').trim();
     const timeline = String(body.timeline || '').trim();
 
-    if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || phone.replace(/\D/g, '').length < 8 || description.length < 15) {
+    if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || phone.replace(/\D/g, '').length < 8 || description.length < 5) {
       sendJson(res, 422, { ok: false, error: 'Champs obligatoires incomplets ou invalides.' });
       return;
     }

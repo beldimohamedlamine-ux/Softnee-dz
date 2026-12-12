@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact &amp; Qualification de Projet — Softneer</title>
-  <meta name="description" content="Contactez BELDI Mohamed Lamine (Softneer) ou complétez le formulaire de qualification pour votre application web, ERP/SIRH ou site corporate B2B.">
+  <meta name="description" content="Contactez BELDI Mohamed Lamine (Softneer) ou complétez le formulaire de qualification pour votre application web, ERP, solution RH/Paie ou site corporate B2B.">
   <link rel="canonical" href="https://softneer.dz/contact.html">
   <meta property="og:title" content="Contact &amp; Qualification de Projet — Softneer">
   <meta property="og:description" content="Échange direct avec l'architecte logiciel et fiche de qualification de projet Softneer.">
@@ -35,15 +35,34 @@
 
       <nav class="primary-nav" aria-label="Navigation principale">
         <a href="./index.html">Accueil</a>
-        <a href="./produits.html">Produits</a>
-        <a href="./realisations.html">Réalisations</a>
-        <a href="./methodologie.html">Méthodologie</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <span>Produits</span>
+            <svg class="nav-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="region" aria-label="Catégories de produits">
+            <div class="nav-submenu-wrap" data-nav-submenu>
+              <button type="button" class="nav-dropdown-item" aria-expanded="false" aria-haspopup="true">
+                <span>Web Apps</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+              <div class="nav-submenu" role="region" aria-label="Sous-pages Web Apps">
+                <a href="./produits/web-apps/hrm-plus.html" class="nav-sub-item"><span>HRM+</span><span class="nav-sub-meta">RH &amp; Paie · En prod</span></a>
+                <a href="./produits/web-apps/nexere-erp.html" class="nav-sub-item"><span>Nexére</span><span class="nav-sub-meta">Big ERP · Coming Soon</span></a>
+              </div>
+            </div>
+            <a href="./produits/sites-web.html" class="nav-dropdown-item">
+              <span>Sites Web</span>
+              <span class="nav-sub-meta">Exemples</span>
+            </a>
+          </div>
+        </div>
         <a href="./contact.html" aria-current="page">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a href="./produits.html#hrm-plus" class="btn btn-secondary btn-sm">Démo HRM+</a>
-        <a href="#qualification-form" class="btn btn-primary btn-sm">Qualifier un projet</a>
+        <a href="./produits/web-apps/hrm-plus.html" class="btn btn-secondary btn-sm">Démo HRM+</a>
+        <a href="#qualification-form" class="btn btn-primary btn-sm">Envoyer un message</a>
       </div>
 
       <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Ouvrir le menu de navigation">
@@ -58,14 +77,30 @@
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav class="mobile-drawer-links" aria-label="Navigation mobile">
         <a href="./index.html">Accueil &amp; Services</a>
-        <a href="./produits.html">Produits (HRM+ &amp; Nexére)</a>
-        <a href="./realisations.html">Réalisations</a>
-        <a href="./methodologie.html">Méthodologie</a>
+        <details class="mobile-nav-group">
+          <summary class="mobile-nav-summary">
+            <span>Produits</span>
+            <svg class="mobile-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="mobile-nav-sublist">
+            <details class="mobile-nav-subgroup">
+              <summary>
+                <span>Web Apps</span>
+                <svg class="mobile-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="mobile-nav-sublist">
+                <a href="./produits/web-apps/hrm-plus.html">HRM+ (RH &amp; Paie)</a>
+                <a href="./produits/web-apps/nexere-erp.html">Nexére (ERP · Coming Soon)</a>
+              </div>
+            </details>
+            <a href="./produits/sites-web.html">Sites Web &amp; Exemples</a>
+          </div>
+        </details>
         <a href="./contact.html" aria-current="page">Contact &amp; Qualification</a>
       </nav>
       <div class="mobile-drawer-actions">
-        <a href="./produits.html#hrm-plus" class="btn btn-secondary">Voir la démo HRM+</a>
-        <a href="#qualification-form" class="btn btn-primary">Qualifier un projet</a>
+        <a href="./produits/web-apps/hrm-plus.html" class="btn btn-secondary">Voir la démo HRM+</a>
+        <a href="#qualification-form" class="btn btn-primary">Envoyer un message</a>
       </div>
     </div>
   </header>
@@ -75,11 +110,11 @@
       <div class="arch-rail">
         <div class="container">
           <div class="page-hero-inner">
-            <span class="eyebrow">Contact &amp; Qualification de Projet</span>
-            <h1 class="page-hero-title">Cadrons votre futur outil métier ou portail B2B.</h1>
+            <span class="eyebrow">Contact</span>
+            <h1 class="page-hero-title">Parlons de votre projet.</h1>
             <p class="two-tone">
-              <strong>Échange direct avec l’architecte système.</strong>
-              Qualifiez votre périmètre, votre enveloppe budgétaire et votre délai ci-dessous pour enregistrer votre demande et recevoir une proposition sous 24 à 48h ouvrées.
+              <strong>Échange direct avec l’architecte logiciel.</strong>
+              Laissez vos coordonnées et votre message ci-dessous pour recevoir une réponse sous 24 à 48h ouvrées.
             </p>
           </div>
         </div>
@@ -102,7 +137,7 @@
               </div>
 
               <p style="font-size:0.9375rem;color:var(--text-secondary);">
-                Ingénieur Full-Stack et Architecte Systèmes spécialisé dans la conception de SIRH industriels sécurisés, l’intégration de terminaux biométriques, les architectures ERP et les plateformes web B2B haute performance.
+                Ingénieur Full-Stack et Architecte Systèmes spécialisé dans la conception de logiciels RH/Paie industriels sécurisés, l’intégration biométrique ZKTeco, les architectures ERP et les plateformes web B2B haute performance.
               </p>
 
               <div class="contact-channels">
@@ -142,76 +177,6 @@
                   <input type="text" id="website-url" name="website_url" tabindex="-1" autocomplete="off">
                 </div>
 
-                <fieldset class="form-section-group">
-                  <legend class="form-legend">1. Type de solution recherchée *</legend>
-                  <div class="chip-grid">
-                    <div class="choice-chip">
-                      <input type="radio" id="sol-erp" name="solutionType" value="erp" checked>
-                      <label for="sol-erp">ERP / SIRH (HRM+, Nexére, Sur mesure)</label>
-                    </div>
-                    <div class="choice-chip">
-                      <input type="radio" id="sol-webapp" name="solutionType" value="webapp">
-                      <label for="sol-webapp">Application Web Métier</label>
-                    </div>
-                    <div class="choice-chip">
-                      <input type="radio" id="sol-corporate" name="solutionType" value="corporate">
-                      <label for="sol-corporate">Site Web Corporate &amp; B2B</label>
-                    </div>
-                    <div class="choice-chip">
-                      <input type="radio" id="sol-automation" name="solutionType" value="automation">
-                      <label for="sol-automation">Automatisation &amp; API</label>
-                    </div>
-                    <div class="choice-chip">
-                      <input type="radio" id="sol-other" name="solutionType" value="other">
-                      <label for="sol-other">Autre</label>
-                    </div>
-                  </div>
-                </fieldset>
-
-                <fieldset class="form-section-group">
-                  <legend class="form-legend">2. Enveloppe budgétaire estimée *</legend>
-                  <div class="chip-grid">
-                    <div class="choice-chip">
-                      <input type="radio" id="bud-1" name="budget" value="< 150 000 DZD">
-                      <label for="bud-1">&lt; 150 000 DZD</label>
-                    </div>
-                    <div class="choice-chip">
-                      <input type="radio" id="bud-2" name="budget" value="150 000 – 400 000 DZD" checked>
-                      <label for="bud-2">150 000 – 400 000 DZD</label>
-                    </div>
-                    <div class="choice-chip">
-                      <input type="radio" id="bud-3" name="budget" value="400 000 – 900 000 DZD">
-                      <label for="bud-3">400 000 – 900 000 DZD</label>
-                    </div>
-                    <div class="choice-chip">
-                      <input type="radio" id="bud-4" name="budget" value="> 900 000 DZD / Sur cahier des charges">
-                      <label for="bud-4">&gt; 900 000 DZD / Cahier des charges</label>
-                    </div>
-                  </div>
-                </fieldset>
-
-                <fieldset class="form-section-group">
-                  <legend class="form-legend">3. Délai souhaité de mise en production *</legend>
-                  <div class="chip-grid">
-                    <div class="choice-chip">
-                      <input type="radio" id="del-1" name="timeline" value="Urgent (< 1 mois)">
-                      <label for="del-1">Urgent (&lt; 1 mois)</label>
-                    </div>
-                    <div class="choice-chip">
-                      <input type="radio" id="del-2" name="timeline" value="1 à 3 mois" checked>
-                      <label for="del-2">1 à 3 mois</label>
-                    </div>
-                    <div class="choice-chip">
-                      <input type="radio" id="del-3" name="timeline" value="3 à 6 mois">
-                      <label for="del-3">3 à 6 mois</label>
-                    </div>
-                    <div class="choice-chip">
-                      <input type="radio" id="del-4" name="timeline" value="Phase d'étude & cadrage">
-                      <label for="del-4">Phase d’étude &amp; cadrage</label>
-                    </div>
-                  </div>
-                </fieldset>
-
                 <div class="form-fields-grid">
                   <div class="field-group">
                     <label class="field-label" for="client-name">Nom &amp; Prénom *</label>
@@ -226,7 +191,7 @@
                   </div>
 
                   <div class="field-group">
-                    <label class="field-label" for="client-email">Email professionnel *</label>
+                    <label class="field-label" for="client-email">Email *</label>
                     <input class="field-input" id="client-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email" placeholder="nom@entreprise.dz">
                     <span class="field-error" id="err-email" aria-live="polite"></span>
                   </div>
@@ -238,8 +203,8 @@
                   </div>
 
                   <div class="field-group field-group--full">
-                    <label class="field-label" for="client-description">Description du besoin &amp; contraintes techniques *</label>
-                    <textarea class="field-textarea" id="client-description" name="description" required aria-describedby="err-description" placeholder="Décrivez vos objectifs, le nombre d’utilisateurs ou de sites, les modules attendus (pointage, paie, stocks, catalogue normatif, simulateur...) ou vos systèmes existants."></textarea>
+                    <label class="field-label" for="client-description">Message *</label>
+                    <textarea class="field-textarea" id="client-description" name="description" required aria-describedby="err-description" placeholder="Écrivez votre message..."></textarea>
                     <span class="field-error" id="err-description" aria-live="polite"></span>
                   </div>
                 </div>
@@ -249,18 +214,16 @@
                 </p>
 
                 <button type="submit" class="btn btn-primary" id="qualification-submit" style="width:100%;">
-                  Enregistrer et transmettre la fiche de qualification
+                  Envoyer le message
                 </button>
               </form>
 
               <div class="brief-result" id="brief-result" hidden aria-live="polite">
-                <h3 style="font-size:1.0625rem;margin-bottom:4px;">Fiche de qualification générée</h3>
+                <h3 style="font-size:1.0625rem;margin-bottom:4px;">Message envoyé.</h3>
                 <div id="lead-api-status" class="lead-api-status" role="status" hidden></div>
-                <pre class="brief-preview" id="brief-preview"></pre>
                 <div class="brief-actions">
-                  <a id="brief-whatsapp-link" href="https://wa.me/213777481928" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Envoyer via WhatsApp</a>
-                  <a id="brief-mailto-link" href="mailto:beldimohamedlamine@gmail.com" class="btn btn-secondary btn-sm">Ouvrir dans mon client Email</a>
-                  <button type="button" id="brief-copy-btn" class="btn btn-secondary btn-sm">Copier le brief</button>
+                  <a id="brief-whatsapp-link" href="https://wa.me/213777481928" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Envoyer aussi par WhatsApp</a>
+                  <a id="brief-mailto-link" href="mailto:beldimohamedlamine@gmail.com" class="btn btn-secondary btn-sm">Envoyer par Email</a>
                 </div>
               </div>
             </div>
@@ -282,7 +245,7 @@
             </span>
           </a>
           <p style="font-size:0.875rem;color:var(--text-on-dark-muted);max-width:34ch;line-height:1.6;">
-            Architecture et développement d’applications web métier, systèmes ERP/SIRH et plateformes corporate B2B.
+            Architecture et développement d’applications web métier, logiciels RH/Paie, ERP et plateformes corporate B2B.
           </p>
         </div>
 
@@ -290,19 +253,16 @@
           <h3 class="footer-heading">Pages</h3>
           <ul class="footer-links">
             <li><a href="./index.html">Accueil &amp; Services</a></li>
-            <li><a href="./produits.html">Produits (HRM+ &amp; Nexére)</a></li>
-            <li><a href="./realisations.html">Réalisations</a></li>
-            <li><a href="./methodologie.html">Méthodologie</a></li>
             <li><a href="./contact.html">Contact &amp; Qualification</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-heading">Études de Cas &amp; Légal</h3>
+          <h3 class="footer-heading">Produits &amp; Légal</h3>
           <ul class="footer-links">
-            <li><a href="./realisations/hrm-plus.html">HRM+ (SIRH en production)</a></li>
-            <li><a href="./realisations/nexere-erp.html">Nexére (ERP en développement)</a></li>
-            <li><a href="./realisations/pmq-services.html">PMQ Services (Métrologie)</a></li>
+            <li><a href="./produits/web-apps/hrm-plus.html">HRM+ (RH, Paie &amp; Biométrie)</a></li>
+            <li><a href="./produits/web-apps/nexere-erp.html">Nexére (Big ERP · Coming Soon)</a></li>
+            <li><a href="./produits/sites-web.html">Sites Web &amp; Exemples</a></li>
             <li><a href="./mentions-legales.html">Mentions légales</a></li>
             <li><a href="./confidentialite.html">Politique de confidentialité</a></li>
           </ul>
