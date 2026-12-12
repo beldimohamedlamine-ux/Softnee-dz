@@ -22,11 +22,11 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
   const outDir = path.join(OUT_BASE, subDir);
   fs.mkdirSync(outDir, { recursive: true });
   const ogImageMap = {
-    'hrm-plus': 'https://softneer.dz/public/assets/images/og/og-hrm-plus.jpg',
-    'nexere-erp': 'https://softneer.dz/public/assets/images/og/og-nexere.jpg'
+    'hrm-plus': 'https://beldimohamedlamine-ux.github.io/Softnee-dz/public/assets/images/og/og-hrm-plus.jpg',
+    'nexere-erp': 'https://beldimohamedlamine-ux.github.io/Softnee-dz/public/assets/images/og/og-nexere.jpg'
   };
-  const ogImage = ogImageMap[project.id] || 'https://softneer.dz/public/assets/images/og/og-softneer.jpg';
-  const canonicalUrl = `https://softneer.dz/produits/${subDir}/${esc(project.slug)}.html`;
+  const ogImage = ogImageMap[project.id] || 'https://beldimohamedlamine-ux.github.io/Softnee-dz/public/assets/images/og/og-softneer.jpg';
+  const canonicalUrl = `https://beldimohamedlamine-ux.github.io/Softnee-dz/produits/${subDir}/${esc(project.slug)}.html`;
   const statusClass =
     project.status === 'production'
       ? 'status-badge--production'
