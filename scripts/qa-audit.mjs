@@ -35,13 +35,13 @@ const contents = Object.fromEntries(
   filesToScan.map((rel) => [rel, fs.readFileSync(path.join(ROOT, rel), 'utf8')])
 );
 
-// 1. Verify all ./public/assets/..., ../public/assets/..., ../../public/assets/..., and https://beldimohamedlamine-ux.github.io/Softnee-dz/public/assets/... file references exist and are non-empty
-const assetRegex = /(?:https:\/\/beldimohamedlamine-ux\.github\.io\/Softnee-dz|\.\.\/\.\.|\.\.|\.)\/public\/assets\/[A-Za-z0-9\-_.\/%]+\.(?:png|webp|avif|jpeg|jpg|svg|mp4|webm|vtt|ico)/g;
+// 1. Verify all ./public/assets/..., ../public/assets/..., ../../public/assets/..., and https://beldimohamedlamine-ux.github.io/Softneer-dz/public/assets/... file references exist and are non-empty
+const assetRegex = /(?:https:\/\/beldimohamedlamine-ux\.github\.io\/Softneer-dz|\.\.\/\.\.|\.\.|\.)\/public\/assets\/[A-Za-z0-9\-_.\/%]+\.(?:png|webp|avif|jpeg|jpg|svg|mp4|webm|vtt|ico)/g;
 const referencedAssets = new Set();
 for (const text of Object.values(contents)) {
   const matches = text.match(assetRegex) || [];
   for (const m of matches) {
-    referencedAssets.add(m.replace(/^(?:https:\/\/beldimohamedlamine-ux\.github\.io\/Softnee-dz|(?:\.\.\/)+)/, './'));
+    referencedAssets.add(m.replace(/^(?:https:\/\/beldimohamedlamine-ux\.github\.io\/Softneer-dz|(?:\.\.\/)+)/, './'));
   }
 }
 
@@ -131,10 +131,10 @@ for (const page of htmlPages) {
   record(
     /<meta property="og:site_name"/.test(html) &&
       /<meta property="og:type"/.test(html) &&
-      /<meta property="og:url" content="https:\/\/beldimohamedlamine-ux\.github\.io\/Softnee-dz\//.test(html) &&
+      /<meta property="og:url" content="https:\/\/beldimohamedlamine-ux\.github\.io\/Softneer-dz\//.test(html) &&
       /<meta property="og:title"/.test(html) &&
       /<meta property="og:description"/.test(html) &&
-      /<meta property="og:image" content="https:\/\/beldimohamedlamine-ux\.github\.io\/Softnee-dz\/public\/assets\/[^"]+"/.test(html) &&
+      /<meta property="og:image" content="https:\/\/beldimohamedlamine-ux\.github\.io\/Softneer-dz\/public\/assets\/[^"]+"/.test(html) &&
       /<meta property="og:image:width" content="1200"/.test(html) &&
       /<meta property="og:image:height" content="630"/.test(html) &&
       /<meta property="og:image:alt"/.test(html) &&
