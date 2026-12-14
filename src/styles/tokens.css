@@ -101,7 +101,7 @@
   --radius-well: 12px;
   --radius-pill: 9999px;
   --border-width-hairline: 1px;
-  --touch-target-min: 44px;
+  --touch-target-min: 2.75rem;
 
   /* Z-index scale */
   --z-base: 1;
@@ -181,9 +181,13 @@
   /* ------------------------------------------------------------------------
      3. COMPONENT TOKENS
      ------------------------------------------------------------------------ */
-  --container-max: 1240px;
+  --container-max: 82rem;
   --container-gutter-mobile: var(--space-5);
   --container-gutter-desktop: var(--space-8);
+  --header-top-gap: 0.75rem;
+  --header-bar-height: 3.875rem;
+  --header-total-offset: calc(var(--header-top-gap) + var(--header-bar-height));
+  --announce-bar-height: 2.25rem;
 
   --btn-min-height: var(--touch-target-min);
   --btn-primary-bg: var(--navy-900);

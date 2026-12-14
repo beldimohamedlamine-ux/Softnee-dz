@@ -77,33 +77,17 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
     })
     .join('\n');
 
-  const firstMedia = project.media[0];
-  const totalSlidesStr = String(project.media.length).padStart(2, '0');
   const hasMultipleSlides = project.media.length > 1;
-
-  const pillsHtml = hasMultipleSlides
-    ? `
-          <div class="case-carousel-pills" role="tablist" aria-label="Sélection des vues de ${esc(project.title)}">
-            ${project.media
-              .map(
-                (m, idx) =>
-                  `<button type="button" class="case-carousel-pill${idx === 0 ? ' is-active' : ''}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" data-carousel-goto="${idx}">${esc(m.tabLabel)}</button>`
-              )
-              .join('')}
-          </div>`
-    : '';
 
   const controlsHtml = hasMultipleSlides
     ? `
+          <div class="case-carousel-bar">
             <div class="case-carousel-controls">
               <button type="button" class="ctrl-btn" data-carousel-prev aria-label="Vue précédente">←</button>
-              <span class="case-carousel-counter" data-carousel-counter>01 / ${totalSlidesStr}</span>
               <button type="button" class="ctrl-btn" data-carousel-next aria-label="Vue suivante">→</button>
-            </div>`
-    : `
-            <div class="case-carousel-controls">
-              <span class="case-carousel-counter">01 / 01</span>
-            </div>`;
+            </div>
+          </div>`
+    : '';
 
   const mediaCarouselHtml = `
         <div class="case-carousel" data-case-carousel>
@@ -112,14 +96,7 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
               ${slidesHtml}
             </div>
           </div>
-          <div class="case-carousel-bar">
-            <div class="case-carousel-meta">
-              <span class="mono-tag" data-carousel-label style="color:var(--color-eyebrow);font-size:0.7rem;">${esc(firstMedia.tabLabel)}</span>
-              <p class="case-carousel-caption" data-carousel-caption>${esc(firstMedia.caption)}</p>
-            </div>
-            ${controlsHtml}
-          </div>
-          ${pillsHtml}
+          ${controlsHtml}
         </div>`;
 
   const html = `<!DOCTYPE html>
@@ -157,6 +134,14 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
 </head>
 <body data-root-prefix="../..">
   <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+  <div class="top-announce-bar" role="region" aria-label="Annonce Nexére ERP">
+    <div class="container top-announce-inner">
+      <span class="top-announce-badge"><span class="top-announce-dot" aria-hidden="true"></span>Coming Soon</span>
+      <span class="top-announce-text"><strong>Nexére Big ERP</strong> — Finance DZD, Stocks, Qualité, RH &amp; GMAO</span>
+      <a href="./nexere-erp.html" class="top-announce-link">Découvrir l’aperçu →</a>
+    </div>
+  </div>
 
   <header class="site-header">
     <div class="header-bar">
@@ -196,8 +181,7 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
       </nav>
 
       <div class="header-actions">
-        <a href="../../produits/web-apps/hrm-plus.html" class="btn btn-secondary btn-sm">Démo HRM+</a>
-        <a href="../../contact.html?solution=${esc(project.solutionTarget)}" class="btn btn-primary btn-sm">Démarrer un projet</a>
+        <a href="../../contact.html?solution=${esc(project.solutionTarget)}" class="btn btn-primary btn-sm">Demander une démo</a>
       </div>
 
       <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Ouvrir le menu de navigation">
@@ -234,8 +218,7 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
         <a href="../../contact.html">Contact &amp; Qualification</a>
       </nav>
       <div class="mobile-drawer-actions">
-        <a href="../../produits/web-apps/hrm-plus.html" class="btn btn-secondary">Voir la démo HRM+</a>
-        <a href="../../contact.html?solution=${esc(project.solutionTarget)}" class="btn btn-primary">Démarrer un projet</a>
+        <a href="../../contact.html?solution=${esc(project.solutionTarget)}" class="btn btn-primary">Demander une démo</a>
       </div>
     </div>
   </header>
@@ -339,38 +322,182 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
 
     <div class="grid-divider"><div class="grid-divider-rail"><span class="crosshair crosshair--left" aria-hidden="true"></span><span class="crosshair crosshair--right" aria-hidden="true"></span></div></div>
 
+    ${
+      project.id === 'nexere-erp'
+        ? `
+    <!-- Feuille de route, 7 Pôles ERP & Architecture Logicielle 2.5D -->
+    <section class="section-block dark-band softneer-node-motif" aria-label="Feuille de route et architecture Nexére ERP">
+      <div class="arch-rail">
+        <div class="container">
+          <div style="display:flex;flex-direction:column;gap:16px;max-width:58rem;">
+            <span class="nexere-coming-badge">
+              <span class="nexere-coming-dot" aria-hidden="true"></span>
+              Avancement R&amp;D · 7 Pôles ERP Natifs
+            </span>
+            <h2 class="section-title">Feuille de route Nexére &amp; architecture en couches.</h2>
+            <p class="two-tone">
+              <strong>Conçu pour remplacer les fichiers éparpillés et outils cloisonnés :</strong>
+              pilotage financier natif en dinar algérien (DZD), inventaire temps réel, achats/ventes, assurance qualité, RH et maintenance GMAO dans une console centrale haute vélocité.
+            </p>
+            <div class="nexere-roadmap">
+              <div class="nexere-milestone">
+                <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">01 · VALIDÉ</span>
+                <strong style="font-size:0.84375rem;color:var(--white);">Noyau &amp; Schéma DZD</strong>
+              </div>
+              <div class="nexere-milestone is-active">
+                <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">02 · EN COURS</span>
+                <strong style="font-size:0.84375rem;color:var(--white);">Console &amp; Modules Métiers</strong>
+              </div>
+              <div class="nexere-milestone">
+                <span class="mono-tag" style="color:var(--text-on-dark-muted);font-size:0.65rem;">03 · À VENIR</span>
+                <strong style="font-size:0.84375rem;color:var(--white);">Lancement &amp; Bêta Privée</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="nexere-poles-grid" aria-label="Les 7 pôles de Nexére ERP">
+            <div class="nexere-pole-cell">
+              <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">01</span>
+              <strong>KPIs &amp; Finance DZD</strong>
+            </div>
+            <div class="nexere-pole-cell">
+              <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">02</span>
+              <strong>Inventaire &amp; Alertes</strong>
+            </div>
+            <div class="nexere-pole-cell">
+              <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">03</span>
+              <strong>Ventes &amp; Achats</strong>
+            </div>
+            <div class="nexere-pole-cell">
+              <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">04</span>
+              <strong>Assurance Qualité</strong>
+            </div>
+            <div class="nexere-pole-cell">
+              <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">05</span>
+              <strong>Maintenance GMAO</strong>
+            </div>
+            <div class="nexere-pole-cell">
+              <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">06</span>
+              <strong>Gestion RH</strong>
+            </div>
+            <div class="nexere-pole-cell">
+              <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">07</span>
+              <strong>Rapports Consolidés</strong>
+            </div>
+          </div>
+
+          <div id="iso-architecture" class="iso-arch-block reveal">
+            <div class="iso-arch-header">
+              <div>
+                <span class="mono-tag" style="color:var(--color-signal-dark);">Architecture Logicielle · Vue Éclatée 2.5D</span>
+                <h3 style="font-size:clamp(1.25rem,2.2vw,1.625rem);color:var(--white);font-weight:600;margin-top:6px;">
+                  Quatre couches modulaires reliées du matériel jusqu’aux tableaux de bord.
+                </h3>
+              </div>
+              <span class="mono-tag" style="color:var(--text-on-dark-muted);">Survolez ou cliquez une couche (L01 → L04)</span>
+            </div>
+
+            <div class="iso-arch-grid">
+              <div class="iso-layer-list" role="tablist" aria-label="Couches architecturales Softneer">
+                <button type="button" class="iso-layer-btn" role="tab" aria-selected="false" tabindex="-1" data-iso-trigger="0">
+                  <div class="iso-layer-head">
+                    <span class="iso-layer-title">L01 · PostgreSQL Souverain &amp; RBAC</span>
+                    <span class="mono-tag" style="color:var(--color-signal-dark);">Socle</span>
+                  </div>
+                  <p class="iso-layer-desc">Base relationnelle hébergée en Algérie (Loi 15-04 Art. 5), permissions granulaires par rôle et sauvegardes automatisées.</p>
+                </button>
+
+                <button type="button" class="iso-layer-btn" role="tab" aria-selected="false" tabindex="-1" data-iso-trigger="1">
+                  <div class="iso-layer-head">
+                    <span class="iso-layer-title">L02 · Biométrie ZKTeco &amp; APIs REST</span>
+                    <span class="mono-tag" style="color:var(--color-signal-dark);">Flux Temps Réel</span>
+                  </div>
+                  <p class="iso-layer-desc">Synchronisation directe ZK Devices / ZK Logs, reprise Excel/PC Paie et connecteurs temps réel.</p>
+                </button>
+
+                <button type="button" class="iso-layer-btn is-active" role="tab" aria-selected="true" tabindex="0" data-iso-trigger="2">
+                  <div class="iso-layer-head">
+                    <span class="iso-layer-title">L03 · Paie LF 2022, Workflows &amp; SHA-256</span>
+                    <span class="mono-tag" style="color:var(--color-signal-dark);">Conformité</span>
+                  </div>
+                  <p class="iso-layer-desc">Calcul IRG/CNAS, délégation intérimaire, exports DAC/DAS/G50/G29 et documents signés horodatés UTC + QR Code.</p>
+                </button>
+
+                <button type="button" class="iso-layer-btn" role="tab" aria-selected="false" tabindex="-1" data-iso-trigger="3">
+                  <div class="iso-layer-head">
+                    <span class="iso-layer-title">L04 · Consoles HRM+ &amp; Nexére Big ERP</span>
+                    <span class="mono-tag" style="color:var(--color-signal-dark);">Interfaces UI</span>
+                  </div>
+                  <p class="iso-layer-desc">Tableaux de bord 10 thèmes, exports PowerPoint (.pptx) 16:9 et pilotage multi-départements en DZD.</p>
+                </button>
+              </div>
+
+              <div class="iso-stage" aria-label="Représentation isométrique interactive des couches logicielles">
+                <div class="iso-stack">
+                  <button type="button" class="iso-plate" data-iso-plate="0" aria-label="Inspecter couche L01 : PostgreSQL et RBAC">
+                    <span class="iso-plate-code">L01 · SOCLE</span>
+                    <span class="iso-plate-name">PostgreSQL · Flask · RBAC</span>
+                    <span class="iso-plate-tag">Hébergement souverain DZ</span>
+                  </button>
+                  <button type="button" class="iso-plate" data-iso-plate="1" aria-label="Inspecter couche L02 : ZKTeco et API">
+                    <span class="iso-plate-code">L02 · BIOMÉTRIE</span>
+                    <span class="iso-plate-name">ZKTeco · APIs · PC Paie</span>
+                    <span class="iso-plate-tag">ZK Devices &amp; ZK Logs</span>
+                  </button>
+                  <button type="button" class="iso-plate is-active" data-iso-plate="2" aria-label="Inspecter couche L03 : Paie LF 2022 et SHA-256">
+                    <span class="iso-plate-code">L03 · MOTEUR MÉTIER</span>
+                    <span class="iso-plate-name">LF 2022 · DAC/DAS · Art. 156</span>
+                    <span class="iso-plate-tag">SHA-256 · UTC · Loi 15-04</span>
+                  </button>
+                  <button type="button" class="iso-plate is-lifted" data-iso-plate="3" aria-label="Inspecter couche L04 : Portails HRM+ et Nexére">
+                    <span class="iso-plate-code">L04 · APPLICATIONS</span>
+                    <span class="iso-plate-name">HRM+ · Nexére Big ERP</span>
+                    <span class="iso-plate-tag">Exports .pptx &amp; KPIs DZD</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>`
+        : ''
+    }
+
     <!-- Media Captures & Video Gallery -->
     <section class="section-block">
       <div class="arch-rail">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Écrans &amp; Démonstrations</span>
-            <h2 class="section-title">Vues authentiques du système.</h2>
-          </div>
+          <div class="case-gallery-split">
+            <div class="case-gallery-heading">
+              <span class="eyebrow">Écrans &amp; Démonstrations</span>
+              <h2 class="section-title">Vues authentiques du système.</h2>
 
-          ${mediaCarouselHtml}
+              <div class="cta-banner">
+                <div class="cta-banner-copy">
+                  <h2 style="font-size:1.375rem;font-weight:600;">${
+                    project.id === 'nexere-erp'
+                      ? 'Soyez informé du lancement et de la bêta privée Nexére ERP'
+                      : 'Planifiez une démonstration complète de HRM+ pour vos équipes'
+                  }</h2>
+                  <p style="font-size:0.9375rem;color:var(--text-muted);">
+                    Qualifiez votre projet en quelques clics pour recevoir une réponse technique sous 24 à 48h ouvrées.
+                  </p>
+                </div>
+                <div class="cta-banner-actions">
+                  <button type="button" class="btn btn-primary" data-select-solution="${esc(project.solutionTarget)}" data-prefill-note="${
+                    project.id === 'nexere-erp'
+                      ? 'Demande de notification / accès bêta pour Nexére ERP (Coming Soon)'
+                      : `Demande de démonstration : ${esc(project.title)}`
+                  }">
+                    ${project.id === 'nexere-erp' ? 'Être prévenu au lancement →' : 'Réserver une démo →'}
+                  </button>
+                  <a href="../sites-web.html" class="btn btn-secondary">Découvrir nos Sites Web</a>
+                </div>
+              </div>
+            </div>
 
-          <div class="cta-banner">
-            <div class="cta-banner-copy">
-              <h2 style="font-size:1.375rem;font-weight:600;">${
-                project.id === 'nexere-erp'
-                  ? 'Soyez informé du lancement et de la bêta privée Nexére ERP'
-                  : 'Planifiez une démonstration complète de HRM+ pour vos équipes'
-              }</h2>
-              <p style="font-size:0.9375rem;color:var(--text-muted);">
-                Qualifiez votre projet en quelques clics pour recevoir une réponse technique sous 24 à 48h ouvrées.
-              </p>
-            </div>
-            <div class="cta-banner-actions">
-              <button type="button" class="btn btn-primary" data-select-solution="${esc(project.solutionTarget)}" data-prefill-note="${
-                project.id === 'nexere-erp'
-                  ? 'Demande de notification / accès bêta pour Nexére ERP (Coming Soon)'
-                  : `Demande de démonstration : ${esc(project.title)}`
-              }">
-                ${project.id === 'nexere-erp' ? 'Être prévenu au lancement →' : 'Réserver une démo →'}
-              </button>
-              <a href="../sites-web.html" class="btn btn-secondary">Découvrir nos Sites Web</a>
-            </div>
+            ${mediaCarouselHtml}
           </div>
         </div>
       </div>

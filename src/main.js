@@ -394,16 +394,16 @@ function syncHeroMetaAndDots() {
 }
 
 function applyHeroTransform(pos, instant = false) {
-  if (!heroSliderTrack || !heroTitleTrack) return;
+  if (!heroSliderTrack) return;
   heroSliderTrack.classList.toggle('no-transition', instant);
-  heroTitleTrack.classList.toggle('no-transition', instant);
+  heroTitleTrack?.classList.toggle('no-transition', instant);
   const offset = `translate3d(-${pos * 100}%, 0, 0)`;
   heroSliderTrack.style.transform = offset;
-  heroTitleTrack.style.transform = offset;
+  if (heroTitleTrack) heroTitleTrack.style.transform = offset;
 }
 
 function goToHeroSlide(targetIdx, { forceLeftWrap = false } = {}) {
-  if (!heroSliderTrack || !heroTitleTrack || heroSnapping) return;
+  if (!heroSliderTrack || heroSnapping) return;
   heroProgress = 0;
 
   if (forceLeftWrap && heroIndex === HERO_SLIDE_COUNT - 1 && targetIdx === 0) {
@@ -429,10 +429,9 @@ function goToHeroSlide(targetIdx, { forceLeftWrap = false } = {}) {
   applyHeroTransform(heroTrackPos, prefersReducedMotion);
 }
 
-if (heroSliderTrack && heroTitleTrack) {
+if (heroSliderTrack) {
   const firstSlide = heroSliderTrack.firstElementChild;
-  const firstTitle = heroTitleTrack.firstElementChild;
-  if (firstSlide && firstTitle) {
+  if (firstSlide) {
     const cloneSlide = firstSlide.cloneNode(true);
     cloneSlide.setAttribute('aria-hidden', 'true');
     const cloneVid = cloneSlide.querySelector('video');
@@ -441,7 +440,10 @@ if (heroSliderTrack && heroTitleTrack) {
       cloneVid.removeAttribute('autoplay');
     }
     heroSliderTrack.appendChild(cloneSlide);
+  }
 
+  const firstTitle = heroTitleTrack?.firstElementChild;
+  if (firstTitle && heroTitleTrack) {
     const cloneTitle = firstTitle.cloneNode(true);
     cloneTitle.setAttribute('aria-hidden', 'true');
     heroTitleTrack.appendChild(cloneTitle);
@@ -825,6 +827,95 @@ document.querySelectorAll('[data-open-project][data-open-media]').forEach((btn) 
     const mediaItem = project?.media.find((m) => m.id === btn.dataset.openMedia);
     if (mediaItem) openLightbox([mediaItem], 0, btn);
   });
+});
+
+// Homepage 3-Panel Coverflow Gallery (`[data-sites-coverflow]`)
+document.querySelectorAll('[data-sites-coverflow]').forEach((cf) => {
+  const stage = cf.querySelector('.sites-coverflow-stage');
+  const cards = Array.from(cf.querySelectorAll('.sites-cf-card'));
+  const prevBtn = cf.querySelector('[data-cf-prev]');
+  const nextBtn = cf.querySelector('[data-cf-next]');
+  const tagOut = cf.querySelector('[data-cf-tag-out]');
+  const titleOut = cf.querySelector('[data-cf-title-out]');
+  const count = cards.length;
+  if (!count) return;
+
+  let centerIdx = Math.max(0, cards.findIndex((c) => c.classList.contains('is-center')));
+  let wheelLock = false;
+  let touchStartX = null;
+
+  const render = () => {
+    const prevIdx = (centerIdx - 1 + count) % count;
+    const nextIdx = (centerIdx + 1) % count;
+
+    cards.forEach((card, idx) => {
+      card.classList.remove('is-center', 'is-prev', 'is-next');
+      if (idx === centerIdx) card.classList.add('is-center');
+      else if (idx === prevIdx) card.classList.add('is-prev');
+      else if (idx === nextIdx) card.classList.add('is-next');
+    });
+
+    const active = cards[centerIdx];
+    if (tagOut) tagOut.textContent = active.dataset.cfTag || '';
+    if (titleOut) titleOut.textContent = active.dataset.cfLabel || '';
+  };
+
+  const step = (delta) => {
+    centerIdx = (centerIdx + delta + count) % count;
+    render();
+  };
+
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', () => {
+      if (idx !== centerIdx) {
+        centerIdx = idx;
+        render();
+        return;
+      }
+      const project = PROJECTS.find((p) => p.id === card.dataset.cfProject);
+      const mediaItem = project?.media.find((m) => m.id === card.dataset.cfMedia);
+      if (mediaItem) openLightbox([mediaItem], 0, card);
+    });
+  });
+
+  prevBtn?.addEventListener('click', () => step(-1));
+  nextBtn?.addEventListener('click', () => step(1));
+
+  stage?.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      step(-1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      step(1);
+    }
+  });
+
+  stage?.addEventListener(
+    'wheel',
+    (event) => {
+      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY) || Math.abs(event.deltaX) < 18) return;
+      event.preventDefault();
+      if (wheelLock) return;
+      wheelLock = true;
+      step(event.deltaX > 0 ? 1 : -1);
+      setTimeout(() => { wheelLock = false; }, 380);
+    },
+    { passive: false }
+  );
+
+  stage?.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+
+  stage?.addEventListener('touchend', (e) => {
+    if (touchStartX === null || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(dx) > 36) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  render();
 });
 
 if (cardsGrid) {
