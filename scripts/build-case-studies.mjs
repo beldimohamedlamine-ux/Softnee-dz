@@ -61,18 +61,7 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
 
       return `
           <div class="case-carousel-slide${stateClass}" data-slide-label="${esc(m.tabLabel)}" data-slide-caption="${esc(m.caption)}">
-            <div class="diapo-bezel diapo-bezel--full" data-tilt-3d="subtle" style="padding:10px;">
-              <div class="app-window">
-                <div class="app-window-bar">
-                  <span class="frame-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  <span class="frame-address">${esc(m.urlLabel)}</span>
-                  <button type="button" class="ctrl-btn" data-open-project="${esc(project.id)}" data-open-media="${esc(m.id)}" style="font-size:0.75rem;">
-                    Agrandir
-                  </button>
-                </div>
-                <div class="frame-viewport">${stageHtml}</div>
-              </div>
-            </div>
+            <div class="frame-viewport case-media-frameless">${stageHtml}</div>
           </div>`;
     })
     .join('\n');
@@ -177,6 +166,7 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
             </a>
           </div>
         </div>
+        <a href="../../faq.html">FAQ</a>
         <a href="../../contact.html">Contact</a>
       </nav>
 
@@ -215,6 +205,7 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
             <a href="../sites-web.html">Sites Web &amp; Exemples</a>
           </div>
         </details>
+        <a href="../../faq.html">FAQ &amp; Légal</a>
         <a href="../../contact.html">Contact &amp; Qualification</a>
       </nav>
       <div class="mobile-drawer-actions">
@@ -227,6 +218,7 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
     <section class="page-hero">
       <div class="arch-rail">
         <div class="container">
+          ${project.id === 'nexere-erp' ? '<div class="page-hero-split">' : ''}
           <div class="page-hero-inner">
             <a href="../../index.html" class="inline-action-link" style="min-height:auto;">← Retour à l’accueil</a>
             <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;">
@@ -239,6 +231,25 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
               ${esc(project.summary)}
             </p>
           </div>
+          ${
+            project.id === 'nexere-erp'
+              ? `<div class="nexere-roadmap nexere-roadmap--hero" aria-label="Feuille de route Nexére ERP">
+              <div class="nexere-milestone">
+                <span class="mono-tag nexere-milestone-tag">01 · VALIDÉ</span>
+                <strong class="nexere-milestone-title">Noyau &amp; Schéma DZD</strong>
+              </div>
+              <div class="nexere-milestone is-active">
+                <span class="mono-tag nexere-milestone-tag">02 · EN COURS</span>
+                <strong class="nexere-milestone-title">Console &amp; Modules Métiers</strong>
+              </div>
+              <div class="nexere-milestone">
+                <span class="mono-tag nexere-milestone-tag is-muted">03 · À VENIR</span>
+                <strong class="nexere-milestone-title">Lancement &amp; Bêta Privée</strong>
+              </div>
+            </div>
+          </div>`
+              : ''
+          }
         </div>
       </div>
     </section>
@@ -339,20 +350,6 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
               <strong>Conçu pour remplacer les fichiers éparpillés et outils cloisonnés :</strong>
               pilotage financier natif en dinar algérien (DZD), inventaire temps réel, achats/ventes, assurance qualité, RH et maintenance GMAO dans une console centrale haute vélocité.
             </p>
-            <div class="nexere-roadmap">
-              <div class="nexere-milestone">
-                <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">01 · VALIDÉ</span>
-                <strong style="font-size:0.84375rem;color:var(--white);">Noyau &amp; Schéma DZD</strong>
-              </div>
-              <div class="nexere-milestone is-active">
-                <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">02 · EN COURS</span>
-                <strong style="font-size:0.84375rem;color:var(--white);">Console &amp; Modules Métiers</strong>
-              </div>
-              <div class="nexere-milestone">
-                <span class="mono-tag" style="color:var(--text-on-dark-muted);font-size:0.65rem;">03 · À VENIR</span>
-                <strong style="font-size:0.84375rem;color:var(--white);">Lancement &amp; Bêta Privée</strong>
-              </div>
-            </div>
           </div>
 
           <div class="nexere-poles-grid" aria-label="Les 7 pôles de Nexére ERP">
@@ -376,9 +373,9 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
               <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">05</span>
               <strong>Maintenance GMAO</strong>
             </div>
-            <div class="nexere-pole-cell">
-              <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">06</span>
-              <strong>Gestion RH</strong>
+            <div class="nexere-pole-cell nexere-pole-cell--hrm">
+              <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">06 · HRM+</span>
+              <strong>Gestion RH · HRM+ intégré</strong>
             </div>
             <div class="nexere-pole-cell">
               <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.65rem;">07</span>
@@ -386,73 +383,84 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
             </div>
           </div>
 
+          <div class="nexere-hrm-bridge">
+            <div style="display:flex;flex-direction:column;gap:6px;max-width:46rem;">
+              <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.68rem;">PASSERELLE NATIVE · HRM+ → NEXÉRE ERP</span>
+              <h3 style="font-size:1.0625rem;font-weight:600;color:var(--white);margin:0;">Démarrez avec HRM+ aujourd’hui, passez à Nexére ERP sans effort demain.</h3>
+              <p style="font-size:0.875rem;color:var(--text-on-dark-muted);line-height:1.6;margin:0;">
+                Le module RH de Nexére repose nativement sur le moteur HRM+. Si vous déployez HRM+ dès maintenant, l’ensemble de vos dossiers salariés, historiques de présences, pointages biométriques et paie migrent directement vers Nexére ERP sans ressaisie ni perte de données.
+              </p>
+            </div>
+            <a href="./hrm-plus.html" class="btn btn-ghost-dark btn-sm">Découvrir HRM+ →</a>
+          </div>
+
           <div id="iso-architecture" class="iso-arch-block reveal">
             <div class="iso-arch-header">
               <div>
-                <span class="mono-tag" style="color:var(--color-signal-dark);">Architecture Logicielle · Vue Éclatée 2.5D</span>
+                <span class="mono-tag" style="color:var(--color-signal-dark);">Architecture Nexére ERP · Vue Éclatée 2.5D</span>
                 <h3 style="font-size:clamp(1.25rem,2.2vw,1.625rem);color:var(--white);font-weight:600;margin-top:6px;">
-                  Quatre couches modulaires reliées du matériel jusqu’aux tableaux de bord.
+                  Quatre couches modulaires reliées de la base unifiée jusqu’au pilotage DZD.
                 </h3>
               </div>
               <span class="mono-tag" style="color:var(--text-on-dark-muted);">Survolez ou cliquez une couche (L01 → L04)</span>
             </div>
 
             <div class="iso-arch-grid">
-              <div class="iso-layer-list" role="tablist" aria-label="Couches architecturales Softneer">
+              <div class="iso-layer-list" role="tablist" aria-label="Couches architecturales Nexére ERP">
                 <button type="button" class="iso-layer-btn" role="tab" aria-selected="false" tabindex="-1" data-iso-trigger="0">
                   <div class="iso-layer-head">
-                    <span class="iso-layer-title">L01 · PostgreSQL Souverain &amp; RBAC</span>
-                    <span class="mono-tag" style="color:var(--color-signal-dark);">Socle</span>
+                    <span class="iso-layer-title">L01 · Base PostgreSQL Unifiée, Audit &amp; RBAC</span>
+                    <span class="mono-tag" style="color:var(--color-signal-dark);">Socle Données</span>
                   </div>
-                  <p class="iso-layer-desc">Base relationnelle hébergée en Algérie (Loi 15-04 Art. 5), permissions granulaires par rôle et sauvegardes automatisées.</p>
+                  <p class="iso-layer-desc">Schéma relationnel unique pour tous les pôles, stockage sécurisé des pièces jointes, matrice RBAC par rôle et journal d’audit central.</p>
                 </button>
 
                 <button type="button" class="iso-layer-btn" role="tab" aria-selected="false" tabindex="-1" data-iso-trigger="1">
                   <div class="iso-layer-head">
-                    <span class="iso-layer-title">L02 · Biométrie ZKTeco &amp; APIs REST</span>
-                    <span class="mono-tag" style="color:var(--color-signal-dark);">Flux Temps Réel</span>
+                    <span class="iso-layer-title">L02 · Passerelles, Sécurité &amp; Flux Temps Réel</span>
+                    <span class="mono-tag" style="color:var(--color-signal-dark);">Connectivité</span>
                   </div>
-                  <p class="iso-layer-desc">Synchronisation directe ZK Devices / ZK Logs, reprise Excel/PC Paie et connecteurs temps réel.</p>
+                  <p class="iso-layer-desc">Reverse proxy Nginx/TLS, numérotation atomique des documents (PO/SO), notifications SMTP et moteur de synchronisation ZKTeco.</p>
                 </button>
 
                 <button type="button" class="iso-layer-btn is-active" role="tab" aria-selected="true" tabindex="0" data-iso-trigger="2">
                   <div class="iso-layer-head">
-                    <span class="iso-layer-title">L03 · Paie LF 2022, Workflows &amp; SHA-256</span>
-                    <span class="mono-tag" style="color:var(--color-signal-dark);">Conformité</span>
+                    <span class="iso-layer-title">L03 · Moteur ERP 7 Pôles &amp; HRM+ Intégré</span>
+                    <span class="mono-tag" style="color:var(--color-signal-dark);">Cœur Métier</span>
                   </div>
-                  <p class="iso-layer-desc">Calcul IRG/CNAS, délégation intérimaire, exports DAC/DAS/G50/G29 et documents signés horodatés UTC + QR Code.</p>
+                  <p class="iso-layer-desc">Qualité QMS, Achats &amp; Ventes en DZD, Contrôle des Stocks &amp; Lots, Maintenance GMAO et gestion RH nativement propulsée par HRM+.</p>
                 </button>
 
                 <button type="button" class="iso-layer-btn" role="tab" aria-selected="false" tabindex="-1" data-iso-trigger="3">
                   <div class="iso-layer-head">
-                    <span class="iso-layer-title">L04 · Consoles HRM+ &amp; Nexére Big ERP</span>
+                    <span class="iso-layer-title">L04 · Console Direction &amp; Pilotage DZD</span>
                     <span class="mono-tag" style="color:var(--color-signal-dark);">Interfaces UI</span>
                   </div>
-                  <p class="iso-layer-desc">Tableaux de bord 10 thèmes, exports PowerPoint (.pptx) 16:9 et pilotage multi-départements en DZD.</p>
+                  <p class="iso-layer-desc">Tableaux de bord consolidés multi-départements, suivi temps réel des alertes opérationnelles et rapports unifiés en dinar algérien.</p>
                 </button>
               </div>
 
-              <div class="iso-stage" aria-label="Représentation isométrique interactive des couches logicielles">
+              <div class="iso-stage" aria-label="Représentation isométrique interactive des couches Nexére ERP">
                 <div class="iso-stack">
-                  <button type="button" class="iso-plate" data-iso-plate="0" aria-label="Inspecter couche L01 : PostgreSQL et RBAC">
+                  <button type="button" class="iso-plate" data-iso-plate="0" aria-label="Inspecter couche L01 : Base PostgreSQL Unifiée, Audit et RBAC">
                     <span class="iso-plate-code">L01 · SOCLE</span>
-                    <span class="iso-plate-name">PostgreSQL · Flask · RBAC</span>
-                    <span class="iso-plate-tag">Hébergement souverain DZ</span>
+                    <span class="iso-plate-name">PostgreSQL · Audit · RBAC</span>
+                    <span class="iso-plate-tag">Schéma unifié &amp; Uploads</span>
                   </button>
-                  <button type="button" class="iso-plate" data-iso-plate="1" aria-label="Inspecter couche L02 : ZKTeco et API">
-                    <span class="iso-plate-code">L02 · BIOMÉTRIE</span>
-                    <span class="iso-plate-name">ZKTeco · APIs · PC Paie</span>
-                    <span class="iso-plate-tag">ZK Devices &amp; ZK Logs</span>
+                  <button type="button" class="iso-plate" data-iso-plate="1" aria-label="Inspecter couche L02 : Passerelles Nginx TLS, ZKTeco et SMTP">
+                    <span class="iso-plate-code">L02 · FLUX &amp; API</span>
+                    <span class="iso-plate-name">Nginx TLS · ZKTeco · SMTP</span>
+                    <span class="iso-plate-tag">Numérotation atomique</span>
                   </button>
-                  <button type="button" class="iso-plate is-active" data-iso-plate="2" aria-label="Inspecter couche L03 : Paie LF 2022 et SHA-256">
-                    <span class="iso-plate-code">L03 · MOTEUR MÉTIER</span>
-                    <span class="iso-plate-name">LF 2022 · DAC/DAS · Art. 156</span>
-                    <span class="iso-plate-tag">SHA-256 · UTC · Loi 15-04</span>
+                  <button type="button" class="iso-plate is-active" data-iso-plate="2" aria-label="Inspecter couche L03 : Moteur ERP 7 Pôles et HRM+ intégré">
+                    <span class="iso-plate-code">L03 · CŒUR ERP</span>
+                    <span class="iso-plate-name">QMS · Stocks · GMAO · HRM+</span>
+                    <span class="iso-plate-tag">Achats, Ventes &amp; RH natifs</span>
                   </button>
-                  <button type="button" class="iso-plate is-lifted" data-iso-plate="3" aria-label="Inspecter couche L04 : Portails HRM+ et Nexére">
-                    <span class="iso-plate-code">L04 · APPLICATIONS</span>
-                    <span class="iso-plate-name">HRM+ · Nexére Big ERP</span>
-                    <span class="iso-plate-tag">Exports .pptx &amp; KPIs DZD</span>
+                  <button type="button" class="iso-plate is-lifted" data-iso-plate="3" aria-label="Inspecter couche L04 : Console Direction et Pilotage DZD">
+                    <span class="iso-plate-code">L04 · CONSOLE</span>
+                    <span class="iso-plate-name">Nexére Big ERP · DZD</span>
+                    <span class="iso-plate-tag">KPIs &amp; Rapports consolidés</span>
                   </button>
                 </div>
               </div>
@@ -524,6 +532,7 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
           <h3 class="footer-heading">Pages</h3>
           <ul class="footer-links">
             <li><a href="../../index.html">Accueil &amp; Services</a></li>
+            <li><a href="../../faq.html">FAQ &amp; Légal</a></li>
             <li><a href="../../contact.html">Contact &amp; Qualification</a></li>
           </ul>
         </div>
@@ -534,8 +543,8 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
             <li><a href="../../produits/web-apps/hrm-plus.html">HRM+ (RH, Paie &amp; Biométrie)</a></li>
             <li><a href="../../produits/web-apps/nexere-erp.html">Nexére (Big ERP · Coming Soon)</a></li>
             <li><a href="../sites-web.html">Sites Web &amp; Exemples</a></li>
-            <li><a href="../../mentions-legales.html">Mentions légales</a></li>
-            <li><a href="../../confidentialite.html">Politique de confidentialité</a></li>
+            <li><a href="../../faq.html#mentions-legales">Mentions légales</a></li>
+            <li><a href="../../faq.html#confidentialite">Politique de confidentialité</a></li>
           </ul>
         </div>
 

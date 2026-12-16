@@ -12,9 +12,8 @@ function record(ok, label, detail = '') {
 
 const htmlPages = [
   'index.html',
+  'faq.html',
   'contact.html',
-  'mentions-legales.html',
-  'confidentialite.html',
   '404.html',
   'produits/sites-web.html',
   'produits/web-apps/hrm-plus.html',
@@ -142,7 +141,7 @@ for (const page of htmlPages) {
     `[${page}] complete Open Graph & Twitter meta tags present`
   );
 
-  if (page !== '404.html' && page !== 'mentions-legales.html' && page !== 'confidentialite.html') {
+  if (page !== '404.html') {
     record(/aria-current="page"/.test(html), `[${page}] active nav aria-current`);
   }
 

@@ -169,20 +169,20 @@ export const PROJECTS = [
     problem:
       'Unifier dans une seule interface réactive les flux opérationnels souvent cloisonnés entre comptabilité matière, qualité, RH et maintenance équipements.',
     solution:
-      'Conception d’une console ERP modulaire centrée sur les flux en dinar algérien (DZD), intégrant 7 pôles natifs reliés à une base de données unique et des alertes automatisées.',
+      'Conception d’une console ERP modulaire centrée sur les flux en dinar algérien (DZD), intégrant 7 pôles natifs reliés à une base de données unique — avec HRM+ directement embarqué comme module RH & Paie pour offrir une migration directe aux clients équipés de HRM+.',
     challenge:
       'Maintenir une interface rapide et lisible tout en regroupant des indicateurs financiers, logistiques, qualité et GMAO.',
     result:
-      'Noyau d’interface et tableau de bord consolidé opérationnels en environnement de développement actif, avec programme d’accès bêta privée ouvert aux entreprises pilotes.',
+      'Noyau d’interface et tableau de bord consolidé opérationnels en environnement de développement actif, garantissant une continuité native entre HRM+ et Nexére ERP.',
     metrics: [
       { label: 'Pôles applicatifs', value: '7 modules ERP natifs' },
       { label: 'Devise native', value: 'DZD (Dinar algérien)' },
-      { label: 'Statut actuel', value: 'R&D active · Bêta privée' }
+      { label: 'Statut actuel', value: 'En développement' }
     ],
     highlights: [
+      'Module RH nativement propulsé par HRM+ : si vous utilisez déjà HRM+, vos dossiers salariés, pointages et historiques de paie migrent sans effort vers Nexére',
       'Pilotage consolidé en DZD : chiffre d’affaires mensuel, commandes en attente et projets actifs',
-      'Module Assurance Qualité (taux de défauts, audits validés) et module Stocks avec seuils d’alerte',
-      'Architecture modulaire couvrant Dashboard, Qualité, RH, Inventaire, Ventes & Achats, Maintenance GMAO et Rapports'
+      'Module Assurance Qualité (taux de défauts, audits validés), Stocks avec seuils d’alerte, Ventes/Achats et Maintenance GMAO'
     ],
     techTags: ['ERP', 'DZD', 'Stocks', 'Qualité', 'GMAO', 'En développement'],
     solutionTarget: 'erp',
@@ -262,6 +262,49 @@ export const PROJECTS = [
     ],
     techTags: ['FR / EN / AR', 'Simulateur UI', 'FD X 15-140', 'B2B'],
     solutionTarget: 'corporate',
+    liveUrl: 'https://beldimohamedlamine-ux.github.io/PMQ-web-site/',
+    gallery: [
+      {
+        id: 'pmq-g-hero',
+        title: 'Accueil & Qualification ANPP / OMS',
+        webp: './public/assets/images/sites-gallery/pmq-01-hero.webp',
+        fallback: './public/assets/images/sites-gallery/pmq-01-hero.png',
+        width: 1440,
+        height: 900,
+        caption: 'Accueil (Hero) — Présentation métrologie & qualification (FR/EN/AR) avec carte Dossier Technique de Qualification conforme ANPP & OMS.',
+        alt: 'Capture live de la page d’accueil du site PMQ Services'
+      },
+      {
+        id: 'pmq-g-simulator',
+        title: 'Simulateur de Cartographie Thermique',
+        webp: './public/assets/images/sites-gallery/pmq-02-simulator.webp',
+        fallback: './public/assets/images/sites-gallery/pmq-02-simulator.png',
+        width: 1440,
+        height: 900,
+        caption: 'Simulateur interactif de cartographie thermique — Visualisation des gradients thermiques, points chaud/froid et lecture sonde en temps réel.',
+        alt: 'Capture live du simulateur interactif de cartographie thermique sur PMQ Services'
+      },
+      {
+        id: 'pmq-g-domaines',
+        title: 'Domaines & Enceintes Qualifiées',
+        webp: './public/assets/images/sites-gallery/pmq-03-domaines.webp',
+        fallback: './public/assets/images/sites-gallery/pmq-03-domaines.png',
+        width: 1440,
+        height: 900,
+        caption: 'Domaines d’intervention & enceintes qualifiées — Magasins, entrepôts logistiques, chambres froides, congélateurs et bibliothèques d’échantillons.',
+        alt: 'Capture live des domaines d’intervention et enceintes qualifiées sur PMQ Services'
+      },
+      {
+        id: 'pmq-g-equipements',
+        title: 'Équipements & Data Loggers',
+        webp: './public/assets/images/sites-gallery/pmq-04-equipements.webp',
+        fallback: './public/assets/images/sites-gallery/pmq-04-equipements.png',
+        width: 1440,
+        height: 900,
+        caption: 'Équipements & métrologie — Catalogue de thermo-hygromètres et enregistreurs de données (Data Loggers USB TempU03 & Testo 174H).',
+        alt: 'Capture live du catalogue d’équipements métrologiques sur PMQ Services'
+      }
+    ],
     media: [
       {
         id: 'pmq-hero',
@@ -325,6 +368,49 @@ export const PROJECTS = [
     ],
     techTags: ['Corporate B2B', 'Certification ISO', 'Conversion', 'UI Technique'],
     solutionTarget: 'corporate',
+    liveUrl: 'https://beldimohamedlamine-ux.github.io/CABEX-web-site/',
+    gallery: [
+      {
+        id: 'cabex-g-hero',
+        title: 'Accueil & Accréditations ISO',
+        webp: './public/assets/images/sites-gallery/cabex-01-hero.webp',
+        fallback: './public/assets/images/sites-gallery/cabex-01-hero.png',
+        width: 1440,
+        height: 900,
+        caption: 'Accueil (Hero) — Certification ISO internationale en Algérie, indicateurs clés et bandeau des accréditations partenaires (B-ADVANCY, ASIB, IAF).',
+        alt: 'Capture live de la page d’accueil du site CAB.EX Certification Algeria'
+      },
+      {
+        id: 'cabex-g-normes',
+        title: 'Catalogue des Normes ISO',
+        webp: './public/assets/images/sites-gallery/cabex-02-normes.webp',
+        fallback: './public/assets/images/sites-gallery/cabex-02-normes.png',
+        width: 1440,
+        height: 900,
+        caption: 'Domaines de certification — Catalogue interactif des normes ISO filtrable par secteur (Qualité, HSE & Énergie, Alimentaire & Médical, Sécurité IT).',
+        alt: 'Capture live du catalogue interactif des normes ISO sur CAB.EX Algeria'
+      },
+      {
+        id: 'cabex-g-methodo',
+        title: 'Cycle & Méthodologie d’Audit',
+        webp: './public/assets/images/sites-gallery/cabex-03-methodologie.webp',
+        fallback: './public/assets/images/sites-gallery/cabex-03-methodologie.png',
+        width: 1440,
+        height: 900,
+        caption: 'Méthodologie d’audit — Parcours interactif du cycle de certification structuré sur 3 ans avec illustration isométrique.',
+        alt: 'Capture live du cycle de certification ISO sur 3 ans sur CAB.EX Algeria'
+      },
+      {
+        id: 'cabex-g-fiche',
+        title: 'Fiche EN/CR/001-00 Interactive',
+        webp: './public/assets/images/sites-gallery/cabex-04-fiche.webp',
+        fallback: './public/assets/images/sites-gallery/cabex-04-fiche.png',
+        width: 1440,
+        height: 900,
+        caption: 'Fiche de renseignements en ligne (EN/CR/001-00) — Formulaire de demande de certification et pré-audit ISO en 5 étapes avec sauvegarde automatique.',
+        alt: 'Capture live du formulaire de demande de certification EN/CR/001-00 sur CAB.EX Algeria'
+      }
+    ],
     media: [
       {
         id: 'cabex-hero',
@@ -375,6 +461,49 @@ export const PROJECTS = [
     ],
     techTags: ['Catalogue ISO', 'QHSE', 'Multi-sections', 'SEO Technique'],
     solutionTarget: 'corporate',
+    liveUrl: 'https://beldimohamedlamine-ux.github.io/Web-site-AHF/',
+    gallery: [
+      {
+        id: 'ahf-g-hero',
+        title: 'Accueil & Éditions ISO 2026',
+        webp: './public/assets/images/sites-gallery/ahf-01-hero.webp',
+        fallback: './public/assets/images/sites-gallery/ahf-01-hero.png',
+        width: 1440,
+        height: 900,
+        caption: 'Accueil (Hero) — Bandeau spécial nouvelles éditions ISO 2026, carrousel éditorial QHSE et pôles d’expertise (Qualité, SST, HSE, Alimentaire).',
+        alt: 'Capture live de la page d’accueil du site AHF Consulting'
+      },
+      {
+        id: 'ahf-g-processus',
+        title: 'Accompagnement en 5 Phases',
+        webp: './public/assets/images/sites-gallery/ahf-02-processus.webp',
+        fallback: './public/assets/images/sites-gallery/ahf-02-processus.png',
+        width: 1440,
+        height: 900,
+        caption: 'Processus d’accompagnement en 5 phases — Démarche structurée du diagnostic initial jusqu’à la surveillance et l’amélioration continue.',
+        alt: 'Capture live du processus d’accompagnement QHSE en 5 phases sur AHF Consulting'
+      },
+      {
+        id: 'ahf-g-referentiels',
+        title: 'Catalogue des 9 Référentiels',
+        webp: './public/assets/images/sites-gallery/ahf-03-referentiels.webp',
+        fallback: './public/assets/images/sites-gallery/ahf-03-referentiels.png',
+        width: 1440,
+        height: 900,
+        caption: 'Référentiels couverts — Grille visuelle des 9 normes couvertes (ISO 9001, 14001, 45001, 22000, IATF 16949, 27001, 13485, 17020, 17025).',
+        alt: 'Capture live des 9 normes ISO et sectorielles couvertes par AHF Consulting'
+      },
+      {
+        id: 'ahf-g-services',
+        title: 'Nos Services QHSE',
+        webp: './public/assets/images/sites-gallery/ahf-04-services.webp',
+        fallback: './public/assets/images/sites-gallery/ahf-04-services.png',
+        width: 1440,
+        height: 900,
+        caption: 'Nos services — Présentation claire des 4 pôles d’intervention du cabinet (Accompagnement, Formation, Audit, Conseil).',
+        alt: 'Capture live de la section Nos services du site AHF Consulting'
+      }
+    ],
     media: [
       {
         id: 'ahf-hero',
