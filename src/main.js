@@ -1318,3 +1318,127 @@ if (qualificationForm) {
     briefResult.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
   });
 }
+
+/* --------------------------------------------------------------------------
+   9. Stepped Solutions Deck Carousel (#expertise — Calendly-inspired)
+   -------------------------------------------------------------------------- */
+const solutionsDeck = document.querySelector('[data-solutions-deck]');
+if (solutionsDeck) {
+  const cards = Array.from(solutionsDeck.querySelectorAll('[data-deck-card]'));
+  const dots = Array.from(solutionsDeck.querySelectorAll('[data-deck-dot]'));
+  const total = cards.length;
+  let activeIdx = 0;
+  let autoTimer = null;
+  let isPaused = false;
+  let touchStartX = null;
+
+  const applyDeckState = (nextIdx) => {
+    activeIdx = ((nextIdx % total) + total) % total;
+
+    cards.forEach((card, idx) => {
+      const offset = (idx - activeIdx + total) % total;
+      card.classList.remove('is-active', 'is-next', 'is-far', 'is-prev');
+      if (offset === 0) {
+        card.classList.add('is-active');
+      } else if (offset === 1) {
+        card.classList.add('is-next');
+      } else if (offset === total - 1) {
+        card.classList.add('is-prev');
+      } else {
+        card.classList.add('is-far');
+      }
+    });
+
+    dots.forEach((dot, idx) => {
+      const selected = idx === activeIdx;
+      dot.classList.remove('is-active');
+      void dot.offsetWidth;
+      dot.classList.toggle('is-active', selected);
+      dot.setAttribute('aria-selected', String(selected));
+    });
+  };
+
+  const stopAutoAdvance = () => {
+    if (autoTimer) {
+      window.clearTimeout(autoTimer);
+      autoTimer = null;
+    }
+  };
+
+  const scheduleAutoAdvance = () => {
+    stopAutoAdvance();
+    if (prefersReducedMotion || isPaused) return;
+    autoTimer = window.setTimeout(() => {
+      applyDeckState(activeIdx + 1);
+      scheduleAutoAdvance();
+    }, 5500);
+  };
+
+  const goToCard = (idx) => {
+    applyDeckState(idx);
+    scheduleAutoAdvance();
+  };
+
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', (event) => {
+      if (card.classList.contains('is-active')) return;
+      if (event.target.closest('button, a')) return;
+      goToCard(idx);
+    });
+  });
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => goToCard(idx));
+  });
+
+  solutionsDeck.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      goToCard(activeIdx + 1);
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      goToCard(activeIdx - 1);
+    }
+  });
+
+  solutionsDeck.addEventListener('pointerenter', (event) => {
+    if (event.target.closest('.deck-card.is-active')) {
+      isPaused = true;
+      solutionsDeck.classList.add('is-paused');
+      stopAutoAdvance();
+    }
+  }, true);
+
+  solutionsDeck.addEventListener('pointerleave', (event) => {
+    if (event.target.closest('.deck-card.is-active')) {
+      isPaused = false;
+      solutionsDeck.classList.remove('is-paused');
+      scheduleAutoAdvance();
+    }
+  }, true);
+
+  solutionsDeck.addEventListener(
+    'touchstart',
+    (event) => {
+      touchStartX = event.changedTouches[0]?.clientX ?? null;
+    },
+    { passive: true }
+  );
+
+  solutionsDeck.addEventListener(
+    'touchend',
+    (event) => {
+      if (touchStartX === null) return;
+      const endX = event.changedTouches[0]?.clientX ?? touchStartX;
+      const diff = touchStartX - endX;
+      touchStartX = null;
+      if (Math.abs(diff) > 40) {
+        goToCard(diff > 0 ? activeIdx + 1 : activeIdx - 1);
+      }
+    },
+    { passive: true }
+  );
+
+  applyDeckState(0);
+  scheduleAutoAdvance();
+}
