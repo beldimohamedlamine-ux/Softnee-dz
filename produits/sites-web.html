@@ -25,7 +25,7 @@
   <link rel="icon" type="image/png" href="../public/assets/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../src/styles/tokens.css">
   <link rel="stylesheet" href="../src/styles/base.css">
   <link rel="stylesheet" href="../src/styles/layout.css">
@@ -36,9 +36,8 @@
 
   <div class="top-announce-bar" role="region" aria-label="Annonce Nexére ERP">
     <div class="container top-announce-inner">
-      <span class="top-announce-badge"><span class="top-announce-dot" aria-hidden="true"></span>Coming Soon</span>
-      <span class="top-announce-text"><strong>Nexére Big ERP</strong> — Finance DZD, Stocks, Qualité, RH &amp; GMAO</span>
-      <a href="./web-apps/nexere-erp.html" class="top-announce-link">Découvrir l’aperçu →</a>
+      <a href="./web-apps/nexere-erp.html" class="top-announce-badge" data-no-i18n aria-label="Nexére ERP — Coming Soon"><span class="top-announce-dot" aria-hidden="true"></span>Coming Soon</a>
+      <span class="top-announce-text"><strong>Nexére ERP</strong></span>
     </div>
   </div>
 
@@ -128,228 +127,251 @@
     <section id="sites-web" class="page-hero" aria-label="Création de sites web et exemples">
       <div class="arch-rail">
         <div class="container">
-          <div class="systems-strip-head" style="margin-bottom:var(--space-5);">
-            <div>
-              <span class="eyebrow">Sites Web Sur Mesure</span>
-              <h1 class="page-hero-title" style="margin-bottom:10px;">Conception de sites web adaptés à votre activité.</h1>
-              <p class="two-tone">
-                <strong>Au-delà de nos logiciels, Softneer conçoit différents types de sites web</strong>
-                (vitrines institutionnelles, portails multilingues FR/EN/AR, catalogues normatifs et simulateurs interactifs). Cliquez sur n’importe quel écran pour l’ouvrir en plein écran.
-              </p>
+          <div class="sites-hero-head">
+            <div class="sites-hero-title-row">
+              <h1 class="page-hero-title">Conception de sites web adaptés à votre activité.</h1>
+              <a href="../contact.html?solution=corporate" class="btn btn-primary btn-sm">Demander un site web →</a>
             </div>
-            <a href="../contact.html?solution=corporate" class="btn btn-primary btn-sm">Demander un site web →</a>
+            <p class="two-tone">
+              <strong>Au-delà de nos logiciels, Softneer conçoit différents types de sites web</strong>
+              (vitrines institutionnelles, portails multilingues FR/EN/AR, catalogues normatifs et simulateurs interactifs). Cliquez sur n’importe quel écran pour l’ouvrir en plein écran.
+            </p>
           </div>
 
-          <div class="sites-types-table-wrap">
-            <table class="sites-types-table" aria-label="Types de sites web développés par Softneer">
-              <thead>
-                <tr>
-                  <th scope="col">Catégorie</th>
-                  <th scope="col">Cible principale</th>
-                  <th scope="col">Complexité technique</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">One-Page / Landing Page</th>
-                  <td data-label="Cible principale">Indépendants, campagnes marketing, startups</td>
-                  <td data-label="Complexité technique">Faible (1 à 2 semaines)</td>
-                </tr>
-                <tr>
-                  <th scope="row">Vitrine / Catalogue / Corporate</th>
-                  <td data-label="Cible principale">PME, cliniques, cabinets, industries</td>
-                  <td data-label="Complexité technique">Faible à moyenne (2 à 4 semaines)</td>
-                </tr>
-                <tr>
-                  <th scope="row">E-commerce / Réservation</th>
-                  <td data-label="Cible principale">Commerçants, marques, hôtellerie</td>
-                  <td data-label="Complexité technique">Moyenne à élevée (4 à 8 semaines)</td>
-                </tr>
-                <tr>
-                  <th scope="row">Portail Multilingue / Simulateur Métier</th>
-                  <td data-label="Cible principale">Laboratoires, organismes de certification, groupes B2B</td>
-                  <td data-label="Complexité technique">Élevée (4 à 6 semaines)</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="sites-hero-showcase">
+            <div class="sites-bento-grid" aria-label="Types de sites web développés par Softneer">
+            <a href="../contact.html?solution=corporate" class="sites-bento-card">
+              <div class="sites-bento-head">
+                <span class="sites-complexity-badge sites-complexity-badge--low">Faible · 1 à 2 semaines</span>
+                <span class="sites-bento-arrow" aria-hidden="true">→</span>
+              </div>
+              <h2 class="sites-bento-title">One-Page / Landing Page</h2>
+              <div class="sites-bento-tags">
+                <span class="sites-bento-tag">Indépendants</span>
+                <span class="sites-bento-tag">Campagnes marketing</span>
+                <span class="sites-bento-tag">Startups</span>
+              </div>
+            </a>
+
+            <a href="../contact.html?solution=corporate" class="sites-bento-card">
+              <div class="sites-bento-head">
+                <span class="sites-complexity-badge sites-complexity-badge--med-low">Faible à moyenne · 2 à 4 semaines</span>
+                <span class="sites-bento-arrow" aria-hidden="true">→</span>
+              </div>
+              <h2 class="sites-bento-title">Vitrine / Catalogue / Corporate</h2>
+              <div class="sites-bento-tags">
+                <span class="sites-bento-tag">PME</span>
+                <span class="sites-bento-tag">Cliniques</span>
+                <span class="sites-bento-tag">Cabinets</span>
+                <span class="sites-bento-tag">Industries</span>
+              </div>
+            </a>
+
+            <a href="../contact.html?solution=corporate" class="sites-bento-card">
+              <div class="sites-bento-head">
+                <span class="sites-complexity-badge sites-complexity-badge--med-high">Moyenne à élevée · 4 à 8 semaines</span>
+                <span class="sites-bento-arrow" aria-hidden="true">→</span>
+              </div>
+              <h2 class="sites-bento-title">E-commerce / Réservation</h2>
+              <div class="sites-bento-tags">
+                <span class="sites-bento-tag">Commerçants</span>
+                <span class="sites-bento-tag">Marques</span>
+                <span class="sites-bento-tag">Hôtellerie</span>
+              </div>
+            </a>
+
+            <a href="../contact.html?solution=corporate" class="sites-bento-card">
+              <div class="sites-bento-head">
+                <span class="sites-complexity-badge sites-complexity-badge--high">Élevée · 4 à 6 semaines</span>
+                <span class="sites-bento-arrow" aria-hidden="true">→</span>
+              </div>
+              <h2 class="sites-bento-title">Portail Multilingue / Simulateur Métier</h2>
+              <div class="sites-bento-tags">
+                <span class="sites-bento-tag">Laboratoires</span>
+                <span class="sites-bento-tag">Organismes de certification</span>
+                <span class="sites-bento-tag">Groupes B2B</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="orbit-sphere-stage" data-orbit-sphere role="group" aria-roledescription="3D image sphere" aria-label="Sphère 3D interactive des 12 réalisations web Softneer">
+        <div class="orbit-sphere-viewport" data-orbit-viewport>
+          <div class="orbit-sphere-world" data-orbit-world></div>
+        </div>
+        <button type="button" class="orbit-focus-card" data-orbit-focus-card aria-label="Revenir à la sphère" hidden>
+          <img src="" alt="" width="1440" height="900" data-orbit-focus-img decoding="async">
+        </button>
+        <div class="orbit-caption" data-orbit-caption aria-live="polite">
+          <span class="orbit-caption-index" data-orbit-caption-index></span>
+          <span class="orbit-caption-title" data-orbit-caption-title></span>
+        </div>
+        <div class="orbit-controls" data-no-i18n>
+          <div class="orbit-progress" aria-hidden="true">
+            <span class="orbit-progress-fill" data-orbit-progress></span>
+          </div>
+          <div class="orbit-controls-row">
+            <div class="orbit-nav-pill">
+              <button type="button" class="orbit-nav-btn" data-orbit-prev aria-label="Vue précédente">‹</button>
+              <span class="orbit-counter" data-orbit-counter>00 / 12</span>
+              <button type="button" class="orbit-nav-btn" data-orbit-next aria-label="Vue suivante">›</button>
+            </div>
+            <button type="button" class="orbit-toggle-btn" data-orbit-toggle aria-label="Ouvrir la vue focus" aria-pressed="false">+</button>
           </div>
         </div>
       </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <div class="sites-wall-stage" aria-label="Galerie murale des 12 réalisations web Softneer">
-            <!-- Row 1: PMQ Services (Right -> Left) -->
-            <div class="sites-wall-row sites-wall-row--left">
-              <div class="sites-wall-track">
-                <div class="sites-wall-group">
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="pmq-services" data-gallery-index="0" aria-label="PMQ Services — Accueil &amp; Qualification ANPP">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/pmq-01-hero.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/pmq-01-hero.png" alt="PMQ Services — Accueil et qualification métrologique" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="pmq-services" data-gallery-index="1" aria-label="PMQ Services — Simulateur thermique interactif">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/pmq-02-simulator.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/pmq-02-simulator.png" alt="PMQ Services — Simulateur interactif de cartographie thermique" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="pmq-services" data-gallery-index="2" aria-label="PMQ Services — Domaines &amp; Enceintes qualifiées">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/pmq-03-domaines.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/pmq-03-domaines.png" alt="PMQ Services — Domaines d'intervention et enceintes qualifiées" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="pmq-services" data-gallery-index="3" aria-label="PMQ Services — Équipements &amp; Data Loggers">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/pmq-04-equipements.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/pmq-04-equipements.png" alt="PMQ Services — Catalogue d'équipements et data loggers" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
+    <div class="grid-divider"></div>
+
+    <section id="processus" class="section-block sites-studio-band" aria-label="Notre processus de création web">
+      <div class="arch-rail">
+        <div class="container">
+          <div class="systems-strip-head" style="margin-bottom:var(--space-5);">
+            <div>
+              <h2 class="section-title">Notre processus</h2>
+            </div>
+          </div>
+
+          <div class="f31-workflow" data-f31-workflow>
+            <div class="f31-steps" role="tablist" aria-label="Étapes de notre processus">
+              <button type="button" class="f31-step is-active" data-f31-step="0" aria-pressed="true">
+                <div class="f31-step-top">
+                  <span class="f31-step-num">01</span>
+                  <span class="f31-step-arrow" aria-hidden="true">
+                    <svg width="100%" height="12" viewBox="0 0 120 12" preserveAspectRatio="none" fill="none"><line x1="0" y1="6" x2="112" y2="6" stroke="currentColor" stroke-width="1.25"></line><polyline points="108 2 114 6 108 10" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+                  </span>
                 </div>
-                <div class="sites-wall-group" aria-hidden="true">
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="pmq-services" data-gallery-index="0" tabindex="-1">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/pmq-01-hero.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/pmq-01-hero.png" alt="" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="pmq-services" data-gallery-index="1" tabindex="-1">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/pmq-02-simulator.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/pmq-02-simulator.png" alt="" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="pmq-services" data-gallery-index="2" tabindex="-1">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/pmq-03-domaines.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/pmq-03-domaines.png" alt="" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="pmq-services" data-gallery-index="3" tabindex="-1">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/pmq-04-equipements.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/pmq-04-equipements.png" alt="" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
+                <span class="f31-step-title">Cadrage</span>
+              </button>
+
+              <button type="button" class="f31-step" data-f31-step="1" aria-pressed="false">
+                <div class="f31-step-top">
+                  <span class="f31-step-num">02</span>
+                  <span class="f31-step-arrow" aria-hidden="true">
+                    <svg width="100%" height="12" viewBox="0 0 120 12" preserveAspectRatio="none" fill="none"><line x1="0" y1="6" x2="112" y2="6" stroke="currentColor" stroke-width="1.25"></line><polyline points="108 2 114 6 108 10" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+                  </span>
                 </div>
-              </div>
+                <span class="f31-step-title">Design UI/UX</span>
+              </button>
+
+              <button type="button" class="f31-step" data-f31-step="2" aria-pressed="false">
+                <div class="f31-step-top">
+                  <span class="f31-step-num">03</span>
+                  <span class="f31-step-arrow" aria-hidden="true">
+                    <svg width="100%" height="12" viewBox="0 0 120 12" preserveAspectRatio="none" fill="none"><line x1="0" y1="6" x2="112" y2="6" stroke="currentColor" stroke-width="1.25"></line><polyline points="108 2 114 6 108 10" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+                  </span>
+                </div>
+                <span class="f31-step-title">Développement</span>
+              </button>
+
+              <button type="button" class="f31-step" data-f31-step="3" aria-pressed="false">
+                <div class="f31-step-top">
+                  <span class="f31-step-num">04</span>
+                </div>
+                <span class="f31-step-title">Mise en ligne</span>
+              </button>
             </div>
 
-            <!-- Row 2: CAB.EX Algeria (Left -> Right, staggered) -->
-            <div class="sites-wall-row sites-wall-row--right">
-              <div class="sites-wall-track">
-                <div class="sites-wall-group">
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="cabex-certification" data-gallery-index="0" aria-label="CAB.EX Algeria — Accueil &amp; Accréditations ISO">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/cabex-01-hero.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/cabex-01-hero.png" alt="CAB.EX Algeria — Portail de certification ISO internationale" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="cabex-certification" data-gallery-index="1" aria-label="CAB.EX Algeria — Catalogue des Normes ISO">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/cabex-02-normes.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/cabex-02-normes.png" alt="CAB.EX Algeria — Catalogue interactif des normes ISO" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="cabex-certification" data-gallery-index="2" aria-label="CAB.EX Algeria — Cycle &amp; Méthodologie d'Audit">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/cabex-03-methodologie.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/cabex-03-methodologie.png" alt="CAB.EX Algeria — Cycle de certification et méthodologie d'audit" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="cabex-certification" data-gallery-index="3" aria-label="CAB.EX Algeria — Fiche de renseignements EN/CR/001-00">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/cabex-04-fiche.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/cabex-04-fiche.png" alt="CAB.EX Algeria — Fiche de renseignements en ligne EN/CR/001-00" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                </div>
-                <div class="sites-wall-group" aria-hidden="true">
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="cabex-certification" data-gallery-index="0" tabindex="-1">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/cabex-01-hero.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/cabex-01-hero.png" alt="" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="cabex-certification" data-gallery-index="1" tabindex="-1">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/cabex-02-normes.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/cabex-02-normes.png" alt="" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="cabex-certification" data-gallery-index="2" tabindex="-1">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/cabex-03-methodologie.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/cabex-03-methodologie.png" alt="" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="cabex-certification" data-gallery-index="3" tabindex="-1">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/cabex-04-fiche.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/cabex-04-fiche.png" alt="" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                </div>
-              </div>
+            <div class="f31-accordion">
+              <button type="button" class="f31-panel is-active" data-f31-panel="0" aria-label="01 · Cadrage &amp; Arborescence">
+                <img src="../public/assets/images/image%20du%20notre%20processus/Gemini_Generated_Image.jpeg" alt="01 · Cadrage et arborescence" width="1440" height="900" decoding="async">
+                <span class="f31-panel-pill">01 · Cadrage &amp; Arborescence</span>
+              </button>
+              <button type="button" class="f31-panel" data-f31-panel="1" aria-label="02 · Maquettes UI/UX">
+                <img src="../public/assets/images/image%20du%20notre%20processus/Gemini_Generated_Image%20%281%29.jpeg" alt="02 · Maquettes UI/UX" width="1440" height="900" decoding="async">
+                <span class="f31-panel-pill">02 · Maquettes UI/UX</span>
+              </button>
+              <button type="button" class="f31-panel" data-f31-panel="2" aria-label="03 · Intégration &amp; Code">
+                <img src="../public/assets/images/image%20du%20notre%20processus/Gemini_Generated_Image%20%282%29.jpeg" alt="03 · Intégration et développement" width="1440" height="900" decoding="async">
+                <span class="f31-panel-pill">03 · Intégration &amp; Code</span>
+              </button>
+              <button type="button" class="f31-panel" data-f31-panel="3" aria-label="04 · Déploiement &amp; SEO">
+                <img src="../public/assets/images/image%20du%20notre%20processus/Gemini_Generated_Image%20%283%29.jpeg" alt="04 · Déploiement et SEO technique" width="1440" height="900" decoding="async">
+                <span class="f31-panel-pill">04 · Déploiement &amp; SEO</span>
+              </button>
             </div>
 
-            <!-- Row 3: AHF Consulting (Right -> Left) -->
-            <div class="sites-wall-row sites-wall-row--left">
-              <div class="sites-wall-track">
-                <div class="sites-wall-group">
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="ahf-consulting" data-gallery-index="0" aria-label="AHF Consulting — Accueil &amp; Éditions ISO 2026">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/ahf-01-hero.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/ahf-01-hero.png" alt="AHF Consulting — Accueil conseil QHSE et éditions ISO 2026" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="ahf-consulting" data-gallery-index="1" aria-label="AHF Consulting — Accompagnement en 5 phases">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/ahf-02-processus.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/ahf-02-processus.png" alt="AHF Consulting — Processus d'accompagnement en 5 phases" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="ahf-consulting" data-gallery-index="2" aria-label="AHF Consulting — Référentiels ISO couverts">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/ahf-03-referentiels.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/ahf-03-referentiels.png" alt="AHF Consulting — Catalogue des 9 référentiels ISO et sectoriels" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="ahf-consulting" data-gallery-index="3" aria-label="AHF Consulting — Nos services QHSE">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/ahf-04-services.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/ahf-04-services.png" alt="AHF Consulting — Pôles Accompagnement, Formation, Audit et Conseil" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                </div>
-                <div class="sites-wall-group" aria-hidden="true">
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="ahf-consulting" data-gallery-index="0" tabindex="-1">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/ahf-01-hero.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/ahf-01-hero.png" alt="" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="ahf-consulting" data-gallery-index="1" tabindex="-1">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/ahf-02-processus.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/ahf-02-processus.png" alt="" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="ahf-consulting" data-gallery-index="2" tabindex="-1">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/ahf-03-referentiels.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/ahf-03-referentiels.png" alt="" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                  <button type="button" class="sites-wall-card" data-open-site-gallery="ahf-consulting" data-gallery-index="3" tabindex="-1">
-                    <picture>
-                      <source srcset="../public/assets/images/sites-gallery/ahf-04-services.webp" type="image/webp">
-                      <img src="../public/assets/images/sites-gallery/ahf-04-services.png" alt="" width="1440" height="900" decoding="async">
-                    </picture>
-                  </button>
-                </div>
-              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-divider"></div>
+
+    <section id="inclus" class="section-block sites-studio-band" aria-label="Inclus dans chaque projet">
+      <div class="arch-rail">
+        <div class="container">
+          <div class="systems-strip-head" style="margin-bottom:var(--space-5);">
+            <div>
+              <h2 class="section-title">Inclus dans chaque projet</h2>
             </div>
+          </div>
+
+          <div class="sites-included-grid">
+            <article class="sites-included-card">
+              <span class="sites-included-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="18" x2="12" y2="21"></line></svg>
+              </span>
+              <div>
+                <h3 class="sites-included-title">Responsive</h3>
+                <p class="sites-included-desc">Mobile, tablette, desktop.</p>
+              </div>
+            </article>
+
+            <article class="sites-included-card">
+              <span class="sites-included-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              </span>
+              <div>
+                <h3 class="sites-included-title">Performance &amp; SEO technique</h3>
+                <p class="sites-included-desc">Vitesse, structure propre, balises.</p>
+              </div>
+            </article>
+
+            <article class="sites-included-card">
+              <span class="sites-included-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </span>
+              <div>
+                <h3 class="sites-included-title">Sécurité</h3>
+                <p class="sites-included-desc">HTTPS/SSL, bonnes pratiques.</p>
+              </div>
+            </article>
+
+            <article class="sites-included-card">
+              <span class="sites-included-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+              </span>
+              <div>
+                <h3 class="sites-included-title">Autonomie</h3>
+                <p class="sites-included-desc">Interface d’administration claire si besoin.</p>
+              </div>
+            </article>
+
+            <article class="sites-included-card">
+              <span class="sites-included-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              </span>
+              <div>
+                <h3 class="sites-included-title">Multilingue</h3>
+                <p class="sites-included-desc">FR / AR / EN selon le projet.</p>
+              </div>
+            </article>
+
+            <article class="sites-included-card">
+              <span class="sites-included-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              </span>
+              <div>
+                <h3 class="sites-included-title">Accompagnement</h3>
+                <p class="sites-included-desc">Support post-lancement et documentation.</p>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -395,8 +417,8 @@
           <ul class="footer-links">
             <li><span style="color:var(--white);font-weight:600;">BELDI Mohamed Lamine</span></li>
             <li><a href="mailto:beldimohamedlamine@gmail.com">beldimohamedlamine@gmail.com</a></li>
-            <li><a href="tel:+213777481928">+213 777 48 19 28</a></li>
-            <li><a href="https://wa.me/213777481928" target="_blank" rel="noopener noreferrer">WhatsApp Direct</a></li>
+            <li><a href="tel:+213777461928">+213 777 46 19 28</a></li>
+            <li><a href="https://wa.me/213777461928" target="_blank" rel="noopener noreferrer">WhatsApp Direct</a></li>
           </ul>
         </div>
       </div>

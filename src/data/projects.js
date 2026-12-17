@@ -46,32 +46,32 @@ export const PROJECTS = [
     ],
     modules: [
       {
-        code: '01 · DASHBOARD',
+        code: '01 · Dashboard',
         title: 'Tableau de Bord & Analytique RH',
         desc: 'KPIs effectifs/congés temps réel, alertes CNAS 10j et périodes d’essai (15j), exports Excel et PowerPoint (.pptx) 16:9.'
       },
       {
-        code: '02 · WORKFORCE',
+        code: '02 · Workforce',
         title: 'Effectifs, Organigramme & Registres',
         desc: 'Dossiers CDI/CDD (NSS, NIN, RIB/CCP), organigramme interactif N+1/N-1 et registres légaux PDF scellés SHA-256 + QR Code.'
       },
       {
-        code: '03 · OPERATIONS',
+        code: '03 · Operations',
         title: 'Hub Demandes, Présences & Intérim',
         desc: 'Validation multi-niveaux jusqu’à 85 % plus rapide, délégation intérimaire bornée, notes RH avec accusés de lecture et plafonds 8h/sem.'
       },
       {
-        code: '04 · PAYROLL',
+        code: '04 · Payroll',
         title: 'Paie LF 2022 & Déclarations Légales',
         desc: 'Calcul PC Paie DLG / IRG progressif, prêts jusqu’à 60 mensualités, rotations 3x8, DAC/DAS, G50/G29 et virements bancaires/CCP.'
       },
       {
-        code: '05 · HR STUDIO',
+        code: '05 · HR Studio',
         title: 'Documents .docx & Signature Loi 15-04',
         desc: 'Import de modèles Word (.docx) auto-remplis, signature et cachet électroniques certifiés avec horodatage UTC, SHA-256 et QR Code.'
       },
       {
-        code: '06 · ADMIN & BIO',
+        code: '06 · Admin & Bio',
         title: 'Biométrie ZKTeco, RBAC & Sécurité',
         desc: 'Collecte directe ZK Devices/Logs, permissions granulaires RBAC, recherche FR/EN, 10 thèmes et souveraineté PostgreSQL en Algérie.'
       }

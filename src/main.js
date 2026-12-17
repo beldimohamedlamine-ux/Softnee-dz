@@ -1,6 +1,8 @@
 import { PROJECTS } from './data/projects.js';
+import { initI18n, t } from './i18n/engine.js';
 
 document.documentElement.classList.add('js-ready');
+initI18n();
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ROOT_PREFIX = document.body?.dataset?.rootPrefix || '.';
@@ -1169,7 +1171,7 @@ document.querySelectorAll('.copy-btn').forEach((btn) => {
     const original = btn.textContent;
     try {
       await navigator.clipboard.writeText(text);
-      btn.textContent = 'Copié';
+      btn.textContent = t('Copié');
     } catch {
       btn.textContent = text;
     }
@@ -1228,7 +1230,7 @@ if (qualificationForm) {
     let firstInvalid = null;
 
     if (!nameInput.value.trim() || nameInput.value.trim().length < 2) {
-      setError(nameInput, 'err-name', 'Veuillez renseigner votre nom complet.');
+      setError(nameInput, 'err-name', t('Veuillez renseigner votre nom complet.'));
       firstInvalid = firstInvalid || nameInput;
     } else {
       setError(nameInput, 'err-name', '');
@@ -1236,7 +1238,7 @@ if (qualificationForm) {
 
     const emailVal = emailInput.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
-      setError(emailInput, 'err-email', 'Veuillez saisir une adresse email valide.');
+      setError(emailInput, 'err-email', t('Veuillez saisir une adresse email valide.'));
       firstInvalid = firstInvalid || emailInput;
     } else {
       setError(emailInput, 'err-email', '');
@@ -1244,14 +1246,14 @@ if (qualificationForm) {
 
     const phoneVal = phoneInput.value.trim();
     if (phoneVal.replace(/\D/g, '').length < 8) {
-      setError(phoneInput, 'err-phone', 'Veuillez indiquer un numéro de téléphone ou WhatsApp joignable.');
+      setError(phoneInput, 'err-phone', t('Veuillez indiquer un numéro de téléphone ou WhatsApp joignable.'));
       firstInvalid = firstInvalid || phoneInput;
     } else {
       setError(phoneInput, 'err-phone', '');
     }
 
     if (!descInput.value.trim() || descInput.value.trim().length < 5) {
-      setError(descInput, 'err-description', 'Veuillez saisir votre message (5 caractères minimum).');
+      setError(descInput, 'err-description', t('Veuillez saisir votre message (5 caractères minimum).'));
       firstInvalid = firstInvalid || descInput;
     } else {
       setError(descInput, 'err-description', '');
@@ -1276,7 +1278,7 @@ if (qualificationForm) {
 
     const encodedText = encodeURIComponent(fallbackText);
     const subject = encodeURIComponent(`[Softneer] Message de ${clientName}`);
-    if (briefWhatsappLink) briefWhatsappLink.href = `https://wa.me/213777481928?text=${encodedText}`;
+    if (briefWhatsappLink) briefWhatsappLink.href = `https://wa.me/213777461928?text=${encodedText}`;
     if (briefMailtoLink) briefMailtoLink.href = `mailto:beldimohamedlamine@gmail.com?subject=${subject}&body=${encodedText}`;
 
     if (submitBtn) submitBtn.disabled = true;
@@ -1284,7 +1286,7 @@ if (qualificationForm) {
     if (leadApiStatus) {
       leadApiStatus.hidden = false;
       leadApiStatus.className = 'lead-api-status';
-      leadApiStatus.textContent = 'Envoi du message en cours...';
+      leadApiStatus.textContent = t('Envoi du message en cours...');
     }
 
     try {
@@ -1303,14 +1305,17 @@ if (qualificationForm) {
       const data = await resp.json();
       if (resp.ok && data.ok) {
         leadApiStatus.className = 'lead-api-status lead-api-status--ok';
-        leadApiStatus.textContent = `Votre message a bien été enregistré (réf. ${data.id}). Nous vous répondrons rapidement.`;
+        leadApiStatus.textContent = t(
+          'Votre message a bien été enregistré (réf. {id}). Nous vous répondrons rapidement.',
+          { id: data.id }
+        );
         qualificationForm.reset();
       } else {
-        throw new Error(data.error || 'Erreur serveur');
+        throw new Error(data.error || t('Erreur serveur'));
       }
     } catch {
       leadApiStatus.className = 'lead-api-status lead-api-status--warn';
-      leadApiStatus.textContent = 'Mode statique détecté : envoyez directement votre message via WhatsApp ou Email ci-dessous.';
+      leadApiStatus.textContent = t('Mode statique détecté : envoyez directement votre message via WhatsApp ou Email ci-dessous.');
     } finally {
       if (submitBtn) submitBtn.disabled = false;
     }
@@ -1752,4 +1757,442 @@ if (sitesWallStage && !prefersReducedMotion) {
   } else {
     startDomeLoop();
   }
+}
+
+/* --------------------------------------------------------------------------
+   12. Website Categories 4-Tab Pill Block (produits/sites-web.html)
+   -------------------------------------------------------------------------- */
+const sitesTabsRoot = document.querySelector('[data-sites-tabs]');
+if (sitesTabsRoot) {
+  const tabs = Array.from(sitesTabsRoot.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(sitesTabsRoot.querySelectorAll('[role="tabpanel"]'));
+
+  const activateSitesTab = (activeTab) => {
+    const targetId = activeTab.getAttribute('aria-controls');
+    tabs.forEach((tab) => {
+      const isActive = tab === activeTab;
+      tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      tab.tabIndex = isActive ? 0 : -1;
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.id !== targetId;
+    });
+  };
+
+  bindTablistRovingFocus(tabs, (tab) => activateSitesTab(tab));
+}
+
+/* --------------------------------------------------------------------------
+   13. Bidirectional Scroll-Driven Motion Graphics (#processus)
+   -------------------------------------------------------------------------- */
+const processSection = document.getElementById('processus');
+if (processSection && !prefersReducedMotion) {
+  const processSteps = Array.from(processSection.querySelectorAll('.sites-process-step'));
+  if (processSteps.length) {
+    let processRaf = null;
+
+    const updateProcessMotion = () => {
+      processRaf = null;
+      const rect = processSection.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const start = vh * 0.94;
+      const end = vh * 0.28;
+      const p = Math.max(0, Math.min(1, (start - rect.top) / Math.max(1, start - end)));
+
+      processSteps.forEach((step, idx) => {
+        const local = Math.max(0, Math.min(1, (p * 1.45 - idx * 0.14) / 0.52));
+        const eased = 1 - Math.pow(1 - local, 3);
+        step.style.setProperty('--step-progress', eased.toFixed(3));
+        step.style.setProperty('--step-y', `${((1 - eased) * 28).toFixed(1)}px`);
+        step.style.setProperty('--step-opacity', (0.22 + eased * 0.78).toFixed(3));
+        step.style.setProperty('--step-scale', (0.97 + eased * 0.03).toFixed(3));
+        step.classList.toggle('is-lit', local > 0.65);
+      });
+    };
+
+    const scheduleProcessMotion = () => {
+      if (processRaf === null) {
+        processRaf = window.requestAnimationFrame(updateProcessMotion);
+      }
+    };
+
+    window.addEventListener('scroll', scheduleProcessMotion, { passive: true });
+    window.addEventListener('resize', scheduleProcessMotion, { passive: true });
+    updateProcessMotion();
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. 3D Orbit Image Sphere Showcase (Hero 67 Style — produits/sites-web.html)
+   -------------------------------------------------------------------------- */
+const orbitStage = document.querySelector('[data-orbit-sphere]');
+if (orbitStage) {
+  const viewport = orbitStage.querySelector('[data-orbit-viewport]');
+  const world = orbitStage.querySelector('[data-orbit-world]');
+  const prevBtn = orbitStage.querySelector('[data-orbit-prev]');
+  const nextBtn = orbitStage.querySelector('[data-orbit-next]');
+  const toggleBtn = orbitStage.querySelector('[data-orbit-toggle]');
+  const counterEl = orbitStage.querySelector('[data-orbit-counter]');
+  const progressEl = orbitStage.querySelector('[data-orbit-progress]');
+  const captionIdxEl = orbitStage.querySelector('[data-orbit-caption-index]');
+  const captionTitleEl = orbitStage.querySelector('[data-orbit-caption-title]');
+  const focusCard = orbitStage.querySelector('[data-orbit-focus-card]');
+  const focusImg = orbitStage.querySelector('[data-orbit-focus-img]');
+
+  const siteOrder = ['pmq-services', 'cabex-certification', 'ahf-consulting'];
+  const siteProjects = siteOrder
+    .map((id) => PROJECTS.find((p) => p.id === id))
+    .filter((p) => p && Array.isArray(p.gallery));
+
+  const items = [];
+  const maxLen = Math.max(0, ...siteProjects.map((p) => p.gallery.length));
+  for (let i = 0; i < maxLen; i += 1) {
+    for (const proj of siteProjects) {
+      if (proj.gallery[i]) {
+        items.push({
+          ...proj.gallery[i],
+          siteTitle: proj.title
+        });
+      }
+    }
+  }
+
+  if (world && viewport && items.length) {
+    const rings = [
+      { lat: -50, count: 7 },
+      { lat: -25, count: 10 },
+      { lat: 0, count: 11 },
+      { lat: 25, count: 10 },
+      { lat: 50, count: 7 }
+    ];
+
+    const tiles = [];
+    const primaryTiles = new Array(items.length).fill(null);
+    let slotIdx = 0;
+
+    for (const ring of rings) {
+      for (let j = 0; j < ring.count; j += 1) {
+        const lon = (j / ring.count) * 360 + (Math.abs(ring.lat) === 30 ? 22.5 : 0);
+        const itemIndex = slotIdx % items.length;
+        const item = items[itemIndex];
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'orbit-tile';
+        btn.setAttribute('aria-label', item.title);
+        btn.dataset.orbitItem = String(itemIndex);
+
+        const img = document.createElement('img');
+        img.src = resolveAssetPath(item.webp || item.src);
+        img.alt = item.title;
+        img.width = 1440;
+        img.height = 900;
+        img.decoding = 'async';
+        img.draggable = false;
+        btn.appendChild(img);
+        world.appendChild(btn);
+
+        const tileObj = { el: btn, lat: ring.lat, lon, itemIndex };
+        tiles.push(tileObj);
+
+        if (ring.lat === 0 && !primaryTiles[itemIndex]) {
+          primaryTiles[itemIndex] = tileObj;
+        } else if (!primaryTiles[itemIndex] && Math.abs(ring.lat) === 28) {
+          primaryTiles[itemIndex] = tileObj;
+        }
+        slotIdx += 1;
+      }
+    }
+
+    let radius = 310;
+    let baseZ = -130;
+    const updateSphereDimensions = () => {
+      const w = orbitStage.clientWidth || 1000;
+      const h = orbitStage.clientHeight || 540;
+      const isMobile = w < 640;
+      radius = isMobile ? Math.min(w * 0.50, 195) : Math.min(w * 0.42, h * 0.48, 300);
+      baseZ = -Math.round(radius * 0.42);
+      const tileW = Math.round(radius * 0.50);
+      const tileH = Math.round(tileW * 0.75);
+      orbitStage.style.setProperty('--orbit-tile-w', `${tileW}px`);
+      orbitStage.style.setProperty('--orbit-tile-h', `${tileH}px`);
+      orbitStage.style.setProperty('--orbit-perspective', `${Math.round(radius * 2.25)}px`);
+
+      for (const tile of tiles) {
+        tile.el.style.transform = `rotateY(${tile.lon}deg) rotateX(${-tile.lat}deg) translateZ(${radius}px)`;
+      }
+    };
+
+    updateSphereDimensions();
+
+    let rotY = 18;
+    let rotX = -6;
+    let targetRotY = 18;
+    let targetRotX = -6;
+    let zoomZ = baseZ;
+    let targetZoomZ = baseZ;
+    let velY = 0;
+    let velX = 0;
+    let focusIndex = -1;
+    let isDragging = false;
+    let didDrag = false;
+    let lastX = 0;
+    let lastY = 0;
+    let rafId = null;
+
+    const pad2 = (n) => String(n).padStart(2, '0');
+
+    const syncFocusUI = () => {
+      const isFocused = focusIndex >= 0;
+      orbitStage.classList.toggle('is-focused', isFocused);
+      if (counterEl) {
+        counterEl.textContent = `${pad2(isFocused ? focusIndex + 1 : 0)} / ${pad2(items.length)}`;
+      }
+      if (progressEl) {
+        progressEl.style.width = isFocused ? `${((focusIndex + 1) / items.length) * 100}%` : '0%';
+      }
+      if (toggleBtn) {
+        toggleBtn.textContent = isFocused ? '×' : '+';
+        toggleBtn.setAttribute('aria-pressed', isFocused ? 'true' : 'false');
+        toggleBtn.setAttribute('aria-label', isFocused ? 'Fermer la vue focus' : 'Ouvrir la vue focus');
+      }
+      if (captionIdxEl && captionTitleEl) {
+        if (isFocused) {
+          captionIdxEl.textContent = pad2(focusIndex + 1);
+          captionTitleEl.textContent = items[focusIndex].title;
+        } else {
+          captionIdxEl.textContent = '';
+          captionTitleEl.textContent = '';
+        }
+      }
+      const activeTile = isFocused ? primaryTiles[focusIndex] : null;
+      for (const tile of tiles) {
+        tile.el.classList.toggle('is-active-tile', tile === activeTile);
+      }
+      if (focusCard && focusImg) {
+        if (isFocused) {
+          const item = items[focusIndex];
+          focusImg.src = resolveAssetPath(item.webp || item.src);
+          focusImg.alt = item.title;
+          focusCard.hidden = false;
+        } else {
+          focusCard.hidden = true;
+        }
+      }
+    };
+
+    const focusItem = (idx) => {
+      const total = items.length;
+      focusIndex = ((idx % total) + total) % total;
+      const tile = primaryTiles[focusIndex];
+      if (tile) {
+        const desiredY = -tile.lon;
+        const deltaY = ((((desiredY - rotY) % 360) + 540) % 360) - 180;
+        targetRotY = rotY + deltaY;
+        targetRotX = tile.lat;
+        targetZoomZ = radius * 0.35;
+      }
+      velX = 0;
+      velY = 0;
+      syncFocusUI();
+    };
+
+    const clearFocus = () => {
+      focusIndex = -1;
+      targetZoomZ = baseZ;
+      syncFocusUI();
+    };
+
+    tiles.forEach((tile) => {
+      tile.el.addEventListener('click', () => {
+        if (didDrag) return;
+        if (focusIndex === tile.itemIndex) {
+          clearFocus();
+          return;
+        }
+        focusItem(tile.itemIndex);
+      });
+    });
+
+    if (focusCard) {
+      focusCard.addEventListener('click', () => {
+        if (focusIndex >= 0) clearFocus();
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        focusItem(focusIndex <= 0 ? items.length - 1 : focusIndex - 1);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        focusItem(focusIndex < 0 ? 0 : focusIndex + 1);
+      });
+    }
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        if (focusIndex >= 0) {
+          clearFocus();
+        } else {
+          focusItem(0);
+        }
+      });
+    }
+
+    orbitStage.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        focusItem(focusIndex < 0 ? 0 : focusIndex + 1);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        focusItem(focusIndex <= 0 ? items.length - 1 : focusIndex - 1);
+      } else if (event.key === 'Escape' && focusIndex >= 0) {
+        clearFocus();
+      }
+    });
+
+    viewport.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      isDragging = true;
+      didDrag = false;
+      lastX = event.clientX;
+      lastY = event.clientY;
+      velX = 0;
+      velY = 0;
+      viewport.classList.add('is-dragging');
+    });
+
+    window.addEventListener('pointermove', (event) => {
+      if (!isDragging) return;
+      const dx = event.clientX - lastX;
+      const dy = event.clientY - lastY;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+        didDrag = true;
+        if (focusIndex >= 0) clearFocus();
+      }
+      lastX = event.clientX;
+      lastY = event.clientY;
+      velY = dx * 0.24;
+      velX = -dy * 0.22;
+      rotY += velY;
+      rotX = Math.max(-88, Math.min(88, rotX + velX));
+      targetRotY = rotY;
+      targetRotX = rotX;
+    });
+
+    const endDrag = () => {
+      if (!isDragging) return;
+      isDragging = false;
+      viewport.classList.remove('is-dragging');
+      window.setTimeout(() => {
+        didDrag = false;
+      }, 60);
+    };
+
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+
+    const tick = () => {
+      if (!prefersReducedMotion) {
+        if (focusIndex >= 0) {
+          rotY += (targetRotY - rotY) * 0.1;
+          rotX += (targetRotX - rotX) * 0.1;
+          zoomZ += (targetZoomZ - zoomZ) * 0.1;
+        } else if (!isDragging) {
+          rotY += velY + 0.12;
+          rotX = Math.max(-88, Math.min(88, rotX + velX));
+          velY *= 0.94;
+          velX *= 0.94;
+          zoomZ += (baseZ - zoomZ) * 0.1;
+        }
+        world.style.transform = `translateZ(${zoomZ.toFixed(1)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    if (!prefersReducedMotion) {
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (entries[0].isIntersecting) {
+              if (rafId === null) rafId = window.requestAnimationFrame(tick);
+            } else if (rafId !== null) {
+              window.cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+          },
+          { threshold: 0.05 }
+        );
+        observer.observe(orbitStage);
+      } else {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(updateSphereDimensions).observe(orbitStage);
+    } else {
+      window.addEventListener('resize', updateSphereDimensions);
+    }
+
+    syncFocusUI();
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. Feature 31 Interactive 4-Step + Image Accordion (#processus)
+   -------------------------------------------------------------------------- */
+const f31Root = document.querySelector('[data-f31-workflow]');
+if (f31Root) {
+  const f31Steps = Array.from(f31Root.querySelectorAll('[data-f31-step]'));
+  const f31Panels = Array.from(f31Root.querySelectorAll('[data-f31-panel]'));
+  let f31Idx = 0;
+  let f31Timer = null;
+
+  const setF31Active = (idx) => {
+    const total = f31Steps.length;
+    if (!total) return;
+    f31Idx = ((idx % total) + total) % total;
+    f31Steps.forEach((step, i) => {
+      const active = i === f31Idx;
+      step.classList.toggle('is-active', active);
+      step.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    f31Panels.forEach((panel, i) => {
+      panel.classList.toggle('is-active', i === f31Idx);
+    });
+  };
+
+  const stopF31Auto = () => {
+    if (f31Timer !== null) {
+      window.clearInterval(f31Timer);
+      f31Timer = null;
+    }
+  };
+
+  const startF31Auto = () => {
+    if (prefersReducedMotion || f31Timer !== null) return;
+    f31Timer = window.setInterval(() => {
+      setF31Active(f31Idx + 1);
+    }, 5500);
+  };
+
+  f31Steps.forEach((step, i) => {
+    step.addEventListener('click', () => {
+      stopF31Auto();
+      setF31Active(i);
+    });
+  });
+
+  f31Panels.forEach((panel, i) => {
+    panel.addEventListener('click', () => {
+      stopF31Auto();
+      setF31Active(i);
+    });
+  });
+
+  f31Root.addEventListener('mouseenter', stopF31Auto);
+  f31Root.addEventListener('mouseleave', startF31Auto);
+  startF31Auto();
 }

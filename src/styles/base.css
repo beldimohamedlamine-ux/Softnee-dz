@@ -67,6 +67,7 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--font-display);
+  font-weight: 600;
   color: var(--text-heading);
   letter-spacing: var(--tracking-display);
   line-height: var(--leading-snug);
@@ -226,11 +227,11 @@ ol {
 
 /* Typography Utilities */
 .mono-tag {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: var(--tracking-mono);
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-transform: none;
   font-variant-numeric: tabular-nums;
 }
 
@@ -238,11 +239,11 @@ ol {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
   color: var(--color-eyebrow);
   margin-bottom: var(--space-4);
 }

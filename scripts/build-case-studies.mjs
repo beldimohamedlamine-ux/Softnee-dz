@@ -115,20 +115,19 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
   <link rel="icon" type="image/png" href="../../public/assets/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../src/styles/tokens.css">
   <link rel="stylesheet" href="../../src/styles/base.css">
   <link rel="stylesheet" href="../../src/styles/layout.css">
   <link rel="stylesheet" href="../../src/styles/components.css">${jsonLd}
 </head>
-<body data-root-prefix="../..">
+<body data-root-prefix="../.."${project.id === 'nexere-erp' ? ' class="page-nexere-bg"' : project.id === 'hrm-plus' ? ' class="page-hrm-bg"' : ''}>
   <a class="skip-link" href="#main-content">Aller au contenu principal</a>
 
   <div class="top-announce-bar" role="region" aria-label="Annonce Nexére ERP">
     <div class="container top-announce-inner">
-      <span class="top-announce-badge"><span class="top-announce-dot" aria-hidden="true"></span>Coming Soon</span>
-      <span class="top-announce-text"><strong>Nexére Big ERP</strong> — Finance DZD, Stocks, Qualité, RH &amp; GMAO</span>
-      <a href="./nexere-erp.html" class="top-announce-link">Découvrir l’aperçu →</a>
+      <a href="./nexere-erp.html" class="top-announce-badge" data-no-i18n aria-label="Nexére ERP — Coming Soon"><span class="top-announce-dot" aria-hidden="true"></span>Coming Soon</a>
+      <span class="top-announce-text"><strong>Nexére ERP</strong></span>
     </div>
   </div>
 
@@ -220,11 +219,6 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
         <div class="container">
           ${project.id === 'nexere-erp' ? '<div class="page-hero-split">' : ''}
           <div class="page-hero-inner">
-            <a href="../../index.html" class="inline-action-link" style="min-height:auto;">← Retour à l’accueil</a>
-            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;">
-              <span class="status-badge ${statusClass}">${esc(project.statusLabel)}</span>
-              <span class="mono-tag" style="color:var(--color-eyebrow);">${esc(project.categoryLabel)}</span>
-            </div>
             <h1 class="page-hero-title">${esc(project.title)}</h1>
             <p class="two-tone">
               <strong>${esc(project.client)} · ${esc(project.sector)}.</strong>
@@ -234,16 +228,16 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
           ${
             project.id === 'nexere-erp'
               ? `<div class="nexere-roadmap nexere-roadmap--hero" aria-label="Feuille de route Nexére ERP">
-              <div class="nexere-milestone">
-                <span class="mono-tag nexere-milestone-tag">01 · VALIDÉ</span>
+              <div class="nexere-milestone is-validated">
+                <span class="mono-tag nexere-milestone-tag">01 · Validé</span>
                 <strong class="nexere-milestone-title">Noyau &amp; Schéma DZD</strong>
               </div>
               <div class="nexere-milestone is-active">
-                <span class="mono-tag nexere-milestone-tag">02 · EN COURS</span>
+                <span class="mono-tag nexere-milestone-tag">02 · En cours</span>
                 <strong class="nexere-milestone-title">Console &amp; Modules Métiers</strong>
               </div>
               <div class="nexere-milestone">
-                <span class="mono-tag nexere-milestone-tag is-muted">03 · À VENIR</span>
+                <span class="mono-tag nexere-milestone-tag is-muted">03 · À venir</span>
                 <strong class="nexere-milestone-title">Lancement &amp; Bêta Privée</strong>
               </div>
             </div>
@@ -385,7 +379,7 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
 
           <div class="nexere-hrm-bridge">
             <div style="display:flex;flex-direction:column;gap:6px;max-width:46rem;">
-              <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.68rem;">PASSERELLE NATIVE · HRM+ → NEXÉRE ERP</span>
+              <span class="mono-tag" style="color:var(--color-signal-dark);font-size:0.68rem;">Passerelle native · HRM+ → Nexére ERP</span>
               <h3 style="font-size:1.0625rem;font-weight:600;color:var(--white);margin:0;">Démarrez avec HRM+ aujourd’hui, passez à Nexére ERP sans effort demain.</h3>
               <p style="font-size:0.875rem;color:var(--text-on-dark-muted);line-height:1.6;margin:0;">
                 Le module RH de Nexére repose nativement sur le moteur HRM+. Si vous déployez HRM+ dès maintenant, l’ensemble de vos dossiers salariés, historiques de présences, pointages biométriques et paie migrent directement vers Nexére ERP sans ressaisie ni perte de données.
@@ -443,7 +437,7 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
               <div class="iso-stage" aria-label="Représentation isométrique interactive des couches Nexére ERP">
                 <div class="iso-stack">
                   <button type="button" class="iso-plate" data-iso-plate="0" aria-label="Inspecter couche L01 : Base PostgreSQL Unifiée, Audit et RBAC">
-                    <span class="iso-plate-code">L01 · SOCLE</span>
+                    <span class="iso-plate-code">L01 · Socle</span>
                     <span class="iso-plate-name">PostgreSQL · Audit · RBAC</span>
                     <span class="iso-plate-tag">Schéma unifié &amp; Uploads</span>
                   </button>
@@ -453,12 +447,12 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
                     <span class="iso-plate-tag">Numérotation atomique</span>
                   </button>
                   <button type="button" class="iso-plate is-active" data-iso-plate="2" aria-label="Inspecter couche L03 : Moteur ERP 7 Pôles et HRM+ intégré">
-                    <span class="iso-plate-code">L03 · CŒUR ERP</span>
+                    <span class="iso-plate-code">L03 · Cœur ERP</span>
                     <span class="iso-plate-name">QMS · Stocks · GMAO · HRM+</span>
                     <span class="iso-plate-tag">Achats, Ventes &amp; RH natifs</span>
                   </button>
                   <button type="button" class="iso-plate is-lifted" data-iso-plate="3" aria-label="Inspecter couche L04 : Console Direction et Pilotage DZD">
-                    <span class="iso-plate-code">L04 · CONSOLE</span>
+                    <span class="iso-plate-code">L04 · Console</span>
                     <span class="iso-plate-name">Nexére Big ERP · DZD</span>
                     <span class="iso-plate-tag">KPIs &amp; Rapports consolidés</span>
                   </button>
@@ -553,8 +547,8 @@ for (const project of PROJECTS.filter((p) => p.category === 'erp')) {
           <ul class="footer-links">
             <li><span style="color:var(--white);font-weight:600;">BELDI Mohamed Lamine</span></li>
             <li><a href="mailto:beldimohamedlamine@gmail.com">beldimohamedlamine@gmail.com</a></li>
-            <li><a href="tel:+213777481928">+213 777 48 19 28</a></li>
-            <li><a href="https://wa.me/213777481928" target="_blank" rel="noopener noreferrer">WhatsApp Direct</a></li>
+            <li><a href="tel:+213777461928">+213 777 46 19 28</a></li>
+            <li><a href="https://wa.me/213777461928" target="_blank" rel="noopener noreferrer">WhatsApp Direct</a></li>
           </ul>
         </div>
       </div>
