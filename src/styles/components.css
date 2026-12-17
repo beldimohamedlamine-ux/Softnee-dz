@@ -4836,8 +4836,8 @@ html[dir="rtl"] #processus .sites-process-step::before {
    ========================================================================== */
 .f31-steps {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 16px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 8px;
   margin-bottom: var(--space-6);
 }
 
@@ -4925,9 +4925,44 @@ html[dir="rtl"] .f31-step-arrow svg {
 }
 
 @media (max-width: 639px) {
+  .f31-steps {
+    gap: 6px;
+    margin-bottom: var(--space-4);
+  }
+
+  .f31-step-top {
+    gap: 4px;
+    margin-bottom: 2px;
+  }
+
+  .f31-step-num {
+    font-size: 1.35rem;
+  }
+
+  .f31-step-title {
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+
   .f31-accordion {
     gap: 8px;
     height: 15.5rem;
+  }
+
+  .f31-panel.is-active {
+    flex: 4.6 1 0;
+  }
+
+  .f31-panel-pill {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 5px 8px;
+    font-size: 0.68rem;
+    line-height: 1.25;
+    white-space: normal;
+    justify-content: center;
+    text-align: center;
   }
 }
 
