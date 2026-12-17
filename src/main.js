@@ -1910,7 +1910,7 @@ if (orbitStage) {
       const w = orbitStage.clientWidth || 1000;
       const h = orbitStage.clientHeight || 540;
       const isMobile = w < 640;
-      radius = isMobile ? Math.min(w * 0.50, 195) : Math.min(w * 0.42, h * 0.48, 300);
+      radius = isMobile ? Math.min(w * 0.44, h * 0.44, 165) : Math.min(w * 0.42, h * 0.48, 300);
       baseZ = -Math.round(radius * 0.42);
       const tileW = Math.round(radius * 0.50);
       const tileH = Math.round(tileW * 0.75);
@@ -2074,7 +2074,7 @@ if (orbitStage) {
       lastX = event.clientX;
       lastY = event.clientY;
       velY = dx * 0.24;
-      velX = -dy * 0.22;
+      velX = event.pointerType === 'touch' ? 0 : -dy * 0.22;
       rotY += velY;
       rotX = Math.max(-88, Math.min(88, rotX + velX));
       targetRotY = rotY;

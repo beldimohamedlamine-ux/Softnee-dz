@@ -4549,7 +4549,7 @@ html[dir="rtl"] #processus .sites-process-step::before {
   perspective: var(--orbit-perspective, 1150px);
   perspective-origin: 50% 50%;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
 }
 
 .orbit-sphere-viewport.is-dragging {
@@ -4772,12 +4772,26 @@ html[dir="rtl"] #processus .sites-process-step::before {
 }
 
 @media (max-width: 639px) {
+  .sites-hero-showcase {
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .sites-hero-showcase .orbit-sphere-stage {
+    margin-top: 0;
+  }
+
   .orbit-sphere-stage {
-    height: 26rem;
+    height: 21rem;
+  }
+
+  .orbit-controls {
+    bottom: 0.5rem;
+    right: 0.5rem;
   }
 
   .orbit-caption {
-    bottom: 4.5rem;
+    bottom: 3.6rem;
     max-width: calc(100% - 2rem);
   }
 }
