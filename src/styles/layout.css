@@ -1100,8 +1100,39 @@ details[open] > summary .mobile-nav-chevron {
 
 @media (min-width: 768px) {
   .footer-grid {
-    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    grid-template-columns: 1.75fr 1fr 1fr;
+    align-items: start;
   }
+}
+
+.footer-biz-card {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 24rem;
+  aspect-ratio: 1.84 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0a1222;
+  transition: transform 220ms var(--ease-architect), border-color 220ms var(--ease-architect);
+}
+
+.footer-biz-card:hover,
+.footer-biz-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(29, 195, 217, 0.55);
+}
+
+.footer-biz-card img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 114.5%;
+  height: auto;
+  max-width: none;
+  transform: translate(-48.8%, -50%);
+  display: block;
 }
 
 .footer-bottom {
