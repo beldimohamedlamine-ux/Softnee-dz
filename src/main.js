@@ -663,7 +663,7 @@ const HRM_MEDIA_VIEWS = {
     type: 'image',
     avif: './public/assets/images/optimized/hrm-analytics-dashboard.avif',
     webp: './public/assets/images/optimized/hrm-analytics-dashboard.webp',
-    fallback: './public/assets/images/images%20de%20la%20web%20app%20HRM%2B/Screenshot%202026-12-09%20194256.png',
+    fallback: './public/assets/images/images%20de%20la%20web%20app%20HRM%2B/Capture%20d%27%C3%A9cran%202026-12-18%20160851.png',
     width: 1906,
     height: 1066,
     url: 'hrm-plus.softneer.dz/dashboard/analytics',
